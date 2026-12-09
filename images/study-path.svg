@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 150" role="img" aria-label="Study path: start here, learn the chapter, glossary, practice questions, role play, exam"><rect width="700" height="150" rx="12" fill="#f1f4fb"/>
+<g font-family="sans-serif" text-anchor="middle" font-size="13" fill="#fff"><g fill="#2457d6"><circle cx="60" cy="65" r="34"/><circle cx="195" cy="65" r="34"/><circle cx="330" cy="65" r="34"/><circle cx="465" cy="65" r="34"/><circle cx="640" cy="65" r="34" fill="#10205a"/></g>
+<text x="60" y="70">Start</text><text x="195" y="70">Learn</text><text x="330" y="70">Practice</text><text x="465" y="64">Role</text><text x="465" y="80">play</text><text x="640" y="70">Exam</text>
+<path d="M96 65h63M231 65h63M366 65h63M501 65h103" stroke="#6f8fe0" stroke-width="3"/>
+<g fill="#5b6575" font-size="12"><text x="60" y="125">exam facts</text><text x="195" y="125">chapter + glossary</text><text x="330" y="125">easy/medium/hard</text><text x="465" y="125">tester scenarios</text><text x="640" y="125">check version</text></g></g></svg>

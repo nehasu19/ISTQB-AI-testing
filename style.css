@@ -25,3 +25,4 @@ footer{color:var(--muted);font-size:.85rem}
 .card::after{content:"";display:block;clear:both}
 dt{font-weight:700;margin-top:1rem}dd{margin:.1rem 0 0}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem}.gallery figure{margin:0;text-align:center}.gallery img{width:100%;height:auto;border-radius:10px}.gallery figcaption{font-size:.85rem;color:var(--muted)}
+.lvl{font-size:.85rem;padding:.15rem .7rem;border-radius:99px;color:#fff}.easy{background:#2f8f4e}.medium{background:#c98a10}.hard{background:#c0392b}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 1 practice questions – CT-AI Study Notes</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-1.html">Chapter 1</a></header>
+<main>
+<p class="soon">Chapter 1 practice</p>
+<h1>Practice questions: Introduction to AI</h1>
+<p>Nine original exam-style questions, three per level. They are written by me, are not real exam questions, and are not from any exam dump. Choose an answer first, then click to reveal it. Keep a tally: easy and medium should be nearly all right.</p>
+
+<h2><span class="lvl easy">Easy</span></h2>
+<div class="card"><p><strong>Q1.</strong> Which statement about narrow AI is correct?</p>
+<ol type="A"><li>It can do any task a human can.</li><li>It is built for a specific task or small set of tasks.</li><li>It does not exist yet.</li><li>It is smarter than all humans.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> Narrow (weak) AI is built for specific tasks and is the only kind in use today. A describes general AI, C describes general and super AI, D describes super AI.</p></details></div>
+
+<div class="card"><p><strong>Q2.</strong> The "AI effect" refers to:</p>
+<ol type="A"><li>AI changing a company's staffing.</li><li>People no longer calling a technique AI once it is common and understood.</li><li>AI producing biased results.</li><li>AI improving by itself.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> Once something becomes routine, it stops being seen as "real AI", so the meaning of AI keeps shifting.</p></details></div>
+
+<div class="card"><p><strong>Q3.</strong> Which is an example of AI as a Service (AIaaS)?</p>
+<ol type="A"><li>Training your own model on your own servers.</li><li>Calling a third party's speech-to-text through a web API.</li><li>Writing a rule engine yourself.</li><li>Buying a faster GPU.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> AIaaS means using AI components provided by a third party, usually through a web service.</p></details></div>
+
+<h2><span class="lvl medium">Medium</span></h2>
+<div class="card"><p><strong>Q4.</strong> Which is a typical difference between AI-based and conventional systems from a tester's view?</p>
+<ol type="A"><li>Conventional systems never have defects.</li><li>For an AI-based system the expected result can be hard to define exactly, so you judge with metrics.</li><li>AI-based systems do not need regression testing.</li><li>Conventional systems depend on training data.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> This is the test oracle problem. Training data is a mark of AI-based, not conventional, systems, and AI-based systems still need regression testing, especially after retraining.</p></details></div>
+
+<div class="card"><p><strong>Q5.</strong> A team adapts a publicly available pre-trained image model to its own task with a small dataset. What is this called, and what is a main risk?</p>
+<ol type="A"><li>Transfer learning; hidden bias or flaws in the base model carry over.</li><li>Deep learning; the model is always more accurate.</li><li>AIaaS; the model cannot be tested.</li><li>Rule-based reasoning; the model cannot be explained.</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Transfer learning reuses a trained model for a new task. The base model's training data is often unknown, so its problems may come along.</p></details></div>
+
+<div class="card"><p><strong>Q6.</strong> A product has fixed business rules plus a trained model that classifies images. How should testing be approached?</p>
+<ol type="A"><li>Treat the whole product as a conventional system.</li><li>Treat the whole product as a black box and skip the rules.</li><li>Test the rules the usual way and use data and metric-based methods for the model.</li><li>Test only the model.</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Most real systems mix both. Use conventional testing for the conventional parts and AI-aware testing for the model.</p></details></div>
+
+<h2><span class="lvl hard">Hard</span></h2>
+<div class="card"><p><strong>Q7.</strong> A vendor says its chatbot is "general AI" because it answers questions on many topics. Which response is best?</p>
+<ol type="A"><li>Accept it and test it as general AI.</li><li>Treat it as narrow AI: it is still a trained system with limits, so test its limits and the context it will be used in.</li><li>Skip testing, since general AI is always correct.</li><li>Call it super AI.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> General AI, in the sense of human-level flexibility, does not exist today. Judge systems by what they do, not by the label.</p></details></div>
+
+<div class="card"><p><strong>Q8.</strong> A model is retrained every month on new data. Which testing implication is most important?</p>
+<ol type="A"><li>None, because the code did not change.</li><li>Behaviour may change even though the code is the same, so re-test after each retraining, including regression checks.</li><li>Only unit tests are needed.</li><li>Retraining makes the model deterministic.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> In AI-based systems the data and training are part of the system, so a new model can change behaviour without any code change.</p></details></div>
+
+<div class="card"><p><strong>Q9.</strong> A model meets its accuracy target in the lab but is too slow in production. Which Chapter 1 topic is most directly relevant?</p>
+<ol type="A"><li>Super AI.</li><li>The AI effect.</li><li>Hardware for AI-based systems: differences between lab and production hardware (CPU, GPU, accelerators).</li><li>Transfer learning only.</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Speed and resource use depend on hardware, so test on hardware like production.</p></details></div>
+
+<nav class="pager"><a href="chapter-1.html">&larr; Chapter 1</a><a href="role-play-ch1.html">Role play &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 1 role play – CT-AI Study Notes</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-1.html">Chapter 1</a></header>
+<main>
+<p class="soon">Chapter 1 role play</p>
+<h1>Role play: you are the AI tester</h1>
+<p class="soon">Background (not in syllabus): these are practice scenarios of my own. For each one, think of your answer first, then open the model answer.</p>
+
+<h2>Scenario 1: "We are building AGI"</h2>
+<div class="card"><p><strong>Situation.</strong> In planning, the product owner says the new assistant is "basically general AI, so it will handle anything users ask".</p>
+<p><strong>Your task.</strong> Explain what this means for testing and what you will ask.</p>
+<details><summary>Model answer</summary><ul>
+<li>Say politely that real products today are narrow AI, however broad they seem.</li>
+<li>Ask what tasks and users are in scope, and what it must not do. Test inside that context and probe its limits.</li>
+<li>Define success with measurable criteria (accuracy, failure handling), not with the label.</li></ul></details></div>
+
+<h2>Scenario 2: a model from a public hub</h2>
+<div class="card"><p><strong>Situation.</strong> A developer wants to use a popular pre-trained model and fine-tune it on 2,000 of your own images.</p>
+<p><strong>Your task.</strong> List the questions you ask before agreeing.</p>
+<details><summary>Model answer</summary><ul>
+<li>What data was it trained on, and what is its licence and documentation?</li>
+<li>Does that data match our users and conditions? Could it carry bias?</li>
+<li>Which version are we on, and what happens if it is updated or withdrawn?</li>
+<li>How will we test the adapted model with our own, separate test data?</li></ul></details></div>
+
+<h2>Scenario 3: "Just give me pass or fail"</h2>
+<div class="card"><p><strong>Situation.</strong> A manager wants every test for the AI feature to be a simple pass or fail, like for the rest of the app.</p>
+<p><strong>Your task.</strong> Explain why that is hard and propose a way forward.</p>
+<details><summary>Model answer</summary><ul>
+<li>For many AI outputs there is no single exact right answer (the test oracle problem), and results can vary between runs.</li>
+<li>Agree acceptance thresholds on metrics, for example a minimum accuracy on a defined test set.</li>
+<li>Keep conventional pass/fail tests for the conventional parts of the app.</li>
+<li>Re-run the set after every retraining or model change.</li></ul></details></div>
+
+<h2>Scenario 4: a third-party AI service</h2>
+<div class="card"><p><strong>Situation.</strong> The team plans to use a vendor's AI web service and says "it is the vendor's job to test it".</p>
+<p><strong>Your task.</strong> Respond.</p>
+<details><summary>Model answer</summary><ul>
+<li>The vendor tests it in general, but only we know our context and data, so we must test fit for our use.</li>
+<li>Treat it as a black box, build a regression set, and re-run it when the vendor changes the service.</li>
+<li>Check contract terms on versions, data use and privacy (for example GDPR).</li></ul></details></div>
+
+<nav class="pager"><a href="practice-ch1.html">&larr; Practice</a><a href="index.html">All chapters</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>
