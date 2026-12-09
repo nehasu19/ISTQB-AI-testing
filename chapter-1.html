@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 1: Types of AI – CT-AI Study Notes</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="index.html">All chapters</a></header>
+<main>
+<p class="soon">Chapter 1</p>
+<h1>Introduction to AI: the different types of AI</h1>
+<p>"AI" is used for many things, from a spam filter to science-fiction robots. A useful first step is to sort systems by how broad their abilities are. The usual three levels are narrow, general and super AI. As a tester, you will almost certainly work with only the first.</p>
+
+<h2>What is AI? (definition and AI effect)</h2>
+<p class="soon">Syllabus v1.0 §1.1 (my summary; check against the PDF)</p>
+<p>There is no single agreed definition of AI. In practice it means systems that do things we would normally expect human intelligence for, such as seeing, understanding language, learning or deciding. The meaning moves with time: after a technique becomes routine, people stop calling it AI. This is the <strong>AI effect</strong>, and it is why you should judge a system by what it does, not by the label. An <strong>AI-based system</strong> is a system that includes at least one AI component.</p>
+
+<img class="hero" src="images/ai-levels.svg" alt="Diagram: narrow AI exists today; general and super AI are hypothetical">
+
+<h2>1. Narrow AI (weak AI, ANI)</h2>
+<p class="soon">Syllabus v1.0 §1.2 (AI-1.2.1)</p>
+<div class="card"><img class="icon" src="images/narrow.svg" alt="">
+<p>A narrow AI system is built and trained for one specific task, or a small set of closely related ones. It can be excellent at that task, even better than people, but it cannot carry its skill over to an unrelated job.</p>
+<ul>
+<li>Examples: image classification, <a href="https://en.wikipedia.org/wiki/Naive_Bayes_spam_filtering">spam filtering</a>, recommendation engines, speech recognition, route planning, chess engines, fraud detection.</li>
+<li>It does not "understand" the world. It finds patterns in data or follows rules for its own domain.</li>
+<li>Outside its intended context it can fail in odd ways, for instance a vision model confused by lighting it never saw in training.</li>
+</ul>
+<p><strong>Status today:</strong> this is all the AI that exists in real products. Today's chatbots and generative models are also usually counted here: they handle many language tasks, but they are still trained systems with known limits, not human-level minds.</p>
+</div>
+
+<h3>Narrow AI in the real world</h3>
+<div class="gallery">
+<figure><img src="images/ex-spam.svg" alt="Email inbox with a spam folder"><figcaption>Spam filter</figcaption></figure>
+<figure><img src="images/ex-voice.svg" alt="Smart speaker with sound waves"><figcaption>Voice assistant</figcaption></figure>
+<figure><img src="images/ex-recommend.svg" alt="Play button with a thumbs up"><figcaption>Recommendations</figcaption></figure>
+<figure><img src="images/ex-car.svg" alt="Car with sensor beams"><figcaption>Driver assistance</figcaption></figure>
+<figure><img src="images/ex-chess.svg" alt="Chess pieces"><figcaption>Chess engine</figcaption></figure>
+<figure><img src="images/ex-medical.svg" alt="Medical scan with a marked area"><figcaption>Scan analysis</figcaption></figure>
+</div>
+<p class="soon">Illustrations drawn for this site. General and super AI have no real-world example, only fiction (see the links above).</p>
+
+<h2>2. General AI (AGI, strong AI)</h2>
+<div class="card"><img class="icon" src="images/general.svg" alt="">
+<p>General AI is a hypothetical system that could learn and perform any intellectual task a human can: reason, plan, learn a new skill from few examples, and apply knowledge across very different areas, without being rebuilt for each one.</p>
+<ul>
+<li>Examples: none exist. Fictional ones, such as <a href="https://en.wikipedia.org/wiki/Data_(Star_Trek)">Data</a> from Star Trek, <a href="https://en.wikipedia.org/wiki/HAL_9000">HAL 9000</a> or <a href="https://en.wikipedia.org/wiki/Her_(2013_film)">Samantha in <em>Her</em></a>, are the usual illustration.</li>
+<li>Key idea: flexibility and transfer of learning between domains.</li>
+</ul>
+<p><strong>Status today:</strong> research goal only. Experts disagree on whether and when it could be reached.</p>
+</div>
+
+<h2>3. Super AI (ASI)</h2>
+<div class="card"><img class="icon" src="images/super.svg" alt="">
+<p>Super AI would go beyond general AI: a system that outperforms the best humans in practically every field, including creativity, judgement and scientific work.</p>
+<ul>
+<li>Examples: none; fiction such as <a href="https://en.wikipedia.org/wiki/Skynet_(Terminator)">Skynet</a>. Purely theoretical and discussed mainly in philosophy and AI-safety debates.</li>
+<li>Often linked to the idea that a system could improve itself and quickly pass human level.</li>
+</ul>
+<p><strong>Status today:</strong> speculation, and not something a tester can test.</p>
+</div>
+
+<h2>How they differ</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th>Narrow AI</th><th>General AI</th><th>Super AI</th></tr>
+<tr><th>Capability</th><td>One task or domain</td><td>Human-level across many tasks</td><td>Beyond human level everywhere</td></tr>
+<tr><th>Learning</th><td>Trained for its task; does not transfer well</td><td>Learns new tasks flexibly</td><td>Could improve itself</td></tr>
+<tr><th>Examples</th><td>Spam filter, face recognition, recommender, voice assistant</td><td>None yet (fiction)</td><td>None yet (fiction)</td></tr>
+<tr><th>Status today</th><td>In wide use</td><td>Research goal</td><td>Theoretical</td></tr>
+<tr><th>Relevance for testers</th><td>This is what you test: data quality, bias, accuracy, robustness, explainability</td><td>Only a future concern</td><td>Only a future concern</td></tr>
+</table></div>
+
+<h2>AI-based vs conventional systems</h2>
+<p class="soon">Syllabus v1.0 §1.3. The table and points are a plain-language summary; the "Important points" are background to check against the syllabus.</p>
+<p>A conventional system runs logic that developers wrote by hand. In an AI-based system, much of the behaviour is learned from data by a model. Most real products mix both: the AI part is one component inside ordinary code.</p>
+<div class="table-wrap"><table>
+<tr><th></th><th>Conventional system</th><th>AI-based system</th></tr>
+<tr><th>Where behaviour comes from</th><td>Rules written by developers</td><td>A model trained on data</td></tr>
+<tr><th>Output</th><td>Same input gives the same output (deterministic)</td><td>Often probabilistic; may vary or be "mostly right"</td></tr>
+<tr><th>Expected result (test oracle)</th><td>Usually exact and known</td><td>Often unclear or only approximate, so tests use thresholds and metrics</td></tr>
+<tr><th>Main source of defects</th><td>Code and requirements</td><td>Also data, model choice and training</td></tr>
+<tr><th>Change over time</th><td>Changes only when the code is changed</td><td>May change when retrained, or learn while running</td></tr>
+<tr><th>Explaining a result</th><td>Trace the code path</td><td>Can be hard, especially for deep neural networks</td></tr>
+</table></div>
+<div class="card">
+<h3 style="margin-top:0">Important points</h3>
+<ul>
+<li><strong>Data is part of the system.</strong> Bad, biased or incomplete training data produces a faulty system even when the code is perfect.</li>
+<li><strong>Test oracle problem.</strong> You often cannot say exactly what the right answer is, so you judge by accuracy or other metrics, not by a single pass/fail.</li>
+<li><strong>Non-determinism.</strong> Some AI systems give different results on repeat runs, so one passing test proves little.</li>
+<li><strong>Bias and fairness.</strong> A model can pick up unwanted patterns from its data and treat groups unfairly.</li>
+<li><strong>Explainability.</strong> Hard-to-explain decisions make debugging, trust and compliance harder.</li>
+<li><strong>Evolving behaviour.</strong> Retraining or self-learning can change behaviour after release, so regression testing continues in operation.</li>
+<li><strong>Conventional testing still applies.</strong> The non-AI code, integration, performance and security around the model are tested the usual way.</li>
+</ul>
+</div>
+
+<h2>AI technologies</h2>
+<p class="soon">Syllabus v1.0 §1.4 (my summary; check the exact list against the PDF)</p>
+<p>"AI" is not one technique. Many different technologies can be used to build an AI-based system, and one product often combines several.</p>
+<div class="card">
+<ul>
+<li><strong>Search algorithms:</strong> explore possible moves or paths to find a good solution, for example route finding or game-playing.</li>
+<li><strong>Reasoning techniques:</strong> apply explicit knowledge and rules to reach conclusions, for example rule engines and expert systems. Behaviour is written down, not learned from data.</li>
+<li><strong>Machine learning (ML):</strong> learns patterns from data. It includes neural networks and deep learning, and is the technology most CT-AI content focuses on.</li>
+<li><strong>Other computational-intelligence methods:</strong> for example evolutionary algorithms, which improve candidate solutions over many rounds.</li>
+</ul>
+<p>Tester's view: rule-based reasoning is much closer to conventional testing, while ML brings the data, oracle and bias problems above.</p>
+</div>
+
+<h2>AI development frameworks</h2>
+<p class="soon">Syllabus v1.0 §1.5 (my summary; check against the PDF)</p>
+<p>Teams rarely build ML from scratch. An AI development framework is a library or toolkit that provides ready-made building blocks such as data handling, model types, training and evaluation.</p>
+<div class="card">
+<ul>
+<li><strong>TensorFlow:</strong> a widely used framework for building and training neural networks.</li>
+<li><strong>PyTorch:</strong> another popular neural-network framework, common in research.</li>
+<li><strong>Keras:</strong> a simpler, higher-level interface for building neural networks.</li>
+<li><strong>scikit-learn:</strong> classic (non-deep) ML algorithms such as classification and regression.</li>
+</ul>
+<p>Tester's view: the framework is a dependency, so versions, defaults and bugs in it can change model behaviour. Record the framework and version used, and re-test after upgrading.</p>
+</div>
+
+<h2>Hardware for AI-based systems</h2>
+<p class="soon">Syllabus v1.0 §1.6 (my summary; check against the PDF)</p>
+<div class="card">
+<p>Training and running ML models means a huge number of calculations, so the hardware matters.</p>
+<ul>
+<li><strong>CPU:</strong> general purpose, fine for small models but slow for large neural networks.</li>
+<li><strong>GPU:</strong> does many calculations in parallel, so it is the usual choice for training and running neural networks.</li>
+<li><strong>TPU and other AI accelerators:</strong> chips designed specifically for neural-network maths, in data centres or on devices.</li>
+<li><strong>Edge devices:</strong> phones, cameras and cars run models locally, with less power and memory.</li>
+</ul>
+<p>Tester's view: results and speed can differ between hardware, so test on hardware like production, and check performance, memory and energy use.</p>
+</div>
+
+<h2>AI as a Service (AIaaS)</h2>
+<p class="soon">Syllabus v1.0 §1.7 (AI-1.7.1)</p>
+<div class="card">
+<p>AIaaS means using AI components provided by a third party, usually through a web service or API, instead of building and training your own. Examples: speech-to-text, translation, image recognition or a hosted language model.</p>
+<ul>
+<li><strong>Benefits:</strong> fast to start, no need for your own data science team or training hardware.</li>
+<li><strong>Risks:</strong> you do not control or see the model or its training data, it may change without notice, and it may not fit your context.</li>
+</ul>
+<p>Tester's view: test it as a black box in your own context, and re-test when the provider updates it. Check contract terms on versions and data use.</p>
+</div>
+
+<h2>Pre-trained models and transfer learning</h2>
+<p class="soon">Syllabus v1.0 §1.8 (AI-1.8.1)</p>
+<div class="card">
+<p>Training a model from scratch can be costly in data, time and computing power. A <strong>pre-trained model</strong> is one that someone has already trained, for example on a large image or text collection. You can use it as it is, or adapt it to your task with <strong>transfer learning</strong>: start from the existing model and train it a bit more on your own, smaller dataset.</p>
+<p><strong>Risks:</strong></p>
+<ul>
+<li>The original training data is often unknown, so hidden bias or gaps may come with the model.</li>
+<li>The model may not fit your context, and a mismatch can hurt accuracy.</li>
+<li>Flaws in the base model carry over into the adapted one.</li>
+<li>The pre-trained model may be updated or withdrawn, and its documentation may be thin.</li>
+</ul>
+<p>Tester's view: do not assume it is good because it is popular. Test it with data from your own use case.</p>
+</div>
+
+<h2>Standards, regulations and AI</h2>
+<p class="soon">Syllabus v1.0 §1.9 (my summary; check against the PDF)</p>
+<div class="card">
+<p>AI-based systems are covered by standards and law, and testers need to know the basics.</p>
+<ul>
+<li><strong>Standards:</strong> bodies such as ISO and IEC publish AI standards, for example on terminology, quality and trustworthiness.</li>
+<li><strong>GDPR:</strong> the EU data-protection law applies when personal data is used to train or run a model, including rules on automated decisions about people.</li>
+<li><strong>Sector and AI-specific rules:</strong> for example safety rules in cars or medicine, and AI laws such as the EU AI Act, which set requirements by risk level.</li>
+</ul>
+<p>Tester's view: regulations create testable requirements, such as documentation, fairness, transparency and data handling. Ask early which ones apply.</p>
+</div>
+
+<h2>Why this matters for a tester</h2>
+<p class="soon">Background (not in syllabus): study advice.</p>
+<ul>
+<li><strong>Know the claim.</strong> When a product is called "AI", check what it can actually do. Almost always it is narrow, so its limits and intended context must be tested.</li>
+<li><strong>AI-based vs conventional systems.</strong> A conventional system follows rules a developer wrote. Many AI-based systems learn behaviour from data, so the same input can need statistical judgement, and the expected result is not always exactly defined.</li>
+<li><strong>The "<a href="https://en.wikipedia.org/wiki/AI_effect">AI effect</a>".</strong> Once a technique becomes routine, people stop calling it AI. So the boundary of "what counts as AI" keeps moving; do not rely on the label.</li>
+<li><strong>Quality depends on data.</strong> Narrow AI is only as good as its training data and its model, which is why later chapters focus on data, bias and metrics.</li>
+</ul>
+
+<div class="card takeaways">
+<h2 style="margin-top:0">Key takeaways</h2>
+<ul>
+<li>Narrow AI = one task, exists today. General AI = any human task, hypothetical. Super AI = beyond humans, hypothetical.</li>
+<li>All real AI-based systems you test today are narrow AI.</li>
+<li>They can be strong at their task but brittle outside it.</li>
+<li>The term "AI" shifts over time (AI effect), so judge a system by what it does.</li>
+<li>AI-based systems learn from data; conventional ones follow written rules. Data quality and the test oracle become central.</li>
+<li>GPUs/TPUs speed up ML; AIaaS and pre-trained models save effort but bring unknown-data and fit risks.</li>
+<li>Regulations such as the GDPR and the EU AI Act create requirements you can test.</li>
+</ul>
+</div>
+
+<h2>Quick quiz</h2>
+<p>Click a question to reveal the answer.</p>
+<details><summary>1. A model detects fraudulent card payments and nothing else. Which type of AI is it?</summary><p>Narrow AI. It is trained for a single task.</p></details>
+<details><summary>2. Which type could learn any intellectual task a human can?</summary><p>General AI (AGI). It does not exist yet.</p></details>
+<details><summary>3. Which type would exceed the best humans in nearly every field?</summary><p>Super AI (ASI), which is purely theoretical.</p></details>
+<details><summary>4. True or false: today's chatbots are proof that general AI exists.</summary><p>False. They are still trained systems with clear limits and are generally treated as narrow AI.</p></details>
+<details><summary>5. Which type are you most likely to test in your job?</summary><p>Narrow AI, since it is the only kind in real use.</p></details>
+
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://www.istqb.org/certifications/certified-tester-ai-testing-ct-ai">Official ISTQB CT-AI page</a> (syllabus and sample exams)</li>
+<li><a href="https://en.wikipedia.org/wiki/Weak_artificial_intelligence">Weak (narrow) AI</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Artificial_general_intelligence">Artificial general intelligence</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Superintelligence">Superintelligence</a></li>
+</ul>
+
+<p><a href="case-study.html"><strong>Worked example: test cases for resume-check &rarr;</strong></a></p>
+<p><a href="glossary.html"><strong>Chapter 1 glossary &rarr;</strong></a></p>
+<details><summary>6. Why can a pre-trained model be risky?</summary><p>Its training data and bias are often unknown, it may not fit your context, and its flaws carry over when you adapt it with transfer learning.</p></details>
+<details><summary>7. What is AIaaS?</summary><p>Using AI components from a third party, usually through a web service, instead of building your own.</p></details>
+<details><summary>8. Which hardware is most often used to train neural networks?</summary><p>GPUs (and AI accelerators such as TPUs), because they calculate in parallel.</p></details>
+
+<nav class="pager"><a href="index.html">&larr; All chapters</a><span class="soon">Chapter 2 coming soon</span></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>
