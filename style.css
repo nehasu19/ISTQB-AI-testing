@@ -73,3 +73,6 @@ details[open]>summary::before{transform:rotate(90deg)}
 .banner{display:block;width:100vw;margin:0 calc(50% - 50vw) 1rem}
 .banner img{display:block;width:100%;height:auto}
 html{overflow-x:clip}
+/* wider content column, like a course site */
+main,footer{max-width:1240px;padding-left:2rem;padding-right:2rem}
+.hero{max-width:900px}
