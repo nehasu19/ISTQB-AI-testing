@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 400" role="img" aria-label="Smiling learner resting her chin on her hands, next to the course title">
+  <rect width="1340" height="400" fill="#f7f9fa"/>
+  <polygon points="560,400 1215,0 1340,0 1340,400" fill="#e8e800"/>
+
+  <!-- left: headline space -->
+  <text x="80" y="135" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#5624d0" letter-spacing="2">ISTQB CT-AI</text>
+  <text x="80" y="195" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="48" font-weight="800" fill="#1d1e33">AI Testing,</text>
+  <text x="80" y="250" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="48" font-weight="800" fill="#1d1e33">explained simply.</text>
+  <rect x="80" y="285" width="200" height="48" rx="4" fill="#5624d0"/>
+  <text x="180" y="316" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#fff">Start learning →</text>
+
+  <!-- person (flat illustration) -->
+  <path d="M785,205 C768,120 800,52 862,52 C926,52 958,120 940,208 C925,220 905,214 900,200 L822,200 C812,214 795,216 785,205 Z" fill="#e3c27e"/>
+  <rect x="832" y="190" width="58" height="60" fill="#e9b996"/>
+  <path d="M700,400 C705,300 742,252 805,240 L918,240 C980,252 1012,300 1018,400 Z" fill="#e8481c"/>
+  <path d="M818,240 Q861,275 904,240" fill="none" stroke="#c63a12" stroke-width="5"/>
+  <ellipse cx="861" cy="142" rx="60" ry="76" fill="#f1c7a8"/>
+  <path d="M800,125 C804,76 840,60 868,62 C908,64 930,96 926,132 C904,104 870,95 840,103 C822,108 808,117 800,125 Z" fill="#ecd394"/>
+  <path d="M800,125 C796,160 800,190 812,205 L800,206 C786,180 786,145 800,125 Z" fill="#ecd394"/>
+  <path d="M926,132 C930,165 925,192 912,206 L926,206 C938,180 938,150 926,132 Z" fill="#ecd394"/>
+  <ellipse cx="842" cy="146" rx="5" ry="4" fill="#3d4a5c"/>
+  <ellipse cx="884" cy="146" rx="5" ry="4" fill="#3d4a5c"/>
+  <path d="M832,134 Q842,128 852,133 M874,133 Q884,128 894,134" fill="none" stroke="#b8935a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M845,182 Q862,195 880,182" fill="none" stroke="#c8506a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M732,400 L772,400 L858,248 L824,232 Z" fill="#f1c7a8"/>
+  <path d="M990,400 L950,400 L866,248 L898,232 Z" fill="#e9b996"/>
+  <ellipse cx="842" cy="238" rx="34" ry="21" fill="#f1c7a8"/>
+  <ellipse cx="882" cy="236" rx="34" ry="21" fill="#e9b996"/>
+  <path d="M852,222 Q862,232 860,250" fill="none" stroke="#d9a27f" stroke-width="3" stroke-linecap="round"/>
+</svg>
