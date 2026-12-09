@@ -76,3 +76,16 @@ html{overflow-x:clip}
 /* wider content column, like a course site */
 main,footer{max-width:1240px;padding-left:2rem;padding-right:2rem}
 .hero{max-width:900px}
+/* colourful feature cards on the landing page */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin:1.5rem 0}
+.tile{display:flex;flex-direction:column;gap:.3rem;padding:1.1rem 1.2rem;border-radius:12px;color:#fff;text-decoration:none;font-weight:400;box-shadow:0 2px 6px rgba(0,0,0,.08);transition:transform .15s,box-shadow .15s}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.15)}
+.tile b{font-size:1.1rem}.tile span{font-size:.9rem;opacity:.95}.tile .ico{font-size:1.8rem;opacity:1}
+.c1{background:linear-gradient(135deg,#5624d0,#8a63e6)}
+.c2{background:linear-gradient(135deg,#e2a400,#f5c842);color:#1d1e33}
+.c3{background:linear-gradient(135deg,#1e8a5a,#3cc58a)}
+.c4{background:linear-gradient(135deg,#e8481c,#ff7a50)}
+.c5{background:linear-gradient(135deg,#0f6fc6,#4aa3f0)}
+.c6{background:linear-gradient(135deg,#c2185b,#f0629a)}
+.c7{background:linear-gradient(135deg,#00838f,#2fc1cc)}
+.c8{background:linear-gradient(135deg,#1d1e33,#4a4d6e)}
