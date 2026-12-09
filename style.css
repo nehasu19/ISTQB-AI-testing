@@ -70,3 +70,6 @@ details[open]>summary::before{transform:rotate(90deg)}
 .teacher h3{margin:.1rem 0 .3rem}.teacher h3::before{content:"\1F393  "}
 .teacher .lo{font-style:italic;color:var(--muted);margin:.2rem 0}
 .teacher .lo:empty{display:none}
+.banner{display:block;width:100vw;margin:0 calc(50% - 50vw) 1rem}
+.banner img{display:block;width:100%;height:auto}
+html{overflow-x:clip}
