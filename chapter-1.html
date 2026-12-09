@@ -135,7 +135,7 @@
 <p class="soon">Syllabus v1.0 §1.5 · learning objective AI-1.5.1 (K1): identify popular AI development frameworks</p>
 
 <p>Frameworks support the work of building AI: preparing data, choosing algorithms and compiling models to run on processors such as CPUs, GPUs or Cloud TPUs. Some focus on specific domains. The choice also depends on the programming language you use and how easy the framework is to use. The syllabus names these as popular (as of April 2021):</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" id="fw-list"><table>
 <tr><th>Framework</th><th>In one line</th></tr>
 <tr><td>Apache MXNet</td><td>Open-source deep learning framework used by Amazon for AWS</td></tr>
 <tr><td>CNTK</td><td>Microsoft Cognitive Toolkit, open-source deep learning</td></tr>
@@ -145,7 +145,7 @@
 <tr><td>scikit-learn</td><td>Open-source ML library for Python</td></tr>
 <tr><td>TensorFlow</td><td>Open-source ML framework from Google, based on data flow graphs</td></tr>
 </table></div>
-<div class="card teacher"><h3>Teacher's notes</h3><p class="lo">K1: recognise the names and match them to their owner.</p><ul><li>Memory hook for the owners: <strong>MXNet → Amazon, CNTK → Microsoft, Watson → IBM, PyTorch → Facebook, TensorFlow → Google</strong>.</li><li>Keras is an <strong>API on top of</strong> other frameworks, not a separate engine.</li><li>The syllabus notes frameworks keep changing, merging and being replaced; tester takeaway: record the framework and version used.</li></ul></div>
+<div class="card teacher" id="fw-notes"><h3>Teacher's notes</h3><p class="lo">K1: recognise the names and match them to their owner.</p><ul><li>Memory hook for the owners: <strong>MXNet → Amazon, CNTK → Microsoft, Watson → IBM, PyTorch → Facebook, TensorFlow → Google</strong>.</li><li>Keras is an <strong>API on top of</strong> other frameworks, not a separate engine.</li><li>The syllabus notes frameworks keep changing, merging and being replaced; tester takeaway: record the framework and version used.</li></ul></div>
 <p><a href="#top">&uarr; Back to topics</a></p>
 </section>
 <section class="topic" id="hardware">
@@ -153,19 +153,19 @@
 <p class="soon">Syllabus v1.0 §1.6 · learning objective AI-1.6.1 (K2): compare hardware choices for AI-based systems</p>
 
 <p>Training and running a model can need very different hardware. A speech-recognition model may run on a cheap smartphone but need cloud computing to train. A common pattern: <strong>train in the cloud, then deploy to the device</strong>, especially when the device is not always online.</p>
-<div class="card"><p><strong>What ML needs from hardware:</strong></p><ul>
+<div class="card" id="hw-needs"><p><strong>What ML needs from hardware:</strong></p><ul>
 <li><strong>Low-precision arithmetic</strong>, for example 8-bit instead of 32-bit numbers, which is usually enough for ML.</li>
 <li>Handling <strong>large data structures</strong>, such as for matrix multiplication.</li>
 <li><strong>Massively parallel</strong> processing.</li></ul></div>
-<div class="table-wrap"><table>
+<div class="table-wrap" id="hw-compare"><table>
 <tr><th>Hardware</th><th>Fit for ML</th></tr>
 <tr><td>CPU</td><td>General purpose, few cores, supports complex operations ML rarely needs. Higher clock speed but less efficient for ML.</td></tr>
 <tr><td>GPU</td><td>Thousands of simple cores built for parallel image work. Usually beats CPUs for ML and is the best option for small-scale ML.</td></tr>
 <tr><td>ASIC and SoC (AI-specific chips)</td><td>Purpose-built, with many cores, special data management and in-memory processing. Best suited to <strong>edge computing</strong>; training still happens in the cloud.</td></tr>
 <tr><td>Neuromorphic processors</td><td>Still in development; not the usual von Neumann design but loosely copy brain neurons.</td></tr>
 </table></div>
-<p>Examples from the syllabus: NVIDIA GPUs (Volta), Google Cloud TPU and Edge TPU, Intel Nervana and Movidius Myriad, Mobileye EyeQ (cars), Apple Bionic and Huawei Kirin 970 (phones).</p>
-<div class="card teacher"><h3>Teacher's notes</h3><p class="lo">K2: be ready to compare, for example "why a GPU rather than a CPU?"</p><ul><li>Answer pattern: GPU wins because ML needs <strong>massive parallelism</strong>, not complex single operations. A CPU having a faster clock does not help much.</li><li>Remember the three hardware needs: <strong>low precision, large data structures, parallel processing</strong>.</li><li>Edge devices run models; the cloud usually trains them. Tester takeaway: test on hardware like production, because speed and even results can differ.</li></ul></div>
+<p id="hw-examples">Examples from the syllabus: NVIDIA GPUs (Volta), Google Cloud TPU and Edge TPU, Intel Nervana and Movidius Myriad, Mobileye EyeQ (cars), Apple Bionic and Huawei Kirin 970 (phones).</p>
+<div class="card teacher" id="hw-notes"><h3>Teacher's notes</h3><p class="lo">K2: be ready to compare, for example "why a GPU rather than a CPU?"</p><ul><li>Answer pattern: GPU wins because ML needs <strong>massive parallelism</strong>, not complex single operations. A CPU having a faster clock does not help much.</li><li>Remember the three hardware needs: <strong>low precision, large data structures, parallel processing</strong>.</li><li>Edge devices run models; the cloud usually trains them. Tester takeaway: test on hardware like production, because speed and even results can differ.</li></ul></div>
 <p><a href="#top">&uarr; Back to topics</a></p>
 </section>
 <section class="topic" id="aiaas">
@@ -174,32 +174,32 @@
 
 <p>An AI component, such as an ML model, can be <strong>built in-house, downloaded from a third party, or used as a web service (AIaaS)</strong>. A hybrid mix is also possible. With ML as a service, you reach a model over the web, and the provider may also help with data preparation, storage, training, evaluation, tuning, testing and deployment.</p>
 <p>Providers such as AWS and Microsoft offer ready services like face and speech recognition. This lets teams without enough skills or resources use AI, and these models are often trained on bigger, more varied data than a newcomer could collect.</p>
-<div class="card"><h3 style="margin-top:0">Contracts (§1.7.1)</h3><ul>
+<div class="card" id="aiaas-contracts"><h3 style="margin-top:0">Contracts (§1.7.1)</h3><ul>
 <li>Similar to normal cloud SaaS contracts, with a <strong>service-level agreement (SLA)</strong> on availability and security, for example 99.99% uptime and defect response times.</li>
 <li>SLAs <strong>rarely include ML performance metrics</strong> such as accuracy.</li>
 <li>Usually paid by subscription; missed SLAs give <strong>credits</strong>, and liability is otherwise limited. So AIaaS tends to suit <strong>lower-risk applications</strong>.</li>
 <li>Often there is a <strong>free trial instead of an acceptance period</strong>. The customer should use it to test that the service meets its needs, including performance such as accuracy, because the service is not transparent.</li>
 </ul></div>
-<p><strong>Examples (§1.7.2, as of 2021):</strong> IBM Watson Assistant (chatbot, priced per monthly active user), Google Cloud AI and ML products (form parser, document OCR, priced per page), Amazon CodeGuru (reviews ML Java code, priced per line), Microsoft Azure Cognitive Search (priced per search unit).</p>
-<div class="card teacher"><h3>Teacher's notes</h3><p class="lo"></p><ul><li>Three ways to get an AI component: <strong>build, download, or use as a service</strong> (plus hybrid).</li><li>Favourite exam point: SLAs cover uptime and response time, <strong>not accuracy</strong>, so <strong>you</strong> must test accuracy during the trial.</li><li>Limited liability is why AIaaS is mainly used for low-risk applications.</li></ul></div>
+<p id="aiaas-examples"><strong>Examples (§1.7.2, as of 2021):</strong> IBM Watson Assistant (chatbot, priced per monthly active user), Google Cloud AI and ML products (form parser, document OCR, priced per page), Amazon CodeGuru (reviews ML Java code, priced per line), Microsoft Azure Cognitive Search (priced per search unit).</p>
+<div class="card teacher" id="aiaas-notes"><h3>Teacher's notes</h3><p class="lo"></p><ul><li>Three ways to get an AI component: <strong>build, download, or use as a service</strong> (plus hybrid).</li><li>Favourite exam point: SLAs cover uptime and response time, <strong>not accuracy</strong>, so <strong>you</strong> must test accuracy during the trial.</li><li>Limited liability is why AIaaS is mainly used for low-risk applications.</li></ul></div>
 <p><a href="#top">&uarr; Back to topics</a></p>
 </section>
 <section class="topic" id="pretrained">
 <h2>Pre-trained models and transfer learning</h2>
 <p class="soon">Syllabus v1.0 §1.8 · learning objective AI-1.8.1 (K2): explain the use of pre-trained models and their risks</p>
 
-<h3>Why use a pre-trained model? (§1.8.1)</h3>
+<h3 id="pt-why">Why use a pre-trained model? (§1.8.1)</h3>
 <p>Training a model is expensive: preparing data takes a lot of people's time, and training takes a lot of computing power. A cheaper and often better route is to start from a model someone has already trained. Pre-trained models exist for only some technologies, such as neural networks and random forests. Example: rather than training an image classifier yourself on <strong>ImageNet</strong> (over 14 million images in over 1,000 categories), reuse a model already trained on it. A pre-trained model can be embedded as it is, or used as a service (§1.7).</p>
-<h3>Transfer learning (§1.8.2)</h3>
+<h3 id="pt-transfer">Transfer learning (§1.8.2)</h3>
 <p>Transfer learning takes a pre-trained model and changes it for a second, different task. It is used with deep neural networks: early layers learn basic features (for example straight versus curved lines), later layers learn specialised ones. You keep the early layers and retrain the later ones, or fine-tune with new data. It works best when the old and new tasks are similar: going from cat species to dog breeds works much better than going to people's accents. Examples: Inception, VGG, AlexNet, MobileNet (images) and BERT (language).</p>
-<div class="card"><h3 style="margin-top:0">Risks (§1.8.3)</h3><ul>
+<div class="card" id="pt-risks"><h3 style="margin-top:0">Risks (§1.8.3)</h3><ul>
 <li>Less <strong>transparency</strong> than a model you built yourself.</li>
 <li>The original task may be <strong>not similar enough</strong>, and the data scientist may not realise it.</li>
 <li>Different <strong>data preparation</strong> steps then and now can hurt performance.</li>
 <li><strong>Inherited shortcomings</strong>, such as bias, may be undocumented. A rarely used model is likely to have more unknown defects, so test more.</li>
 <li><strong>Inherited vulnerabilities</strong>, such as to adversarial attacks, and attackers may already know them.</li>
 </ul><p>Good documentation of the pre-trained model reduces several of these risks.</p></div>
-<div class="card teacher"><h3>Teacher's notes</h3><p class="lo"></p><ul><li>Exam pairing: <strong>benefit = saves cost and lowers the risk of failure</strong>; <strong>risk = you inherit what you cannot see</strong>.</li><li>Remember the five risks: <strong>transparency, similarity, data preparation, inherited flaws/bias, inherited vulnerabilities</strong>.</li><li>Similarity is key for transfer learning: the closer the tasks, the better it works.</li></ul></div>
+<div class="card teacher" id="pt-notes"><h3>Teacher's notes</h3><p class="lo"></p><ul><li>Exam pairing: <strong>benefit = saves cost and lowers the risk of failure</strong>; <strong>risk = you inherit what you cannot see</strong>.</li><li>Remember the five risks: <strong>transparency, similarity, data preparation, inherited flaws/bias, inherited vulnerabilities</strong>.</li><li>Similarity is key for transfer learning: the closer the tasks, the better it works.</li></ul></div>
 <p><a href="#top">&uarr; Back to topics</a></p>
 </section>
 <section class="topic" id="standards">
@@ -207,14 +207,14 @@
 <p class="soon">Syllabus v1.0 §1.9 · learning objective AI-1.9.1 (K2): describe how standards apply to AI-based systems</p>
 
 <div class="card"><ul>
-<li><strong>International:</strong> ISO/IEC JTC 1 makes IT standards. Its subcommittee <strong>SC 42</strong> (set up in 2017) works on AI, and <strong>SC 7</strong> (software and systems engineering) published a technical report on testing AI-based systems.</li>
-<li><strong>Regional and national:</strong> for example European standards, and the German body <strong>DIN</strong>'s AI Quality Metamodel.</li>
-<li><strong>Industry bodies:</strong> for example the <strong>IEEE</strong> global initiative on ethics for AI and autonomous systems.</li>
-<li><strong>GDPR</strong> (EU, since May 2018): duties on personal data and automated decision-making, including assessing system performance, reducing discrimination and people's right not to be subject to purely automated decisions. For testing, the key point is that personal data, <strong>including predictions, must be accurate</strong>: not every prediction, but accurate enough for the purpose.</li>
-<li><strong>Safety-related systems:</strong> sector standards apply, for example <strong>ISO 26262</strong> and <strong>ISO/PAS 21448 (SOTIF)</strong> for cars. Governments can make them mandatory.</li>
+<li id="std-intl"><strong>International:</strong> ISO/IEC JTC 1 makes IT standards. Its subcommittee <strong>SC 42</strong> (set up in 2017) works on AI, and <strong>SC 7</strong> (software and systems engineering) published a technical report on testing AI-based systems.</li>
+<li id="std-regional"><strong>Regional and national:</strong> for example European standards, and the German body <strong>DIN</strong>'s AI Quality Metamodel.</li>
+<li id="std-industry"><strong>Industry bodies:</strong> for example the <strong>IEEE</strong> global initiative on ethics for AI and autonomous systems.</li>
+<li id="std-gdpr"><strong>GDPR</strong> (EU, since May 2018): duties on personal data and automated decision-making, including assessing system performance, reducing discrimination and people's right not to be subject to purely automated decisions. For testing, the key point is that personal data, <strong>including predictions, must be accurate</strong>: not every prediction, but accurate enough for the purpose.</li>
+<li id="std-safety"><strong>Safety-related systems:</strong> sector standards apply, for example <strong>ISO 26262</strong> and <strong>ISO/PAS 21448 (SOTIF)</strong> for cars. Governments can make them mandatory.</li>
 </ul></div>
 <p class="soon">Background (not in syllabus v1.0): the EU AI Act came later and also sets requirements by risk level.</p>
-<div class="card teacher"><h3>Teacher's notes</h3><p class="lo"></p><ul><li>Key idea: <strong>standards are voluntary on their own</strong>; they become mandatory through <strong>law or contract</strong>. Many teams follow them anyway for quality.</li><li>GDPR from a tester's view = <strong>accuracy of personal data and predictions</strong>, "accurate enough for the purpose".</li><li>Name-match for the exam: SC 42 → AI, SC 7 → software engineering, DIN → AI Quality Metamodel, ISO 26262 / SOTIF → automotive.</li></ul></div>
+<div class="card teacher" id="std-notes"><h3>Teacher's notes</h3><p class="lo"></p><ul><li>Key idea: <strong>standards are voluntary on their own</strong>; they become mandatory through <strong>law or contract</strong>. Many teams follow them anyway for quality.</li><li>GDPR from a tester's view = <strong>accuracy of personal data and predictions</strong>, "accurate enough for the purpose".</li><li>Name-match for the exam: SC 42 → AI, SC 7 → software engineering, DIN → AI Quality Metamodel, ISO 26262 / SOTIF → automotive.</li></ul></div>
 <p><a href="#top">&uarr; Back to topics</a></p>
 </section>
 <section class="topic" id="why">
