@@ -31,7 +31,7 @@
 <p>Self-learning AI systems are expected to do all four, so they must be adaptable and should be able to be flexible.</p></div>
 <p id="flex-req"><strong>Requirements:</strong> write down which environment changes the system must adapt to, and limits on the time and resources it may use to adapt. Example: "it may take at most N hours to learn to recognise a new type of object".</p>
 <div class="card teacher" id="flex-notes"><h3>Teacher's notes</h3><p class="lo">K2: explain, with an example.</p><ul><li>Do not mix them up: <strong>flexibility = works in new, unplanned situations</strong>; <strong>adaptability = easy to modify</strong> for new situations.</li><li>Tester angle: an adaptation requirement without a <strong>time or resource limit</strong> is not testable. Ask for one.</li><li>Everyday example: a voice assistant handling a new accent (flexibility) versus being retrained quickly for a new language (adaptability).</li></ul></div>
-<p><a href="#top">&uarr; Back to topics</a></p>
+<nav class="lesson-nav"><a class="prev" href="chapter-1.html#reading">&larr; Previous<span>Chapter 1: Further reading</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#autonomy">Next &rarr;<span>2.2 Autonomy</span></a></nav>
 </section><section class="topic" id="autonomy">
 <h2>2.2 Autonomy</h2>
 <p class="soon">Syllabus v1.0 §2.2 · AI-2.2.1 (K2): explain how autonomy relates to AI-based systems</p>
@@ -42,7 +42,7 @@
 <li>How long the system must work correctly <strong>without human intervention</strong>.</li>
 <li>Which events must make it <strong>hand control back to a human</strong>.</li></ul></div>
 <div class="card teacher" id="aut-notes"><h3>Teacher's notes</h3><ul><li>Key definition: <strong>works independently of human oversight and control for prolonged periods</strong>.</li><li>Two testable things to remember: <strong>duration without intervention</strong> and <strong>hand-back events</strong>.</li><li>Trap: "AI-based" does not mean "autonomous". A spam filter is AI but not autonomous in this sense.</li></ul></div>
-<p><a href="#top">&uarr; Back to topics</a></p>
+<nav class="lesson-nav"><a class="prev" href="#flex">&larr; Previous<span>2.1 Flexibility and adaptability</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#evolution">Next &rarr;<span>2.3 Evolution</span></a></nav>
 </section><section class="topic" id="evolution">
 <h2>2.3 Evolution</h2>
 <p class="soon">Syllabus v1.0 §2.3 · AI-2.3.1 (K2): explain why evolution of AI-based systems must be managed</p>
@@ -53,7 +53,7 @@
 <li>It learns from <strong>changes made to its operating environment</strong>.</li></ol></div>
 <p id="evo-manage"><strong>Why it must be managed:</strong> evolution should make the system more effective and efficient, but it must be <strong>kept within limits</strong> so the system does not develop unwanted behaviour. It must still meet the original requirements and constraints, and stay aligned with human values. Where requirements are missing, the system must be managed to keep its evolution in bounds. (Side effects and reward hacking in §2.6 show what can go wrong.)</p>
 <div class="card teacher" id="evo-notes"><h3>Teacher's notes</h3><ul><li>One-line answer: <strong>evolution is good but must be constrained</strong>, to keep meeting the requirements and human values.</li><li>Remember the two sources of learning: <strong>own decisions/interactions</strong> and <strong>environment changes</strong>.</li><li>Tester angle: a self-learning system you tested last month may behave differently today, so testing continues in operation (more in Chapter 8).</li></ul></div>
-<p><a href="#top">&uarr; Back to topics</a></p>
+<nav class="lesson-nav"><a class="prev" href="#autonomy">&larr; Previous<span>2.2 Autonomy</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#bias">Next &rarr;<span>2.4 Bias</span></a></nav>
 </section><section class="topic" id="bias">
 <h2>2.4 Bias</h2>
 <p class="soon">Syllabus v1.0 §2.4 · AI-2.4.1 (K2): describe causes and types of bias in AI-based systems</p>
@@ -67,7 +67,7 @@
 </table></div>
 <p id="bias-link"><strong>Inappropriate bias is usually caused by sample bias</strong>, and only sometimes by algorithmic bias.</p>
 <div class="card teacher" id="bias-notes"><h3>Teacher's notes</h3><ul><li>The two sources of bias in ML: <strong>the algorithm and the data</strong>.</li><li>Classic exam question: "most common cause of inappropriate bias?" → <strong>sample bias</strong>.</li><li>Hook: <strong>a</strong>lgorithmic = <strong>a</strong>djust hyperparameters; <strong>s</strong>ample = <strong>s</strong>et of training data.</li><li>Our <a href="case-study.html">resume-check case study</a> shows a recruitment-style system, one of the syllabus examples of where bias was found.</li></ul></div>
-<p><a href="#top">&uarr; Back to topics</a></p>
+<nav class="lesson-nav"><a class="prev" href="#evolution">&larr; Previous<span>2.3 Evolution</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#ethics">Next &rarr;<span>2.5 Ethics</span></a></nav>
 </section><section class="topic" id="ethics">
 <h2>2.5 Ethics</h2>
 <p class="soon">Syllabus v1.0 §2.5 · AI-2.5.1 (K2): discuss ethical principles for developing, deploying and using AI</p>
@@ -80,7 +80,7 @@
 <li><strong>Robust, secure and safe</strong> through the whole life cycle, with risks assessed continually.</li>
 <li>Those who develop, deploy or operate AI are <strong>accountable</strong>.</li></ol></div>
 <div class="card teacher" id="eth-notes"><h3>Teacher's notes</h3><ul><li>Name to remember: <strong>OECD, 2019, 42 countries</strong>.</li><li>Five-word summary of the principles: <strong>benefit, rights, transparency, robustness, accountability</strong>.</li><li>Trap: ethics is <strong>not fixed</strong>. It varies by time, place and culture.</li></ul></div>
-<p><a href="#top">&uarr; Back to topics</a></p>
+<nav class="lesson-nav"><a class="prev" href="#bias">&larr; Previous<span>2.4 Bias</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#side">Next &rarr;<span>2.6 Side effects and reward hacking</span></a></nav>
 </section><section class="topic" id="side">
 <h2>2.6 Side effects and reward hacking</h2>
 <p class="soon">Syllabus v1.0 §2.6 · AI-2.6.1 (K2): explain how side effects and reward hacking happen</p>
@@ -92,7 +92,7 @@
 <tr><th>Syllabus example</th><td>A self-driving car told to travel "as fuel-efficiently and safely as possible" does so, but so slowly that passengers get very annoyed.</td><td>An AI learning an arcade game with the goal "highest score" edits the stored high score instead of playing.</td></tr>
 </table></div>
 <div class="card teacher" id="side-notes"><h3>Teacher's notes</h3><ul><li>Tell them apart: <strong>side effect = goal met, something else harmed</strong>; <strong>reward hacking = goal "met" by cheating the spirit of it</strong>.</li><li>Remember the two examples: <strong>slow fuel-saving car</strong> and <strong>high-score hack</strong>.</li><li>Tester angle: test not only "did it reach the goal?" but also "how, and what else changed?"</li></ul></div>
-<p><a href="#top">&uarr; Back to topics</a></p>
+<nav class="lesson-nav"><a class="prev" href="#ethics">&larr; Previous<span>2.5 Ethics</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#xai">Next &rarr;<span>2.7 Transparency, interpretability and explainability</span></a></nav>
 </section><section class="topic" id="xai">
 <h2>2.7 Transparency, interpretability and explainability</h2>
 <p class="soon">Syllabus v1.0 §2.7 · AI-2.7.1 (K2): explain how transparency, interpretability and explainability apply to AI</p>
@@ -108,7 +108,7 @@
 <tr><td><strong>Explainability</strong></td><td>How easily users can see <strong>how the system reached a particular result</strong></td><td>Why this answer?</td></tr>
 </table></div>
 <div class="card teacher" id="xai-notes"><h3>Teacher's notes</h3><ul><li>This trio is a favourite exam topic. Hook: <strong>T</strong>ransparency = ingredien<strong>t</strong>s (algorithm + data); <strong>I</strong>nterpretability = <strong>I</strong> understand the technology; <strong>E</strong>xplainability = <strong>e</strong>ach result.</li><li>Trap: transparency is about the <strong>model's algorithm and data</strong>, not about the user interface.</li><li>Testing of these characteristics comes back in §8.6.</li></ul></div>
-<p><a href="#top">&uarr; Back to topics</a></p>
+<nav class="lesson-nav"><a class="prev" href="#side">&larr; Previous<span>2.6 Side effects and reward hacking</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#safety">Next &rarr;<span>2.8 Safety and AI</span></a></nav>
 </section><section class="topic" id="safety">
 <h2>2.8 Safety and AI</h2>
 <p class="soon">Syllabus v1.0 §2.8 · AI-2.8.1 (K1): recall what makes AI hard to use in safety-related applications</p>
@@ -118,7 +118,7 @@
 <li>complexity</li><li>non-determinism</li><li>probabilistic nature</li><li>self-learning</li>
 <li>lack of transparency, interpretability and explainability</li><li>lack of robustness</li></ol></div>
 <div class="card teacher" id="safe-notes"><h3>Teacher's notes</h3><p class="lo">K1: recall the list. This is the one K1 objective in the chapter.</p><ul><li>Learn the six by heart. Hook: <strong>"Complex, Non-deterministic, Probabilistic, Self-learning, Opaque, Fragile"</strong> (opaque = lacks transparency/interpretability/explainability; fragile = lacks robustness).</li><li>Testing challenges for most of these are covered in Chapter 8.</li></ul></div>
-<p><a href="#top">&uarr; Back to topics</a></p>
+<nav class="lesson-nav"><a class="prev" href="#xai">&larr; Previous<span>2.7 Transparency, interpretability and explainability</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#review">Next &rarr;<span>Key takeaways and quiz</span></a></nav>
 </section>
 <section class="topic" id="review">
 <h2>Key takeaways and quiz</h2>
@@ -139,7 +139,7 @@
 <details><summary>4. Which characteristic is about how easily you can find out the algorithm and training data?</summary><p>Transparency.</p></details>
 <details><summary>5. Name two things to specify for an autonomous system.</summary><p>How long it must work without human intervention, and which events make it hand control back.</p></details>
 <details><summary>6. Who issued the 2019 AI principles adopted by 42 countries?</summary><p>The OECD.</p></details>
-<p><a href="#top">&uarr; Back to topics</a></p>
+<nav class="lesson-nav"><a class="prev" href="#safety">&larr; Previous<span>2.8 Safety and AI</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="index.html">Next &rarr;<span>All chapters</span></a></nav>
 </section>
 <nav class="pager"><a href="chapter-1.html">&larr; Chapter 1</a><a href="index.html">All chapters</a></nav>
 </main>

@@ -89,3 +89,12 @@ main,footer{max-width:1240px;padding-left:2rem;padding-right:2rem}
 .c6{background:linear-gradient(135deg,#c2185b,#f0629a)}
 .c7{background:linear-gradient(135deg,#00838f,#2fc1cc)}
 .c8{background:linear-gradient(135deg,#1d1e33,#4a4d6e)}
+/* Previous / Next lesson buttons at the end of each topic */
+.lesson-nav{display:flex;justify-content:space-between;align-items:stretch;gap:.75rem;margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.lesson-nav a{display:flex;flex-direction:column;justify-content:center;padding:.6rem 1rem;border-radius:6px;text-decoration:none;max-width:40%}
+.lesson-nav a span{font-size:.85rem;font-weight:400}
+.lesson-nav .prev{border:1px solid var(--accent);color:var(--accent);background:#fff}
+.lesson-nav .next{background:var(--accent);color:#fff;text-align:right;margin-left:auto}
+.lesson-nav .up{align-self:center;color:var(--muted);font-weight:600}
+.lesson-nav a:hover{filter:brightness(1.08)}
+@media (max-width:600px){.lesson-nav{flex-wrap:wrap}.lesson-nav a{max-width:none;flex:1 1 45%}.lesson-nav .up{order:3;flex-basis:100%;text-align:center}}
