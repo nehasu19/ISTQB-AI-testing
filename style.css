@@ -98,3 +98,6 @@ main,footer{max-width:1240px;padding-left:2rem;padding-right:2rem}
 .lesson-nav .up{align-self:center;color:var(--muted);font-weight:600}
 .lesson-nav a:hover{filter:brightness(1.08)}
 @media (max-width:600px){.lesson-nav{flex-wrap:wrap}.lesson-nav a{max-width:none;flex:1 1 45%}.lesson-nav .up{order:3;flex-basis:100%;text-align:center}}
+/* study path: five numbered step cards */
+.path{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.tile .step{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
