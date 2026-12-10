@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 3: Machine learning (ML) – overview – CT-AI Study Notes</title>
+<meta name="description" content="ISTQB CT-AI Chapter 3 explained: supervised, unsupervised and reinforcement learning, the ML workflow, choosing a form of ML and an algorithm, overfitting and underfitting.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/chapter-3.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 3: Machine learning (ML) – overview – CT-AI Study Notes">
+<meta property="og:description" content="ISTQB CT-AI Chapter 3 explained: supervised, unsupervised and reinforcement learning, the ML workflow, choosing a form of ML and an algorithm, overfitting and underfitting."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/chapter-3.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="index.html">All chapters</a></header>
+<main>
+<p class="soon">Chapter 3</p>
+<h1>Chapter 3: Machine learning (ML) – overview</h1>
+<p class="soon">Syllabus v1.0 · 145 minutes · 7 learning objectives (6 × K2, 1 × K3) and 1 hands-on exercise. Checked against the syllabus PDF. Explanations in my own words.</p>
+<p>Chapters 1 and 2 were about AI in general. From here on the syllabus zooms in on <strong>machine learning</strong>, the kind of AI you will test most often. This chapter gives you the big picture: the main forms of ML, how an ML model is built step by step, and the two classic ways a model goes wrong. Keywords to know: association, classification, clustering, data preparation, ML algorithm, ML framework, ML functional performance criteria, ML model, ML training data, ML workflow, model evaluation, model tuning, outlier, overfitting, regression, reinforcement learning, supervised learning, underfitting, unsupervised learning.</p>
+<p class="card"><strong>New here:</strong> this chapter has the first <strong>K3</strong> objective (3.3): you must <em>apply</em> the rules to a scenario, not just explain them. Expect "which form of ML fits this project?" questions.</p>
+<nav class="toc" id="top"><h2>Topics</h2><ol><li><a href="#forms">3.1 Forms of ML</a></li><li><a href="#workflow">3.2 ML workflow</a></li><li><a href="#select">3.3 Selecting a form of ML</a></li><li><a href="#algo">3.4 Factors in ML algorithm selection</a></li><li><a href="#fit">3.5 Overfitting and underfitting</a></li><li><a href="#review">Key takeaways and quiz</a></li></ol></nav>
+
+<section class="topic" id="forms">
+<h2>3.1 Forms of ML</h2>
+<p class="soon">Syllabus v1.0 §3.1 · AI-3.1.1 (K2): describe classification and regression as part of supervised learning · AI-3.1.2 (K2): describe clustering and association as part of unsupervised learning · AI-3.1.3 (K2): describe reinforcement learning</p>
+<p>ML algorithms come in three families. The difference is <strong>what the algorithm learns from</strong>.</p>
+<div class="table-wrap"><table>
+<tr><th>Form</th><th>Learns from</th><th>Problem types</th></tr>
+<tr><td>Supervised learning</td><td>Labelled data: inputs with the correct answer</td><td>Classification, regression</td></tr>
+<tr><td>Unsupervised learning</td><td>Unlabelled data: inputs only</td><td>Clustering, association</td></tr>
+<tr><td>Reinforcement learning</td><td>Interaction with an environment: rewards and penalties</td><td>Decisions over many steps</td></tr>
+</table></div>
+
+<div class="card" id="fm-sup"><h3 style="margin-top:0">3.1.1 Supervised learning</h3>
+<p>The training data comes in pairs: an input and its <strong>label</strong>, the right answer. For example, a photo of a dog with the label "dog". The algorithm learns the link between inputs and labels. The trained model is then tried on new data it has never seen, and it is deployed once its accuracy is good enough.</p>
+<ul><li><strong>Classification:</strong> the output is one of a few fixed <strong>classes</strong>. Examples: face recognition, finding objects in an image, spam or not spam.</li>
+<li><strong>Regression:</strong> the output is a <strong>number</strong>. Examples: predicting a person's age from their habits, predicting tomorrow's share price.</li></ul>
+<p><strong>Watch out:</strong> in ML, "regression" means predicting a number. It has nothing to do with <em>regression testing</em> (checking that a change did not break existing behaviour) from the Foundation syllabus.</p></div>
+
+<div class="card" id="fm-unsup"><h3 style="margin-top:0">3.1.2 Unsupervised learning</h3>
+<p>The training data has <strong>no labels</strong>. The algorithm looks for patterns by itself and groups inputs by what they have in common. As with supervised learning, the model is then tried on unseen data and deployed when it is accurate enough.</p>
+<ul><li><strong>Clustering:</strong> group similar data points together. Example: splitting customers into groups for marketing.</li>
+<li><strong>Association:</strong> find items or attributes that go together. Example: "people who bought this also bought…" in a web shop.</li></ul></div>
+
+<div class="card" id="fm-rl"><h3 style="margin-top:0">3.1.3 Reinforcement learning</h3>
+<p>A system, called an <strong>intelligent agent</strong>, learns by <strong>trying things in an environment</strong> again and again. It gets a <strong>reward</strong> for a good decision and a <strong>penalty</strong> for a bad one, and so learns from experience. It does <strong>not use training data</strong>.</p>
+<p>The hard parts: building the environment, choosing a strategy that reaches the goal, and designing the <strong>reward function</strong>. A badly designed reward is exactly what causes reward hacking (Chapter 2.6). Examples: robots, self-driving vehicles, chatbots.</p></div>
+
+<div class="card teacher" id="fm-notes"><h3>Teacher's notes</h3><p class="lo">K2: describe each form and give an example.</p><ul>
+<li>Memory hook: <strong>supervised = with a teacher</strong> (labels), <strong>unsupervised = no teacher</strong> (find patterns), <strong>reinforcement = learn by doing</strong> (rewards).</li>
+<li>Classification = <strong>which box?</strong> Regression = <strong>how much?</strong> Clustering = <strong>who belongs together?</strong> Association = <strong>what goes together?</strong></li>
+<li>Classic trap: "regression" in an ML question is about predicting numbers, not regression testing.</li>
+<li>Another trap: reinforcement learning <strong>needs no training dataset</strong>. If an answer says it does, it is wrong.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="chapter-2.html#review">&larr; Previous<span>Chapter 2: Key takeaways and quiz</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#workflow">Next &rarr;<span>3.2 ML workflow</span></a></nav>
+</section>
+
+<section class="topic" id="workflow">
+<h2>3.2 ML workflow</h2>
+<p class="soon">Syllabus v1.0 §3.2 · AI-3.2.1 (K2): summarize the workflow used to create an ML system</p>
+<p>Building an ML model follows a set of activities. The syllabus groups <strong>train, evaluate and tune</strong> as "model generation", and adds <strong>test</strong> to make "model generation and test".</p>
+<img class="hero" src="images/ml-workflow.svg" alt="ML workflow: understand objectives, select framework, select and build algorithm, prepare and test data, then train, evaluate and tune in a loop, test the model, deploy, use, and monitor and tune">
+<div class="table-wrap" id="wf-steps"><table>
+<tr><th>Step</th><th>What happens</th></tr>
+<tr><td>1 Understand the objectives</td><td>Agree the model's purpose with stakeholders, and define <strong>acceptance criteria</strong>, including ML functional performance metrics (Chapter 5).</td></tr>
+<tr><td>2 Select a framework</td><td>Pick an AI development framework that fits the objectives and priorities (Chapter 1.5).</td></tr>
+<tr><td>3 Select &amp; build the algorithm</td><td>Choose an algorithm (see 3.4). It is often taken from a library rather than written by hand, then compiled if needed.</td></tr>
+<tr><td>4 Prepare &amp; test data</td><td>Collect data, pre-process it and do feature engineering (Chapter 4). Data must <strong>represent the real operational data</strong>. Test the data and any automated preparation steps.</td></tr>
+<tr><td>5 Train the model</td><td>The algorithm learns from the training data. Some read the data many times; each pass is an <strong>epoch</strong>. Settings are passed in as <strong>hyperparameters</strong> (see below).</td></tr>
+<tr><td>6 Evaluate the model</td><td>Measure it against the agreed metrics using the <strong>validation dataset</strong>. Often several algorithms are trained and the best one is kept. Treat it like a careful, documented experiment.</td></tr>
+<tr><td>7 Tune the model</td><td>Use the evaluation results to adjust settings, for example more training steps, more data, more layers or a deeper decision tree.</td></tr>
+<tr><td>8 Test the model</td><td>Test the finished model on an <strong>independent test dataset</strong> against the agreed criteria. If it does much worse than in evaluation, consider another model. Also test non-functional things: training time, prediction time, resource use.</td></tr>
+<tr><td>9 Deploy the model</td><td>Re-engineer the model and its data pipeline for the target, such as an embedded system or the cloud behind a web API.</td></tr>
+<tr><td>10 Use the model</td><td>It runs as part of a bigger system, either in batches at set times or on request in real time.</td></tr>
+<tr><td>11 Monitor &amp; tune</td><td>Watch for <strong>drift</strong> (Chapter 2.3), check regularly against the acceptance criteria, and retrain if needed. Compare a new model with the old one, for example with A/B testing.</td></tr>
+</table></div>
+<div class="card" id="wf-hyper"><p><strong>Two kinds of hyperparameters:</strong></p><ul>
+<li><strong>Model hyperparameters</strong> set the model's <em>structure</em>: for example the number of layers in a neural network or the depth of a decision tree.</li>
+<li><strong>Algorithm hyperparameters</strong> control the <em>training</em>: for example how many epochs to run.</li></ul></div>
+<div class="card" id="wf-loop"><p><strong>In real life it loops.</strong> The steps are a logical order, not a straight line: after evaluation you often go back to training, and sometimes back to data preparation.</p>
+<p><strong>And it is never alone.</strong> The diagram leaves out integration with the non-ML parts, such as a pipeline that cleans images before they reach the model. So integration, system and acceptance testing still apply (Chapter 7).</p></div>
+<div class="card teacher" id="wf-notes"><h3>Teacher's notes</h3><p class="lo">K2: summarize the steps in order and say what each one does.</p><ul>
+<li>Know which dataset belongs where: <strong>training → train</strong>, <strong>validation → evaluate and tune</strong>, <strong>independent test set → test</strong>. Mixing these up is a favourite wrong answer.</li>
+<li>Model generation = <strong>train + evaluate + tune</strong>. "Model generation and test" adds <strong>test</strong>.</li>
+<li>Tester angle: acceptance criteria are set at step 1, before any training. Ask for them early, or you have nothing to test against.</li>
+<li>Monitoring after deployment is part of the workflow, not an extra. That is where drift is caught.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#forms">&larr; Previous<span>3.1 Forms of ML</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#select">Next &rarr;<span>3.3 Selecting a form of ML</span></a></nav>
+</section>
+
+<section class="topic" id="select">
+<h2>3.3 Selecting a form of ML</h2>
+<p class="soon">Syllabus v1.0 §3.3 · AI-3.3.1 (K3): given a project scenario, identify an appropriate form of ML (classification, regression, clustering, association or reinforcement learning)</p>
+<p>First check the basics: there must be <strong>enough training and test data</strong> for the chosen approach, and supervised learning needs <strong>correctly labelled</strong> data. Then use these rules of thumb:</p>
+<div class="table-wrap" id="sel-rules"><table>
+<tr><th>If the scenario…</th><th>…it may be</th></tr>
+<tr><td>has an output label in the data</td><td>Supervised learning</td></tr>
+<tr><td>needs a discrete, categorical output (one of a few classes)</td><td>Classification</td></tr>
+<tr><td>needs a numeric, continuous output</td><td>Regression</td></tr>
+<tr><td>has no output in the dataset</td><td>Unsupervised learning</td></tr>
+<tr><td>is about grouping similar data</td><td>Clustering</td></tr>
+<tr><td>is about finding items that occur together</td><td>Association</td></tr>
+<tr><td>involves interacting with an environment, with several states and a decision at each state</td><td>Reinforcement learning</td></tr>
+</table></div>
+<h3 id="sel-try">Try it yourself</h3>
+<details><summary>A bank wants to flag each card payment as "fraud" or "not fraud", using past payments that are already marked.</summary><p><strong>Classification</strong> (supervised): labelled data, and the output is one of two classes.</p></details>
+<details><summary>An estate agent wants to predict the selling price of a flat from its size, location and age.</summary><p><strong>Regression</strong> (supervised): the output is a number.</p></details>
+<details><summary>A streaming service wants to split its users into groups with similar viewing habits. Nobody has defined the groups.</summary><p><strong>Clustering</strong> (unsupervised): no labels, and the goal is grouping.</p></details>
+<details><summary>A supermarket wants to know which products are often bought together, to place them on nearby shelves.</summary><p><strong>Association</strong> (unsupervised): finding items that occur together.</p></details>
+<details><summary>A warehouse robot must learn to move parcels efficiently, deciding at every step where to go next.</summary><p><strong>Reinforcement learning</strong>: interaction with an environment, many states, a decision at each one, and no training data.</p></details>
+<details><summary>A recruiting tool must score each CV from 0 to 100, trained on past CVs with scores from recruiters.</summary><p><strong>Regression</strong> (supervised): labelled data with a numeric output. If it only said "invite" or "reject", it would be classification.</p></details>
+<div class="card teacher" id="sel-notes"><h3>Teacher's notes</h3><p class="lo">K3: apply the rules to a scenario. This is the chapter's only K3 objective.</p><ul>
+<li>Ask three questions in order: <strong>1. Are there labels?</strong> (yes: supervised). <strong>2. Is the output a class or a number?</strong> (class: classification, number: regression). <strong>3. No labels: grouping or co-occurrence?</strong> (clustering or association). Anything about an agent acting in an environment step by step is reinforcement learning.</li>
+<li>Watch for disguised numbers: "predict how many", "estimate the cost", "forecast the temperature" all point to <strong>regression</strong>.</li>
+<li>Watch for disguised classes: "yes/no", "low/medium/high", "which category" all point to <strong>classification</strong>, even if the classes have numbers as names.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#workflow">&larr; Previous<span>3.2 ML workflow</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#algo">Next &rarr;<span>3.4 Factors in ML algorithm selection</span></a></nav>
+</section>
+
+<section class="topic" id="algo">
+<h2>3.4 Factors in ML algorithm selection</h2>
+<p class="soon">Syllabus v1.0 §3.4 · AI-3.4.1 (K2): explain the factors involved in the selection of ML algorithms</p>
+<p>There is <strong>no single right way</strong> to choose the best algorithm, its settings and its hyperparameters. In practice the choice is a mix of these factors:</p>
+<div class="table-wrap" id="al-factors"><table>
+<tr><th>Factor</th><th>Example</th></tr>
+<tr><td>Required functionality</td><td>Is it classification, or predicting a value?</td></tr>
+<tr><td>Required quality characteristics</td><td>Accuracy (a more accurate model may be slower), memory limits on an embedded device, speed of training and retraining, speed of prediction for real-time use, and transparency, interpretability and explainability needs</td></tr>
+<tr><td>Type of data available</td><td>Some models only work with images</td></tr>
+<tr><td>Amount of data available</td><td>Some models overfit more easily when there is little data</td></tr>
+<tr><td>Number of input features</td><td>More features usually affect speed and accuracy</td></tr>
+<tr><td>Expected number of clusters</td><td>Some clustering models do not suit every number of classes</td></tr>
+<tr><td>Previous experience</td><td>What worked well on similar problems</td></tr>
+<tr><td>Trial and error</td><td>Train several, compare, keep the best</td></tr>
+</table></div>
+<div class="card teacher" id="al-notes"><h3>Teacher's notes</h3><p class="lo">K2: explain why each factor matters, with an example.</p><ul>
+<li>Memory hook: <strong>"What, How well, Which data, How much, How many, Experience, Experiment"</strong>: functionality, quality characteristics, data type, data amount, number of features and clusters, previous experience, trial and error.</li>
+<li>Expect questions linking a quality need to a choice: a hospital needing to explain decisions may pick a <strong>more explainable</strong> model over a slightly more accurate black box (Chapter 2.7).</li>
+<li>"Trial and error" really is in the list. Choosing an algorithm is partly experimental, which is why evaluation results must be documented.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#select">&larr; Previous<span>3.3 Selecting a form of ML</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#fit">Next &rarr;<span>3.5 Overfitting and underfitting</span></a></nav>
+</section>
+
+<section class="topic" id="fit">
+<h2>3.5 Overfitting and underfitting</h2>
+<p class="soon">Syllabus v1.0 §3.5 · AI-3.5.1 (K2): summarize the concepts of underfitting and overfitting · HO-3.5.1 (H0): demonstrate underfitting and overfitting</p>
+<div class="table-wrap"><table>
+<tr><th></th><th id="fit-over">3.5.1 Overfitting</th><th id="fit-under">3.5.2 Underfitting</th></tr>
+<tr><th>What it is</th><td>The model fits the training data <strong>too closely</strong> and fails to generalise</td><td>The model is <strong>too simple</strong> to capture the patterns in the data</td></tr>
+<tr><th>On training data</th><td>Very good</td><td>Poor</td></tr>
+<tr><th>On new data</th><td>Poor</td><td>Poor</td></tr>
+<tr><th>Typical causes</th><td>Learning every point, including <strong>noise and outliers</strong>; too little training data</td><td>Training data missing the features that really link inputs to outputs; the wrong kind of algorithm, such as a straight-line model for curved data</td></tr>
+<tr><th>Everyday picture</th><td>A student who memorised last year's exam answers but cannot solve a new question</td><td>A student who only learned "the answer is usually C"</td></tr>
+</table></div>
+<div class="card" id="fit-demo"><h3 style="margin-top:0">3.5.3 Hands-on idea</h3>
+<p>The syllabus suggests showing both problems on a real model: train with <strong>very little data</strong> to make it overfit, and with data whose features have <strong>little link to the output</strong> to make it underfit. Compare the scores on training data and on new data each time.</p>
+<p class="soon">Background (not in syllabus): a quick way to see it is fitting curves to a few points. A straight line through curved data underfits; a wiggly curve that passes through every point overfits.</p></div>
+<div class="card teacher" id="fit-notes"><h3>Teacher's notes</h3><p class="lo">K2: summarize both, with causes. The hands-on objective (H0) is not examined.</p><ul>
+<li>Spot it from the numbers: <strong>great on training, bad on test = overfitting</strong>. <strong>Bad on both = underfitting</strong>.</li>
+<li>Link back to 3.2: this is why the model is tested on an <strong>independent test dataset</strong>. A big drop from evaluation to testing is a warning sign of overfitting.</li>
+<li>Tester angle: ask how much training data there was and whether the test data was really kept separate. Too little data and leaked test data both hide overfitting.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#algo">&larr; Previous<span>3.4 Factors in ML algorithm selection</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#review">Next &rarr;<span>Key takeaways and quiz</span></a></nav>
+</section>
+
+<section class="topic" id="review">
+<h2>Key takeaways and quiz</h2>
+<div class="card takeaways" id="ch3-takeaways"><h3 style="margin-top:0">Key takeaways</h3><ul>
+<li>Supervised = labelled data (classification: which class; regression: which number).</li>
+<li>Unsupervised = no labels (clustering: groups; association: things that go together).</li>
+<li>Reinforcement = an agent learns from rewards and penalties in an environment, with no training data.</li>
+<li>"Regression" in ML means predicting a number, not regression testing.</li>
+<li>Workflow: objectives, framework, algorithm, data, then train, evaluate and tune, then test, deploy, use, monitor.</li>
+<li>Training data trains, validation data evaluates and tunes, an independent test set tests.</li>
+<li>Algorithm choice mixes functionality, quality needs, data type and amount, features, experience and trial and error.</li>
+<li>Overfitting: great on training, poor on new data. Underfitting: poor on both.</li>
+</ul></div>
+<h3 id="ch3-quiz">Quick quiz</h3>
+<details><summary>1. A model must predict how many minutes a delivery will take. Which form of ML is this?</summary><p>Regression (supervised learning): the output is a number.</p></details>
+<details><summary>2. Which form of ML does not use a training dataset?</summary><p>Reinforcement learning. It learns from rewards and penalties while interacting with an environment.</p></details>
+<details><summary>3. Which dataset is used to evaluate and tune the model?</summary><p>The validation dataset. The independent test dataset is kept for the final test.</p></details>
+<details><summary>4. A model scores 98% on its training data and 61% on new data. What is the likely problem?</summary><p>Overfitting: it learned the training data too closely and does not generalise.</p></details>
+<details><summary>5. Which three activities make up "model generation"?</summary><p>Training, evaluating and tuning the model.</p></details>
+<details><summary>6. An online shop wants to find products that are often bought together. Which form of ML fits?</summary><p>Association (unsupervised learning).</p></details>
+<nav class="lesson-nav"><a class="prev" href="#fit">&larr; Previous<span>3.5 Overfitting and underfitting</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="index.html">Next &rarr;<span>All chapters</span></a></nav>
+</section>
+<nav class="pager"><a href="chapter-2.html">&larr; Chapter 2</a><a href="index.html">All chapters</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>
