@@ -101,3 +101,4 @@ main,footer{max-width:1240px;padding-left:2rem;padding-right:2rem}
 /* study path: five numbered step cards */
 .path{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .tile .step{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.tests td:first-child{white-space:nowrap}

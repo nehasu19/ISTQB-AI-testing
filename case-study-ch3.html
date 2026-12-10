@@ -69,7 +69,7 @@
 
 <h2 id="tests">Example test cases</h2>
 <p>Use <strong>fictional</strong> resumes and postings only. TC3-1 and TC3-2 test resume-check as it is today; the rest test the imagined shortlist model.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table class="tests">
 <tr><th>ID</th><th>Topic</th><th>Test idea</th><th>Expected</th></tr>
 <tr><td>TC3-1</td><td>Classification (4 classes)</td><td>One posting asking for "CI/CD", "Kubernetes", "Selenium or Playwright"; a resume naming Jenkins and Playwright, with no Kubernetes</td><td>CI/CD: Different wording. Selenium or Playwright: Found. Kubernetes: Missing</td></tr>
 <tr><td>TC3-2</td><td>Rules vs learning</td><td>Give the same marks twice and recalculate the score</td><td>Exactly the same score: the formula is a rule, not a learned model</td></tr>
