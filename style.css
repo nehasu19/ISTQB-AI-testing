@@ -102,3 +102,7 @@ main,footer{max-width:1240px;padding-left:2rem;padding-right:2rem}
 .path{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .tile .step{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
 .tests td:first-child{white-space:nowrap}
+/* live examples: practical, not part of the exam */
+.live-note{border-left:4px solid #1e8a5a;background:#eefaf3}
+.tag.live-tag{background:#e3f6ea;color:#1e6b46}
+.toc li.live{margin-top:.6rem}
