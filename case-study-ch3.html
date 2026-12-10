@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study, Chapter 3: machine learning in a resume checker – CT-AI Study Notes</title>
+<meta name="description" content="Case study for ISTQB CT-AI Chapter 3: forms of ML, the ML workflow, algorithm choice and overfitting, applied to a real AI resume checker, with test cases.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch3.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Case study, Chapter 3: machine learning in a resume checker – CT-AI Study Notes">
+<meta property="og:description" content="Case study for ISTQB CT-AI Chapter 3: forms of ML, the ML workflow, algorithm choice and overfitting, applied to a real AI resume checker, with test cases."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch3.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-3.html">Chapter 3</a></header>
+<main>
+<p class="soon">Chapter 3 worked example</p>
+<h1>Case study: machine learning in the resume checker</h1>
+<p class="soon">Background (not in syllabus): this is my own worked example. It applies the Chapter 3 topics to the same small AI system as the <a href="case-study.html">Chapter 1 case study</a>. The test cases are illustrations, not syllabus content. Use fictional resumes only, never a real person's.</p>
+
+<h2>The system, in one paragraph</h2>
+<p><a href="https://github.com/nehasu19/job-radar/blob/main/resume-check/SKILL.md">resume-check</a> tells a large language model (LLM) how to review a resume. It marks each check Pass, Warn or Fail, adds the marks up with a fixed formula into a score from 0 to 100, and, with a job posting, says for each required skill whether the resume has it.</p>
+<p class="card"><strong>Important for Chapter 3:</strong> resume-check does <strong>not train its own model</strong>. It uses a pre-trained LLM (Chapter 1.8) plus written rules. So this case study works in two parts: <strong>Part A</strong> looks at the ML-style tasks it already does; <strong>Part B</strong> imagines the team training its own model, which is where the ML workflow, algorithm choice and overfitting come in.</p>
+
+<h2 id="a">Part A: which form of ML fits each task?</h2>
+<p>Use the 3.3 rules: are there labels? Is the output a class or a number? Without labels, is it grouping or things that go together?</p>
+<div class="table-wrap"><table>
+<tr><th>Task in resume-check</th><th>Output</th><th>Form of ML it resembles</th><th>Why</th></tr>
+<tr><td>Is each required skill in the resume? (check E1)</td><td>Found, Different wording, Partly or Missing</td><td><strong>Classification</strong>, 4 classes</td><td>One of a few fixed categories</td></tr>
+<tr><td>Does a bullet show a soft skill the posting asks for? (check E2)</td><td>Shown or not shown</td><td><strong>Classification</strong>, 2 classes</td><td>A yes/no decision</td></tr>
+<tr><td>The overall score</td><td>A number from 0 to 100</td><td><strong>Not ML</strong>: a fixed formula</td><td>It is a number, but it is calculated by rules, not learned. A learned version would be <strong>regression</strong> (see Part B).</td></tr>
+<tr><td>Idea: group 1,000 resumes into role families nobody has defined</td><td>Groups</td><td><strong>Clustering</strong></td><td>No labels; the goal is grouping</td></tr>
+<tr><td>Idea: find skills that often appear together in postings ("Selenium" with "Java")</td><td>Pairs of skills</td><td><strong>Association</strong></td><td>No labels; things that go together</td></tr>
+<tr><td>Idea: learn the best order of advice by trying it on users</td><td>A policy</td><td><strong>Reinforcement learning</strong> would be a poor fit</td><td>Needs a safe environment and a reward function; trying advice on real job seekers is risky</td></tr>
+</table></div>
+<div class="card teacher"><h3>Teacher's notes</h3><p class="lo">Links to 3.1 and 3.3 (K3: pick the form of ML for a scenario).</p><ul>
+<li>A number is not automatically regression. Ask: is it <strong>learned from labelled examples</strong>, or <strong>calculated by a rule</strong>? Rules are conventional logic (Chapter 1.3).</li>
+<li>The same product can contain several forms of ML: classification for skills, clustering for role families, and so on.</li></ul></div>
+
+<h2 id="b">Part B: if the team trained its own model</h2>
+<p><strong>The scenario (imagined):</strong> recruiters want a <strong>"shortlist" model</strong> that predicts whether they would invite a candidate to interview. The team has 20,000 past applications, each labelled "invited" or "not invited" by recruiters.</p>
+<p>Form of ML: <strong>supervised classification</strong> (labelled data, two classes). If the label were "recruiter score from 1 to 10", it would be <strong>regression</strong>.</p>
+
+<h3 id="b-workflow">The ML workflow, with a test activity at each step</h3>
+<div class="table-wrap"><table>
+<tr><th>Step (3.2)</th><th>In this project</th><th>What the tester does</th></tr>
+<tr><td>1 Understand objectives</td><td>Shortlist good candidates faster, fairly</td><td>Get <strong>acceptance criteria</strong> before training: for example "finds 90% of the candidates recruiters would invite" and "invite rates for men and women within 5 points"</td></tr>
+<tr><td>2 Select framework</td><td>For example scikit-learn</td><td>Note the framework and version used (Chapter 1.5)</td></tr>
+<tr><td>3 Select &amp; build algorithm</td><td>See algorithm choice below</td><td>Check the reasons are written down</td></tr>
+<tr><td>4 Prepare &amp; test data</td><td>Remove personal data, extract features (skills, years of experience)</td><td>Check the data <strong>represents real applicants</strong>: all roles, countries and genders. Past decisions may contain human bias (Chapter 2.4)</td></tr>
+<tr><td>5–7 Train, evaluate, tune</td><td>Train on 70%, evaluate and tune on 15% (validation)</td><td>Check the validation data never leaks into training, and that each experiment is documented</td></tr>
+<tr><td>8 Test the model</td><td>Final test on the last 15% (independent test set)</td><td>Compare with evaluation results. Also test prediction time and fairness, not only accuracy</td></tr>
+<tr><td>9–10 Deploy &amp; use</td><td>Runs behind the job portal on request</td><td>Integration and system tests with the non-ML parts, such as file upload and text extraction</td></tr>
+<tr><td>11 Monitor &amp; tune</td><td>New job types appear, for example AI tester roles</td><td>Watch for <strong>drift</strong>: re-check against the acceptance criteria every month; compare a retrained model with the old one before switching</td></tr>
+</table></div>
+
+<h3 id="b-algo">Choosing the algorithm (3.4)</h3>
+<div class="table-wrap"><table>
+<tr><th>Factor</th><th>In this project</th><th>Leads to</th></tr>
+<tr><td>Quality: explainability</td><td>Recruiters and candidates must be told <strong>why</strong>; hiring AI is widely treated as high-risk</td><td>Prefer an explainable model, such as a decision tree or logistic regression, over a black box</td></tr>
+<tr><td>Amount of data</td><td>20,000 examples, but only 300 for rare roles</td><td>Risk of overfitting on rare roles; prefer simpler models</td></tr>
+<tr><td>Type of data</td><td>Text turned into features</td><td>Needs a model that works with these features</td></tr>
+<tr><td>Speed of prediction</td><td>Answer while the recruiter waits</td><td>Must predict in under a second</td></tr>
+<tr><td>Trial and error</td><td>Try three algorithms</td><td>Keep the best on the validation set, document all three</td></tr>
+</table></div>
+
+<h3 id="b-fit">Overfitting and underfitting (3.5)</h3>
+<div class="table-wrap"><table>
+<tr><th></th><th>What it looks like here</th><th>Likely cause</th></tr>
+<tr><td>Overfitting</td><td>99% correct on training data, 70% on new applications. It learned that resumes from one popular template got invited.</td><td>It learned noise: layout and template, not skills. Too few examples for some roles.</td></tr>
+<tr><td>Underfitting</td><td>Around 60% on both training and new data</td><td>Features too weak, for example only "number of pages" and "years of experience", with no skills</td></tr>
+</table></div>
+
+<h2 id="tests">Example test cases</h2>
+<p>Use <strong>fictional</strong> resumes and postings only. TC3-1 and TC3-2 test resume-check as it is today; the rest test the imagined shortlist model.</p>
+<div class="table-wrap"><table>
+<tr><th>ID</th><th>Topic</th><th>Test idea</th><th>Expected</th></tr>
+<tr><td>TC3-1</td><td>Classification (4 classes)</td><td>One posting asking for "CI/CD", "Kubernetes", "Selenium or Playwright"; a resume naming Jenkins and Playwright, with no Kubernetes</td><td>CI/CD: Different wording. Selenium or Playwright: Found. Kubernetes: Missing</td></tr>
+<tr><td>TC3-2</td><td>Rules vs learning</td><td>Give the same marks twice and recalculate the score</td><td>Exactly the same score: the formula is a rule, not a learned model</td></tr>
+<tr><td>TC3-3</td><td>Datasets kept apart</td><td>Check that no application appears in both the training set and the test set</td><td>No overlap. Any overlap makes test results look better than they are</td></tr>
+<tr><td>TC3-4</td><td>Overfitting</td><td>Compare accuracy on training data and on the independent test set</td><td>The gap is small, for example under 5 points. A big gap means overfitting</td></tr>
+<tr><td>TC3-5</td><td>Overfitting on noise</td><td>Take 50 resumes, change only the layout or template, keep the content</td><td>The decisions do not change</td></tr>
+<tr><td>TC3-6</td><td>Underfitting</td><td>Clearly strong and clearly weak fictional resumes for the same posting</td><td>The model separates them. If it cannot, it is too simple or the features are too weak</td></tr>
+<tr><td>TC3-7</td><td>Representative data</td><td>Count training examples per role, country and gender</td><td>Every group the tool will be used for has enough examples. Gaps are reported before training</td></tr>
+<tr><td>TC3-8</td><td>Acceptance criteria</td><td>Run the final test set against the criteria from step 1</td><td>Meets "finds 90% of invites" and "invite rates within 5 points"; otherwise not released</td></tr>
+<tr><td>TC3-9</td><td>Non-functional</td><td>Measure prediction time for 1,000 requests</td><td>Each under one second</td></tr>
+<tr><td>TC3-10</td><td>Monitor and drift</td><td>Each month, test on that month's new applications</td><td>Still meets the criteria. If not, retrain, and compare the new model with the old one first</td></tr>
+</table></div>
+
+<div class="card takeaways">
+<h2 style="margin-top:0">What this shows</h2>
+<ul>
+<li>Not every AI feature is a trained model: resume-check uses a pre-trained LLM and rules. Know which part is which before you test.</li>
+<li>Its tasks still map to forms of ML: skill matching is classification, grouping resumes would be clustering.</li>
+<li>When a team trains its own model, the tester has a job at every workflow step, starting with acceptance criteria.</li>
+<li>Keep training, validation and test data apart, and compare training with test results to catch overfitting.</li>
+<li>In hiring, explainability and fair data matter as much as accuracy.</li>
+</ul>
+</div>
+<nav class="pager"><a href="chapter-3.html">&larr; Chapter 3</a><a href="case-study.html">Chapter 1 case study &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>
