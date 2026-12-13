@@ -15,7 +15,7 @@
 <p class="soon">Syllabus v1.0 · 65 minutes · 2 learning objectives (2 × K2) and 1 hands-on exercise. Checked against the syllabus PDF. Explanations in my own words.</p>
 <p>Most modern AI runs on neural networks. This short chapter explains how they are built and how they learn, then asks a tester's question: if the same code runs every time, what does "coverage" even mean? Keywords to know: activation value, deep neural network (DNN), ML training data, multi-layer perceptron, neural network, neuron coverage, perceptron, sign change coverage, sign-sign coverage, supervised learning, threshold coverage, training data, value change coverage.</p>
 <p class="card"><strong>Exam tip:</strong> know the five coverage measures by name and by what each one asks a neuron (or pair of neurons) to do. Sign-sign coverage is the one compared with MC/DC.</p>
-<nav class="toc" id="top"><h2>Topics</h2><ol><li><a href="#nn">6.1 Neural networks</a></li><li><a href="#coverage">6.2 Coverage measures for neural networks</a></li><li><a href="#review">Key takeaways and quiz</a></li></ol></nav>
+<nav class="toc" id="top"><h2>Topics</h2><ol><li><a href="#nn">6.1 Neural networks</a></li><li><a href="#coverage">6.2 Coverage measures for neural networks</a></li><li><a href="#review">Key takeaways and quiz</a></li><li class="live"><a href="case-study-ch6.html">Live example: test a real AI tool</a> <span class="tag live-tag">Not for the ISTQB exam · for real work</span></li></ol></nav>
 
 <section class="topic" id="nn">
 <h2>6.1 Neural networks</h2>
@@ -80,6 +80,7 @@
 <details><summary>4. Which coverage measure needs every neuron to have both positive and negative activation values?</summary><p>Sign-change coverage.</p></details>
 <details><summary>5. Which neural network coverage measure is most like MC/DC?</summary><p>Sign-sign coverage.</p></details>
 <details><summary>6. Neuron coverage reaches almost 100% with a few tests. How is it best used?</summary><p>As an alarm signal when it is not reached.</p></details>
+<p class="card live-note" id="ch6-case"><strong>Live example (not for the exam, for real work):</strong> <a href="case-study-ch6.html">Case study: neural networks behind the resume checker</a>. See where neural networks sit in resume-check and the shortlist model, and what neuron coverage can and cannot tell a tester, with 6 test cases.</p>
 <nav class="lesson-nav"><a class="prev" href="#coverage">&larr; Previous<span>6.2 Coverage measures for neural networks</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="chapter-7.html#spec">Next &rarr;<span>Chapter 7: 7.1 Specifying AI-based systems</span></a></nav>
 </section>
 <nav class="pager"><a href="chapter-5.html">&larr; Chapter 5</a><a href="chapter-7.html">Chapter 7 &rarr;</a></nav>

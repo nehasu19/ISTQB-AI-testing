@@ -15,7 +15,7 @@
 <p class="soon">Syllabus v1.0 · 120 minutes · 5 learning objectives (3 × K2, 1 × K3, 1 × K4) and 1 hands-on exercise. Checked against the syllabus PDF. Explanations in my own words.</p>
 <p>How do you know whether an ML model is good enough? You measure it. This chapter covers the numbers used to judge ML models, how to calculate them, what they cannot tell you, and how to pick the right ones for a project. Keywords to know: accuracy, area under curve (AUC), confusion matrix, F1-score, inter-cluster metrics, intra-cluster metrics, mean square error (MSE), ML benchmark suites, ML functional performance metrics, precision, recall, receiver operating characteristic (ROC) curve, regression model, R-squared, silhouette coefficient.</p>
 <p class="card"><strong>Exam alert:</strong> this chapter has a <strong>K3</strong> (calculate metrics from a confusion matrix) and the syllabus's only <strong>K4</strong> so far (select the right metric for a scenario). Practise the formulas until you can do them without thinking.</p>
-<nav class="toc" id="top"><h2>Topics</h2><ol><li><a href="#matrix">5.1 Confusion matrix</a></li><li><a href="#more">5.2 Metrics for classification, regression and clustering</a></li><li><a href="#limits">5.3 Limitations of the metrics</a></li><li><a href="#select">5.4 Selecting metrics</a></li><li><a href="#bench">5.5 Benchmark suites</a></li><li><a href="#review">Key takeaways and quiz</a></li></ol></nav>
+<nav class="toc" id="top"><h2>Topics</h2><ol><li><a href="#matrix">5.1 Confusion matrix</a></li><li><a href="#more">5.2 Metrics for classification, regression and clustering</a></li><li><a href="#limits">5.3 Limitations of the metrics</a></li><li><a href="#select">5.4 Selecting metrics</a></li><li><a href="#bench">5.5 Benchmark suites</a></li><li><a href="#review">Key takeaways and quiz</a></li><li class="live"><a href="case-study-ch5.html">Live example: test a real AI tool</a> <span class="tag live-tag">Not for the ISTQB exam · for real work</span></li></ol></nav>
 
 <section class="topic" id="matrix">
 <h2>5.1 Confusion matrix</h2>
@@ -128,6 +128,7 @@
 <details><summary>4. Which metric would you use to judge a model that predicts house prices?</summary><p>MSE or R-squared (regression metrics).</p></details>
 <details><summary>5. A clustering result has a silhouette coefficient of 0. What does that suggest?</summary><p>The clustering is no better than random.</p></details>
 <details><summary>6. Why is accuracy a poor metric when 98% of transactions are not fraud?</summary><p>A model that never predicts fraud would still be 98% accurate. Use F1 (or precision and recall) instead.</p></details>
+<p class="card live-note" id="ch5-case"><strong>Live example (not for the exam, for real work):</strong> <a href="case-study-ch5.html">Case study: measuring the shortlist model</a>. Work out accuracy, precision, recall and F1 for the shortlist model and for resume-check's skill matching, and pick the right metric, with 7 test cases.</p>
 <nav class="lesson-nav"><a class="prev" href="#bench">&larr; Previous<span>5.5 Benchmark suites</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="chapter-6.html#nn">Next &rarr;<span>Chapter 6: 6.1 Neural networks</span></a></nav>
 </section>
 <nav class="pager"><a href="chapter-4.html">&larr; Chapter 4</a><a href="chapter-6.html">Chapter 6 &rarr;</a></nav>

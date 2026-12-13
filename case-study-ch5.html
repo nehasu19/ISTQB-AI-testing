@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study, Chapter 5: measuring the shortlist model – CT-AI Study Notes</title>
+<meta name="description" content="Case study for ISTQB CT-AI Chapter 5: confusion matrix, precision, recall, F1 and metric selection, applied to an AI hiring model, with test cases.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch5.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Case study, Chapter 5: measuring the shortlist model – CT-AI Study Notes">
+<meta property="og:description" content="Case study for ISTQB CT-AI Chapter 5: confusion matrix, precision, recall, F1 and metric selection, applied to an AI hiring model, with test cases."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch5.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-5.html">Chapter 5</a></header>
+<main>
+<p class="soon">Chapter 5 · Live example</p>
+<h1>Case study: measuring the shortlist model</h1>
+<p class="card live-note"><strong>Live example: not for the ISTQB exam, but for real work.</strong> Background (not in syllabus): nothing on this page is tested in the CT-AI exam. It shows how to use Chapter 5 when you test a real AI tool at work, so skip it if you only need to pass the exam. This is my own worked example, using the same small AI system as the <a href="case-study.html">Chapter 1 case study</a>. Numbers and test cases are illustrations, not syllabus content. Use fictional resumes only, never a real person's.</p>
+
+<h2>The system, in one paragraph</h2>
+<p><a href="https://github.com/nehasu19/job-radar/blob/main/resume-check/SKILL.md">resume-check</a> tells a large language model (LLM) how to review a resume. It marks each check Pass, Warn or Fail, adds the marks up with a fixed formula into a score from 0 to 100, and, with a job posting, says for each required skill whether the resume has it. Like the <a href="case-study-ch3.html">Chapter 3 case study</a>, some parts below look at resume-check as it is, and some at the imagined <strong>shortlist model</strong>: a model the team trains on 20,000 past applications labelled "invited" or "not invited" by recruiters.</p>
+
+<h2 id="cm">The confusion matrix</h2>
+<p>The shortlist model is run on the 3,000 test applications. "Positive" means "invite".</p>
+<div class="table-wrap"><table>
+<tr><th></th><th>Recruiter invited</th><th>Recruiter did not invite</th></tr>
+<tr><td><strong>Model says invite</strong></td><td>TP = 180</td><td>FP = 120</td></tr>
+<tr><td><strong>Model says do not invite</strong></td><td>FN = 60</td><td>TN = 2,640</td></tr>
+</table></div>
+<ul><li>Accuracy = (180 + 2,640) / 3,000 = <strong>94%</strong></li><li>Precision = 180 / (180 + 120) = <strong>60%</strong></li><li>Recall = 180 / (180 + 60) = <strong>75%</strong></li><li>F1 = 2 × 0.6 × 0.75 / (0.6 + 0.75) = <strong>0.67</strong></li></ul>
+<p>94% accuracy sounds great, but only 8% of applicants are invited. A model that invited nobody would score 92%. Accuracy hides the problem.</p>
+
+<h2 id="pick">Which metric matters?</h2>
+<div class="table-wrap"><table>
+<tr><th>Use</th><th>Which mistake hurts more?</th><th>Metric to set as acceptance criterion</th></tr>
+<tr><td>Shortlist for a recruiter to review</td><td>Missing a good candidate (FN): they never get a chance</td><td><strong>Recall</strong>, for example ≥ 90%</td></tr>
+<tr><td>Auto-reject without human review</td><td>Rejecting a good candidate unfairly</td><td>Very high recall; better still, do not auto-reject</td></tr>
+<tr><td>resume-check says a skill is "Found"</td><td>Saying Found when it is missing (FP) misleads the job seeker</td><td><strong>Precision</strong> of "Found"</td></tr>
+<tr><td>Comparing two model versions</td><td>Both matter, classes unbalanced</td><td><strong>F1</strong></td></tr>
+</table></div>
+<div class="card teacher"><h3>Teacher's notes</h3><p class="lo">Links to 5.1 (K3) and 5.4 (K4).</p><ul><li>The same product needs different metrics for different features.</li><li>Agree the metric with recruiters before training, not after seeing the results.</li></ul></div>
+
+<h2 id="limits">What the numbers do not tell you</h2>
+<ul><li>Recall of 75% overall may hide 50% for career returners. Measure per group.</li><li>The metrics trust the recruiters' labels, which may be biased.</li><li>They say nothing about speed, explanations or whether recruiters trust the tool.</li></ul>
+
+<h2 id="tests">Example test cases</h2>
+<p>Use <strong>fictional</strong> resumes and postings only.</p>
+<div class="table-wrap"><table class="tests">
+<tr><th>ID</th><th>Topic</th><th>Test idea</th><th>Expected</th></tr>
+<tr><td>TC5-1</td><td>Metric calculation</td><td>Recalculate the four metrics from the raw predictions with a second tool</td><td>Same values as the team's report</td></tr>
+<tr><td>TC5-2</td><td>Acceptance criterion</td><td>Measure recall for "invite" on the locked test set</td><td>At least the agreed 90%</td></tr>
+<tr><td>TC5-3</td><td>Accuracy trap</td><td>Compare the model with a dummy that never invites</td><td>The model clearly beats the dummy on recall and F1</td></tr>
+<tr><td>TC5-4</td><td>Per-group metrics</td><td>Recall per group: country, career gap, gender (where known)</td><td>No group more than 5 points below the overall value</td></tr>
+<tr><td>TC5-5</td><td>resume-check precision</td><td>50 fictional resume/posting pairs with known skills</td><td>When it says Found, the skill is really there at least 95% of the time</td></tr>
+<tr><td>TC5-6</td><td>Threshold</td><td>Change the invite threshold from 0.5 to 0.3</td><td>Recall goes up, precision goes down; the chosen threshold is documented</td></tr>
+<tr><td>TC5-7</td><td>Regression of metrics</td><td>Compare the new model version with the old on the same test set</td><td>F1 and recall not worse</td></tr>
+</table></div>
+
+<div class="card takeaways">
+<h2 style="margin-top:0">What this shows</h2>
+<ul>
+<li>With unbalanced classes, accuracy misleads; use recall, precision or F1.</li>
+<li>Choose the metric from the cost of each mistake in each feature.</li>
+<li>Measure per group, because an overall number can hide unfairness.</li>
+</ul>
+</div>
+<nav class="pager"><a href="chapter-5.html">&larr; Chapter 5</a><a href="case-study-ch6.html">Chapter 6 case study &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>

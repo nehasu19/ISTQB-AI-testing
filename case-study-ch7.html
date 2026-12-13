@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study, Chapter 7: a test approach for the shortlist model – CT-AI Study Notes</title>
+<meta name="description" content="Case study for ISTQB CT-AI Chapter 7: AI specifications, test levels, automation bias, concept drift and a risk-based test approach for an AI hiring model.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch7.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Case study, Chapter 7: a test approach for the shortlist model – CT-AI Study Notes">
+<meta property="og:description" content="Case study for ISTQB CT-AI Chapter 7: AI specifications, test levels, automation bias, concept drift and a risk-based test approach for an AI hiring model."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch7.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-7.html">Chapter 7</a></header>
+<main>
+<p class="soon">Chapter 7 · Live example</p>
+<h1>Case study: a test approach for the shortlist model</h1>
+<p class="card live-note"><strong>Live example: not for the ISTQB exam, but for real work.</strong> Background (not in syllabus): nothing on this page is tested in the CT-AI exam. It shows how to use Chapter 7 when you test a real AI tool at work, so skip it if you only need to pass the exam. This is my own worked example, using the same small AI system as the <a href="case-study.html">Chapter 1 case study</a>. Numbers and test cases are illustrations, not syllabus content. Use fictional resumes only, never a real person's.</p>
+
+<h2>The system, in one paragraph</h2>
+<p><a href="https://github.com/nehasu19/job-radar/blob/main/resume-check/SKILL.md">resume-check</a> tells a large language model (LLM) how to review a resume. It marks each check Pass, Warn or Fail, adds the marks up with a fixed formula into a score from 0 to 100, and, with a job posting, says for each required skill whether the resume has it. Like the <a href="case-study-ch3.html">Chapter 3 case study</a>, some parts below look at resume-check as it is, and some at the imagined <strong>shortlist model</strong>: a model the team trains on 20,000 past applications labelled "invited" or "not invited" by recruiters.</p>
+
+<h2 id="spec">Turning a vague goal into testable requirements</h2>
+<div class="table-wrap"><table>
+<tr><th>Vague (7.1)</th><th>Testable</th></tr>
+<tr><td>"Shortlist the best candidates"</td><td>Recall for "invite" ≥ 90% on the locked test set</td></tr>
+<tr><td>"As good as our recruiters"</td><td>Agrees with an expert panel at least as often as the recruiters agree with each other</td></tr>
+<tr><td>"Fair"</td><td>Invite rates per group within 5 points</td></tr>
+<tr><td>"Fast"</td><td>Prediction under 1 second for 95% of requests</td></tr>
+<tr><td>"Explains itself"</td><td>Shows the top three reasons; recruiters in a survey rate them useful</td></tr>
+</table></div>
+
+<h2 id="levels">Test levels</h2>
+<div class="table-wrap"><table>
+<tr><th>Level (7.2)</th><th>In this project</th></tr>
+<tr><td>Input data testing</td><td>Review sources, EDA, test the pipeline that extracts skills from PDFs</td></tr>
+<tr><td>ML model testing</td><td>Metrics on the locked test set, per group; training and prediction time</td></tr>
+<tr><td>Component testing</td><td>Upload form, report page</td></tr>
+<tr><td>Component integration testing</td><td>Pipeline output reaches the model in the right format; the LLM provider's API (AI as a service)</td></tr>
+<tr><td>System testing</td><td>Whole flow with fictional resumes; re-check metrics once deployed; explanations</td></tr>
+<tr><td>Acceptance testing</td><td>Recruiters use it on real (anonymised) postings for two weeks</td></tr>
+</table></div>
+
+<h2 id="bias">Automation bias and concept drift</h2>
+<p><strong>Automation bias:</strong> after a month, recruiters stop reading resumes the model marked "do not invite". Test the human side too: give recruiters a mix where some model suggestions are deliberately wrong, and measure how many they catch.</p>
+<p><strong>Concept drift:</strong> a new kind of role, AI tester, appears in 2026 postings. The model has never seen it and under-invites. Re-test monthly on new applications; retrain, then A/B test the new model against the old.</p>
+
+<h2 id="risk">Risks and mitigations</h2>
+<div class="table-wrap"><table>
+<tr><th>Risk (7.7)</th><th>Mitigation in this project</th></tr>
+<tr><td>Past decisions were biased</td><td>Expert review of data, per-group metrics</td></tr>
+<tr><td>Good on test data, poor in production</td><td>Test set matches real application mix; monitor live</td></tr>
+<tr><td>Recruiters over-trust it</td><td>Automation bias tests; never auto-reject</td></tr>
+<tr><td>Recruiters do not understand it</td><td>Explainability tests and surveys</td></tr>
+<tr><td>New roles appear</td><td>Monthly drift checks</td></tr>
+</table></div>
+<div class="card teacher"><h3>Teacher's notes</h3><p class="lo">Links to 7.4, 7.6 and 7.7 (K4).</p><ul><li>Start every test approach from the risks, then pick levels and techniques.</li><li>In hiring, testing the humans' use of the tool is as important as testing the model.</li></ul></div>
+
+<h2 id="tests">Example test cases</h2>
+<p>Use <strong>fictional</strong> resumes and postings only.</p>
+<div class="table-wrap"><table class="tests">
+<tr><th>ID</th><th>Topic</th><th>Test idea</th><th>Expected</th></tr>
+<tr><td>TC7-1</td><td>Specification</td><td>Review every requirement for a measurable target</td><td>No requirement left without a number or a test</td></tr>
+<tr><td>TC7-2</td><td>Integration (AI as a service)</td><td>Call the LLM API with timeouts, errors and an empty resume</td><td>Clear error message; no score shown</td></tr>
+<tr><td>TC7-3</td><td>System re-check</td><td>Re-run model metrics on the deployed system</td><td>Same as in ML model testing</td></tr>
+<tr><td>TC7-4</td><td>Test data</td><td>Create fictional resumes; no real person's data</td><td>All test data fictional or anonymised</td></tr>
+<tr><td>TC7-5</td><td>Automation bias</td><td>Show recruiters 20 suggestions, 4 deliberately wrong</td><td>Recruiters catch most wrong ones; if not, change the UI</td></tr>
+<tr><td>TC7-6</td><td>Documentation</td><td>Check the model card lists data sources, metrics, thresholds, known bias</td><td>Every section filled in</td></tr>
+<tr><td>TC7-7</td><td>Concept drift</td><td>Monthly test on new applications including new roles</td><td>Still meets criteria, or retraining is triggered</td></tr>
+<tr><td>TC7-8</td><td>Retraining</td><td>A/B test new model against old for two weeks</td><td>New model better on recall, no worse on fairness</td></tr>
+</table></div>
+
+<div class="card takeaways">
+<h2 style="margin-top:0">What this shows</h2>
+<ul>
+<li>Turn vague AI goals into numbers with tolerances.</li>
+<li>Add input data and model testing to the usual test levels.</li>
+<li>Test the people using the tool for automation bias.</li>
+<li>Plan for drift from day one.</li>
+</ul>
+</div>
+<nav class="pager"><a href="chapter-7.html">&larr; Chapter 7</a><a href="case-study-ch8.html">Chapter 8 case study &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>

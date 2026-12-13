@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study, Chapter 10: test environments for the resume checker – CT-AI Study Notes</title>
+<meta name="description" content="Case study for ISTQB CT-AI Chapter 10: test environments and virtual test environments for an AI resume checker, with test cases.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch10.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Case study, Chapter 10: test environments for the resume checker – CT-AI Study Notes">
+<meta property="og:description" content="Case study for ISTQB CT-AI Chapter 10: test environments and virtual test environments for an AI resume checker, with test cases."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch10.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-10.html">Chapter 10</a></header>
+<main>
+<p class="soon">Chapter 10 · Live example</p>
+<h1>Case study: test environments for the resume checker</h1>
+<p class="card live-note"><strong>Live example: not for the ISTQB exam, but for real work.</strong> Background (not in syllabus): nothing on this page is tested in the CT-AI exam. It shows how to use Chapter 10 when you test a real AI tool at work, so skip it if you only need to pass the exam. This is my own worked example, using the same small AI system as the <a href="case-study.html">Chapter 1 case study</a>. Numbers and test cases are illustrations, not syllabus content. Use fictional resumes only, never a real person's.</p>
+
+<h2>The system, in one paragraph</h2>
+<p><a href="https://github.com/nehasu19/job-radar/blob/main/resume-check/SKILL.md">resume-check</a> tells a large language model (LLM) how to review a resume. It marks each check Pass, Warn or Fail, adds the marks up with a fixed formula into a score from 0 to 100, and, with a job posting, says for each required skill whether the resume has it. Like the <a href="case-study-ch3.html">Chapter 3 case study</a>, some parts below look at resume-check as it is, and some at the imagined <strong>shortlist model</strong>: a model the team trains on 20,000 past applications labelled "invited" or "not invited" by recruiters.</p>
+
+<h2 id="env">What makes this environment different</h2>
+<div class="table-wrap"><table>
+<tr><th>Factor (10.1)</th><th>In this project</th><th>In the test environment</th></tr>
+<tr><td>Big data</td><td>Peak season: 5,000 resumes an hour</td><td>Generator for fictional resumes in all formats and languages</td></tr>
+<tr><td>AI as a service</td><td>The LLM runs at an outside provider</td><td>A <strong>stub</strong> that returns recorded answers, plus a small budget for real calls</td></tr>
+<tr><td>Explainability</td><td>Reasons must be checked</td><td>Logging of the prompt, the answer and the reasons for every test</td></tr>
+<tr><td>Self-learning (if added)</td><td>Learning from user feedback</td><td>A separate copy that can be reset after every test run</td></tr>
+<tr><td>Privacy</td><td>Resumes are personal data</td><td>Fictional data only; no copies of production data</td></tr>
+</table></div>
+
+<h2 id="virtual">A virtual environment</h2>
+<p>Instead of waiting for peak season, simulate it: virtual users upload fictional resumes at peak rate, the LLM stub can be made slow or failing, and every request is recorded.</p>
+<div class="table-wrap"><table>
+<tr><th>Benefit (10.2)</th><th>Here</th></tr>
+<tr><td>Unusual scenarios</td><td>The LLM provider is down for 10 minutes during peak</td></tr>
+<tr><td>Time-intensive</td><td>A month of uploads replayed in an hour</td></tr>
+<tr><td>Observability and controllability</td><td>Exact same inputs replayed after every change</td></tr>
+<tr><td>Availability</td><td>Test before the paid LLM contract is signed, with the stub</td></tr>
+</table></div>
+<div class="card teacher"><h3>Teacher's notes</h3><p class="lo">Links to 10.1 and 10.2.</p><ul><li>For AI as a service, a stub plus a few real calls keeps tests fast, cheap and repeatable.</li><li>Never copy real resumes into a test environment.</li></ul></div>
+
+<h2 id="tests">Example test cases</h2>
+<p>Use <strong>fictional</strong> resumes and postings only.</p>
+<div class="table-wrap"><table class="tests">
+<tr><th>ID</th><th>Topic</th><th>Test idea</th><th>Expected</th></tr>
+<tr><td>TC10-1</td><td>Load</td><td>Virtual users upload 5,000 fictional resumes in an hour</td><td>95% of reports within 30 seconds</td></tr>
+<tr><td>TC10-2</td><td>Provider outage</td><td>LLM stub fails for 10 minutes</td><td>Clear message to users; requests retried; nothing lost</td></tr>
+<tr><td>TC10-3</td><td>Slow provider</td><td>Stub answers in 20 seconds</td><td>Timeout handled; user told to wait or retry</td></tr>
+<tr><td>TC10-4</td><td>Replay</td><td>Replay the same 500 requests after a prompt change</td><td>Differences listed for review</td></tr>
+<tr><td>TC10-5</td><td>Reset</td><td>Run a self-learning test, then reset</td><td>Environment back to its starting state</td></tr>
+<tr><td>TC10-6</td><td>Privacy</td><td>Scan the test environment for real personal data</td><td>None found</td></tr>
+</table></div>
+
+<div class="card takeaways">
+<h2 style="margin-top:0">What this shows</h2>
+<ul>
+<li>Stub the outside AI service to make tests repeatable and cheap.</li>
+<li>Simulate peaks and outages instead of waiting for them.</li>
+<li>Test environments for hiring tools hold fictional data only.</li>
+</ul>
+</div>
+<nav class="pager"><a href="chapter-10.html">&larr; Chapter 10</a><a href="case-study-ch11.html">Chapter 11 case study &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>

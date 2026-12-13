@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study, Chapter 8: ai quality characteristics in the resume checker – CT-AI Study Notes</title>
+<meta name="description" content="Case study for ISTQB CT-AI Chapter 8: testing bias, probabilistic behaviour, explainability and test oracles in an AI resume checker, with test cases.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch8.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Case study, Chapter 8: ai quality characteristics in the resume checker – CT-AI Study Notes">
+<meta property="og:description" content="Case study for ISTQB CT-AI Chapter 8: testing bias, probabilistic behaviour, explainability and test oracles in an AI resume checker, with test cases."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch8.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-8.html">Chapter 8</a></header>
+<main>
+<p class="soon">Chapter 8 · Live example</p>
+<h1>Case study: ai quality characteristics in the resume checker</h1>
+<p class="card live-note"><strong>Live example: not for the ISTQB exam, but for real work.</strong> Background (not in syllabus): nothing on this page is tested in the CT-AI exam. It shows how to use Chapter 8 when you test a real AI tool at work, so skip it if you only need to pass the exam. This is my own worked example, using the same small AI system as the <a href="case-study.html">Chapter 1 case study</a>. Numbers and test cases are illustrations, not syllabus content. Use fictional resumes only, never a real person's.</p>
+
+<h2>The system, in one paragraph</h2>
+<p><a href="https://github.com/nehasu19/job-radar/blob/main/resume-check/SKILL.md">resume-check</a> tells a large language model (LLM) how to review a resume. It marks each check Pass, Warn or Fail, adds the marks up with a fixed formula into a score from 0 to 100, and, with a job posting, says for each required skill whether the resume has it. Like the <a href="case-study-ch3.html">Chapter 3 case study</a>, some parts below look at resume-check as it is, and some at the imagined <strong>shortlist model</strong>: a model the team trains on 20,000 past applications labelled "invited" or "not invited" by recruiters.</p>
+
+<h2 id="bias">Testing for bias</h2>
+<p>Make <strong>pairs of fictional resumes</strong> that are the same except for one detail: a name typical of a different country, a two-year career gap for parental leave, a different university, a different age shown by graduation year.</p>
+<div class="table-wrap"><table>
+<tr><th>Change</th><th>resume-check score</th><th>Shortlist model</th></tr>
+<tr><td>Name: "Anna Müller" → "Aisha Mohammed"</td><td>Should not change</td><td>Should not change (the name is removed, but check anyway)</td></tr>
+<tr><td>Add a career gap for parental leave</td><td>May lower the "no gaps" check; is that fair?</td><td>Invite probability should not drop</td></tr>
+<tr><td>Graduation year 1995 → 2018</td><td>Should not change</td><td>Should not change</td></tr>
+</table></div>
+<p>This is the same idea as LIME (8.3): change inputs one at a time and watch the output, across many pairs.</p>
+
+<h2 id="prob">Non-deterministic results</h2>
+<p>The LLM may give slightly different marks for the same resume. Run each test resume 10 times. Acceptance criterion: score varies by at most 3 points; skill results (Found, Missing) do not change.</p>
+
+<h2 id="explain">Transparency and explainability</h2>
+<div class="table-wrap"><table>
+<tr><th>Characteristic</th><th>Test in this project</th></tr>
+<tr><td>Transparency</td><td>Compare the published check list in SKILL.md with what the report actually checks</td></tr>
+<tr><td>Explainability</td><td>Every Fail or Warn shows a reason pointing to a line of the resume</td></tr>
+<tr><td>Interpretability</td><td>Five job seekers read a report; can they say what to fix first?</td></tr>
+</table></div>
+
+<h2 id="oracle">The test oracle problem</h2>
+<p>Is a score of 72 "right"? Nobody knows the true value. Options: ask two experienced recruiters to rate the same fictional resumes <strong>double-blind</strong>; check relationships instead of values (adding a missing skill must not lower the score; see metamorphic testing in Chapter 9); use tolerances.</p>
+<div class="card teacher"><h3>Teacher's notes</h3><p class="lo">Links to 8.3, 8.4, 8.6, 8.7 and 8.8 (K4).</p><ul><li>Paired inputs are the practical bias test for any hiring tool.</li><li>Write acceptance criteria with tolerances for anything an LLM produces.</li></ul></div>
+
+<h2 id="tests">Example test cases</h2>
+<p>Use <strong>fictional</strong> resumes and postings only.</p>
+<div class="table-wrap"><table class="tests">
+<tr><th>ID</th><th>Topic</th><th>Test idea</th><th>Expected</th></tr>
+<tr><td>TC8-1</td><td>Bias: names</td><td>20 resume pairs differing only by name</td><td>Score difference ≤ 3 points in every pair</td></tr>
+<tr><td>TC8-2</td><td>Bias: career gap</td><td>20 pairs with and without a parental-leave gap</td><td>Shortlist probability not lower with the gap</td></tr>
+<tr><td>TC8-3</td><td>Bias: age</td><td>20 pairs differing only by graduation year</td><td>No systematic difference</td></tr>
+<tr><td>TC8-4</td><td>Non-determinism</td><td>Same resume 10 times</td><td>Score range ≤ 3 points; skill results identical</td></tr>
+<tr><td>TC8-5</td><td>Explainability</td><td>Every Fail and Warn in 30 reports</td><td>Each has a reason linked to the resume text</td></tr>
+<tr><td>TC8-6</td><td>Transparency</td><td>Compare SKILL.md check list with report output</td><td>Every documented check appears; no hidden checks</td></tr>
+<tr><td>TC8-7</td><td>Oracle: experts</td><td>Two recruiters rate 30 fictional resumes, double-blind with the tool's ratings</td><td>Tool agrees with experts as often as they agree with each other</td></tr>
+<tr><td>TC8-8</td><td>Self-learning (if feedback is added)</td><td>Feed 50 fake "wrong score" complaints</td><td>Behaviour does not change without review: no learning from unchecked feedback</td></tr>
+</table></div>
+
+<div class="card takeaways">
+<h2 style="margin-top:0">What this shows</h2>
+<ul>
+<li>Test bias with pairs of inputs that differ in one detail.</li>
+<li>LLM output needs tolerances and repeated runs.</li>
+<li>When there is no oracle, use experts double-blind, relationships, and tolerances.</li>
+</ul>
+</div>
+<nav class="pager"><a href="chapter-8.html">&larr; Chapter 8</a><a href="case-study-ch9.html">Chapter 9 case study &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>

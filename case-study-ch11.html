@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study, Chapter 11: using ai to test the resume checker – CT-AI Study Notes</title>
+<meta name="description" content="Case study for ISTQB CT-AI Chapter 11: using AI for test generation, defect triage, regression optimisation and visual testing of an AI resume checker.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch11.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Case study, Chapter 11: using ai to test the resume checker – CT-AI Study Notes">
+<meta property="og:description" content="Case study for ISTQB CT-AI Chapter 11: using AI for test generation, defect triage, regression optimisation and visual testing of an AI resume checker."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch11.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-11.html">Chapter 11</a></header>
+<main>
+<p class="soon">Chapter 11 · Live example</p>
+<h1>Case study: using ai to test the resume checker</h1>
+<p class="card live-note"><strong>Live example: not for the ISTQB exam, but for real work.</strong> Background (not in syllabus): nothing on this page is tested in the CT-AI exam. It shows how to use Chapter 11 when you test a real AI tool at work, so skip it if you only need to pass the exam. This is my own worked example, using the same small AI system as the <a href="case-study.html">Chapter 1 case study</a>. Numbers and test cases are illustrations, not syllabus content. Use fictional resumes only, never a real person's.</p>
+
+<h2>The system, in one paragraph</h2>
+<p><a href="https://github.com/nehasu19/job-radar/blob/main/resume-check/SKILL.md">resume-check</a> tells a large language model (LLM) how to review a resume. It marks each check Pass, Warn or Fail, adds the marks up with a fixed formula into a score from 0 to 100, and, with a job posting, says for each required skill whether the resume has it. Like the <a href="case-study-ch3.html">Chapter 3 case study</a>, some parts below look at resume-check as it is, and some at the imagined <strong>shortlist model</strong>: a model the team trains on 20,000 past applications labelled "invited" or "not invited" by recruiters.</p>
+
+<h2 id="uses">Where AI helps test resume-check</h2>
+<div class="table-wrap"><table>
+<tr><th>Use (11.x)</th><th>In this project</th><th>Watch out for</th></tr>
+<tr><td>Test case generation</td><td>An LLM writes 500 fictional resumes covering roles, countries, career gaps and layouts</td><td>No oracle: the generator does not know the right score. Pair it with metamorphic relations</td></tr>
+<tr><td>Defect triage</td><td>Group user complaints ("my Java skill was missed") by topic and spot duplicates</td><td>Wrong groups; a person still decides priority</td></tr>
+<tr><td>Regression optimisation</td><td>Pick the 100 most useful of 800 regression resumes, based on what changed (prompt, formula, parser)</td><td>Check it still finds the defects the full suite finds</td></tr>
+<tr><td>Defect prediction</td><td>Which parts break most? Historically the PDF parser</td><td>Use it to focus testing, not to skip parts</td></tr>
+<tr><td>Visual testing</td><td>Screenshot comparison of the report page across browsers and phones</td><td>Ignore expected changes such as dates</td></tr>
+</table></div>
+
+<h2 id="human">What stays with the tester</h2>
+<p>Deciding what a fair score is, talking with recruiters and job seekers about what they need, questioning whether a check should exist at all (for example "no career gaps"), and judging whether advice is helpful. These are the tasks AI is unlikely to do well (11.1).</p>
+<div class="card teacher"><h3>Teacher's notes</h3><p class="lo">Links to 11.1–11.6.</p><ul><li>AI-generated test data still needs an oracle: relations, rules or experts.</li><li>Measure what AI-based test tools miss before trusting them.</li></ul></div>
+
+<h2 id="tests">Example test cases</h2>
+<p>Use <strong>fictional</strong> resumes and postings only.</p>
+<div class="table-wrap"><table class="tests">
+<tr><th>ID</th><th>Topic</th><th>Test idea</th><th>Expected</th></tr>
+<tr><td>TC11-1</td><td>Generated data</td><td>Review a sample of 50 of the 500 generated resumes</td><td>All fictional, realistic, and varied as planned</td></tr>
+<tr><td>TC11-2</td><td>Generated data + MT</td><td>Apply the Chapter 9 metamorphic relations to generated resumes</td><td>All relations hold</td></tr>
+<tr><td>TC11-3</td><td>Triage</td><td>Feed 100 labelled past complaints to the grouping tool</td><td>Duplicates and topics mostly correct; errors noted</td></tr>
+<tr><td>TC11-4</td><td>Regression subset</td><td>Run the AI-picked 100 and the full 800 after a known defect is added</td><td>Both find the defect</td></tr>
+<tr><td>TC11-5</td><td>Visual: browsers</td><td>Screenshot comparison of the report on three browsers and a phone</td><td>No unexpected layout differences</td></tr>
+<tr><td>TC11-6</td><td>Visual: change</td><td>Change the score colour on purpose</td><td>Flagged as a change for a human to accept</td></tr>
+<tr><td>TC11-7</td><td>Self-healing locator</td><td>Rename the upload button's ID</td><td>UI tests still find the button</td></tr>
+</table></div>
+
+<div class="card takeaways">
+<h2 style="margin-top:0">What this shows</h2>
+<ul>
+<li>AI can create test data, triage defects, trim suites and check UIs.</li>
+<li>Every AI test tool needs its own check: does it miss what the old way found?</li>
+<li>Judging fairness and usefulness stays with people.</li>
+</ul>
+</div>
+<nav class="pager"><a href="chapter-11.html">&larr; Chapter 11</a><a href="case-study.html">Chapter 1 case study &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>

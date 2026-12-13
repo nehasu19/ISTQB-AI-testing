@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study, Chapter 6: neural networks behind the resume checker – CT-AI Study Notes</title>
+<meta name="description" content="Case study for ISTQB CT-AI Chapter 6: neural networks and neuron coverage, applied to an AI resume checker and hiring model, with test cases.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch6.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Case study, Chapter 6: neural networks behind the resume checker – CT-AI Study Notes">
+<meta property="og:description" content="Case study for ISTQB CT-AI Chapter 6: neural networks and neuron coverage, applied to an AI resume checker and hiring model, with test cases."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch6.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-6.html">Chapter 6</a></header>
+<main>
+<p class="soon">Chapter 6 · Live example</p>
+<h1>Case study: neural networks behind the resume checker</h1>
+<p class="card live-note"><strong>Live example: not for the ISTQB exam, but for real work.</strong> Background (not in syllabus): nothing on this page is tested in the CT-AI exam. It shows how to use Chapter 6 when you test a real AI tool at work, so skip it if you only need to pass the exam. This is my own worked example, using the same small AI system as the <a href="case-study.html">Chapter 1 case study</a>. Numbers and test cases are illustrations, not syllabus content. Use fictional resumes only, never a real person's.</p>
+
+<h2>The system, in one paragraph</h2>
+<p><a href="https://github.com/nehasu19/job-radar/blob/main/resume-check/SKILL.md">resume-check</a> tells a large language model (LLM) how to review a resume. It marks each check Pass, Warn or Fail, adds the marks up with a fixed formula into a score from 0 to 100, and, with a job posting, says for each required skill whether the resume has it. Like the <a href="case-study-ch3.html">Chapter 3 case study</a>, some parts below look at resume-check as it is, and some at the imagined <strong>shortlist model</strong>: a model the team trains on 20,000 past applications labelled "invited" or "not invited" by recruiters.</p>
+
+<h2 id="where">Where the neural networks are</h2>
+<div class="table-wrap"><table>
+<tr><th>Part</th><th>Neural network?</th><th>Can the tester see inside?</th></tr>
+<tr><td>The LLM that reads the resume</td><td>Yes, a very large deep neural network</td><td>No: it is a hosted service, so black-box testing only</td></tr>
+<tr><td>The score formula</td><td>No, a fixed rule</td><td>Yes: plain code, normal white-box testing</td></tr>
+<tr><td>Imagined shortlist model, version 2</td><td>A small DNN: 120 input features, two hidden layers of 64 and 32 neurons, 1 output (probability of invite)</td><td>Yes: the team owns it, so coverage can be measured</td></tr>
+</table></div>
+
+<h2 id="cov">Coverage on the shortlist DNN</h2>
+<p>Run the 3,000 test applications through the network and record every neuron's activation value.</p>
+<div class="table-wrap"><table>
+<tr><th>Measure (6.2)</th><th>Result</th><th>What it tells the tester</th></tr>
+<tr><td>Neuron coverage (&gt; 0)</td><td>99% after 40 tests</td><td>Almost useless as a target; but the 1% never activated is worth a look</td></tr>
+<tr><td>Threshold coverage (&gt; 0.75)</td><td>71%</td><td>Some neurons only fire strongly for rare inputs; design tests for those</td></tr>
+<tr><td>Sign-change coverage</td><td>64%</td><td>Many neurons never went negative: input variety is low</td></tr>
+</table></div>
+<p>The neurons that never fire strongly all connect to features for rare roles, such as data science. That points to the same gap the data team found in Chapter 4: too few examples for those roles.</p>
+<div class="card teacher"><h3>Teacher's notes</h3><p class="lo">Links to 6.1 and 6.2.</p><ul><li>Coverage of a hosted LLM is impossible: test it as a black box.</li><li>Use coverage to <strong>find missing kinds of input</strong>, not as proof of quality.</li></ul></div>
+
+<h2 id="tests">Example test cases</h2>
+<p>Use <strong>fictional</strong> resumes and postings only.</p>
+<div class="table-wrap"><table class="tests">
+<tr><th>ID</th><th>Topic</th><th>Test idea</th><th>Expected</th></tr>
+<tr><td>TC6-1</td><td>Black-box LLM</td><td>Same fictional resume, sent 5 times</td><td>Same skill results each time, or differences documented as tolerance</td></tr>
+<tr><td>TC6-2</td><td>Neuron coverage alarm</td><td>Measure neuron coverage with the full test set</td><td>Close to 100%; any neuron never activated is investigated</td></tr>
+<tr><td>TC6-3</td><td>Threshold coverage</td><td>Add fictional resumes for rare roles until more neurons pass 0.75</td><td>Coverage rises; any new failures are reported</td></tr>
+<tr><td>TC6-4</td><td>Sign-change</td><td>Create pairs of resumes: strong and weak for the same role</td><td>More neurons take both signs</td></tr>
+<tr><td>TC6-5</td><td>Training check</td><td>Retrain with the same data and random seed</td><td>Same weights and the same test results (reproducible training)</td></tr>
+<tr><td>TC6-6</td><td>Rule vs network</td><td>Unit tests of the score formula</td><td>100% branch coverage of the formula code</td></tr>
+</table></div>
+
+<div class="card takeaways">
+<h2 style="margin-top:0">What this shows</h2>
+<ul>
+<li>Know which parts are neural networks you can open, and which are black boxes.</li>
+<li>Neuron coverage is easy to reach; threshold and sign-change coverage show more.</li>
+<li>Low-coverage neurons often point to missing kinds of data.</li>
+</ul>
+</div>
+<nav class="pager"><a href="chapter-6.html">&larr; Chapter 6</a><a href="case-study-ch7.html">Chapter 7 case study &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>

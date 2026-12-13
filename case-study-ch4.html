@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case study, Chapter 4: data for the shortlist model – CT-AI Study Notes</title>
+<meta name="description" content="Case study for ISTQB CT-AI Chapter 4: data preparation, dataset splits, data quality and labelling, applied to an AI hiring model, with test cases.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch4.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Case study, Chapter 4: data for the shortlist model – CT-AI Study Notes">
+<meta property="og:description" content="Case study for ISTQB CT-AI Chapter 4: data preparation, dataset splits, data quality and labelling, applied to an AI hiring model, with test cases."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/case-study-ch4.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-4.html">Chapter 4</a></header>
+<main>
+<p class="soon">Chapter 4 · Live example</p>
+<h1>Case study: data for the shortlist model</h1>
+<p class="card live-note"><strong>Live example: not for the ISTQB exam, but for real work.</strong> Background (not in syllabus): nothing on this page is tested in the CT-AI exam. It shows how to use Chapter 4 when you test a real AI tool at work, so skip it if you only need to pass the exam. This is my own worked example, using the same small AI system as the <a href="case-study.html">Chapter 1 case study</a>. Numbers and test cases are illustrations, not syllabus content. Use fictional resumes only, never a real person's.</p>
+
+<h2>The system, in one paragraph</h2>
+<p><a href="https://github.com/nehasu19/job-radar/blob/main/resume-check/SKILL.md">resume-check</a> tells a large language model (LLM) how to review a resume. It marks each check Pass, Warn or Fail, adds the marks up with a fixed formula into a score from 0 to 100, and, with a job posting, says for each required skill whether the resume has it. Like the <a href="case-study-ch3.html">Chapter 3 case study</a>, some parts below look at resume-check as it is, and some at the imagined <strong>shortlist model</strong>: a model the team trains on 20,000 past applications labelled "invited" or "not invited" by recruiters.</p>
+
+<h2 id="prep">Data preparation, step by step</h2>
+<div class="table-wrap"><table>
+<tr><th>Step (4.1)</th><th>In this project</th><th>What can go wrong</th></tr>
+<tr><td>Acquire</td><td>Export 20,000 applications and recruiter decisions from the job portal</td><td>Only applications since the portal changed are complete; older ones lack the decision</td></tr>
+<tr><td>Pre-process: clean</td><td>Remove duplicates (people who applied twice), fix broken text from PDFs</td><td>Removing "duplicates" by name merges two different people with the same name</td></tr>
+<tr><td>Pre-process: anonymise</td><td>Strip names, photos, addresses, dates of birth</td><td>Gender still shows through in words such as "women's football captain"</td></tr>
+<tr><td>Feature engineering</td><td>Turn text into features: skills found, years of experience, highest degree</td><td>A skill list that misses new tools (for example Playwright) makes those candidates look weaker</td></tr>
+<tr><td>Augment</td><td>Add fictional resumes for rare roles</td><td>Synthetic resumes all look alike, so the model learns their style</td></tr>
+</table></div>
+<div class="card teacher"><h3>Teacher's notes</h3><p class="lo">Links to 4.1 and 4.2.</p><ul><li>Anonymising is not removing bias: proxies such as clubs, schools and gaps in employment remain.</li><li>Tester's job here: review each step, and test the pipeline code like any other code.</li></ul></div>
+
+<h2 id="split">Training, validation and test data</h2>
+<div class="table-wrap"><table>
+<tr><th>Dataset</th><th>Size</th><th>Rule</th></tr>
+<tr><td>Training</td><td>14,000 (70%)</td><td>Used to fit the model</td></tr>
+<tr><td>Validation</td><td>3,000 (15%)</td><td>Used to tune and compare models; never for the final verdict</td></tr>
+<tr><td>Test</td><td>3,000 (15%)</td><td>Kept locked away until the end; same mix of roles and countries as real use</td></tr>
+</table></div>
+<p>Split <strong>by person</strong>, not by application, so the same candidate never appears in two sets. Only 300 examples exist for data-science roles, so use cross-validation there rather than a tiny test set.</p>
+
+<h2 id="quality">Data quality problems and their effect</h2>
+<div class="table-wrap"><table>
+<tr><th>Problem (4.3)</th><th>Found in this data</th><th>Effect on the model (4.4)</th></tr>
+<tr><td>Wrong labels</td><td>Some "not invited" decisions were really "position filled"</td><td>Good candidates learned as bad: lower recall</td></tr>
+<tr><td>Incomplete data</td><td>Missing decisions for older applications</td><td>Fewer examples for senior roles</td></tr>
+<tr><td>Unbalanced data</td><td>Only 8% invited</td><td>Model says "not invited" to almost everyone and still looks 92% accurate</td></tr>
+<tr><td>Unfair data</td><td>Past recruiters invited fewer career returners</td><td>Model copies the bias: inappropriate bias</td></tr>
+<tr><td>Privacy</td><td>Free-text fields contain phone numbers</td><td>Compromised model; legal risk under GDPR</td></tr>
+</table></div>
+
+<h2 id="labels">Labelling</h2>
+<p>Recruiters labelled the data as part of their daily work, which is <strong>internal labelling by domain experts</strong>, but under time pressure and with different standards per recruiter. A tester can measure <strong>agreement</strong>: give 200 fictional applications to three recruiters and compare their labels. Low agreement means the labels, and so the model, are unreliable.</p>
+
+<h2 id="tests">Example test cases</h2>
+<p>Use <strong>fictional</strong> resumes and postings only.</p>
+<div class="table-wrap"><table class="tests">
+<tr><th>ID</th><th>Topic</th><th>Test idea</th><th>Expected</th></tr>
+<tr><td>TC4-1</td><td>Data pipeline</td><td>Run the pipeline on 20 fictional resumes with known content</td><td>Every skill, year and degree extracted correctly</td></tr>
+<tr><td>TC4-2</td><td>Anonymisation</td><td>Fictional resume with name, photo, phone number in the free text</td><td>None of it reaches the features</td></tr>
+<tr><td>TC4-3</td><td>Split</td><td>Check person IDs across training, validation and test</td><td>No person in more than one set</td></tr>
+<tr><td>TC4-4</td><td>Representative test set</td><td>Compare the role and country mix of the test set with last month's real applications</td><td>Within a few percent for every group</td></tr>
+<tr><td>TC4-5</td><td>Unbalanced data</td><td>Report accuracy and recall for "invited"</td><td>Recall meets its target, not just accuracy</td></tr>
+<tr><td>TC4-6</td><td>Wrong labels</td><td>Re-label 200 sampled applications by an expert panel</td><td>Disagreement under an agreed limit, for example 5%</td></tr>
+<tr><td>TC4-7</td><td>Label agreement</td><td>Three recruiters label the same 200 fictional applications</td><td>Agreement high enough to trust the labels</td></tr>
+<tr><td>TC4-8</td><td>Unfair data</td><td>Compare invite rates in the training data by group (for example career gaps)</td><td>Differences found are reported before training</td></tr>
+</table></div>
+
+<div class="card takeaways">
+<h2 style="margin-top:0">What this shows</h2>
+<ul>
+<li>Most ML defects start in the data, so test the data and the pipeline, not just the model.</li>
+<li>Split by person to keep datasets truly separate.</li>
+<li>Unbalanced, wrongly labelled and unfair data each damage the model in a different, predictable way.</li>
+<li>Check labels by measuring how often experts agree.</li>
+</ul>
+</div>
+<nav class="pager"><a href="chapter-4.html">&larr; Chapter 4</a><a href="case-study-ch5.html">Chapter 5 case study &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>
