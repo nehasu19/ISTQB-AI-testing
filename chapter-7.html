@@ -21,6 +21,7 @@
 <h2>7.1 Specifying AI-based systems</h2>
 <p class="soon">Syllabus v1.0 §7.1 · AI-7.1.1 (K2): explain how system specifications for AI-based systems can create challenges in testing</p>
 <p>Specifications matter for AI systems as much as for any other: they are what testers check behaviour against. If they are incomplete or not testable, you have a <strong>test oracle problem</strong> (8.7). AI specs are often weak because:</p>
+<h3>Why AI specs are hard</h3>
 <div class="table-wrap" id="spec-table"><table>
 <tr><th>Reason</th><th>Why it hurts testing</th></tr>
 <tr><td><strong>Only high-level goals</strong></td><td>Projects often start with a dataset and explore what it can predict, instead of specifying the logic up front</td></tr>
@@ -38,6 +39,7 @@
 <h2>7.2 Test levels for AI-based systems</h2>
 <p class="soon">Syllabus v1.0 §7.2 · AI-7.2.1 (K2): describe how AI-based systems are tested at each test level</p>
 <p>AI systems mix AI and non-AI components. Non-AI parts are tested the usual way. Wherever AI components are involved, testers should work closely with <strong>data engineers or scientists and domain experts</strong>. The big change: <strong>two new test levels</strong>, for the input data and for the model.</p>
+<h3>Test levels table</h3>
 <div class="table-wrap" id="levels-table"><table>
 <tr><th>Test level</th><th>What it covers for AI</th></tr>
 <tr><td><strong>Input data testing</strong> <em>(new)</em></td><td>Makes sure training and prediction data is of the highest quality: reviews, statistical techniques (for example testing for bias), EDA of the training data, and static and dynamic testing of the <strong>data pipeline</strong> (component and integration testing). The training pipeline is often a prototype while the operational one is fully engineered, so test them separately, and consider testing that they are functionally equivalent</td></tr>
@@ -55,6 +57,7 @@
 <h2>7.3 Test data challenges</h2>
 <p class="soon">Syllabus v1.0 §7.3 · AI-7.3.1 (K1): recall those factors associated with test data that can make testing AI-based systems difficult</p>
 <p>Getting good test data for AI systems can be hard because of:</p>
+<h3>Four test data problems</h3>
 <ul id="data-list">
 <li><strong>Big data</strong> (high volume, velocity and variety): hard to create and manage, for example representative test data for a system taking in lots of images and audio at high speed.</li>
 <li><strong>Data that must change over time</strong> to reflect the real world, for example photos for face recognition that need "ageing" to show people years later.</li>
@@ -68,6 +71,7 @@
 <h2>7.4 Automation bias</h2>
 <p class="soon">Syllabus v1.0 §7.4 · AI-7.4.1 (K2): explain automation bias and how this affects testing</p>
 <p>Systems that help humans decide can make people <strong>trust them too much</strong>. This is <strong>automation bias</strong> (also called <strong>complacency bias</strong>). It comes in two forms:</p>
+<h3>Two forms of automation bias</h3>
 <div class="table-wrap" id="ab-table"><table>
 <tr><th>Form</th><th>Example</th></tr>
 <tr><td>1. The human <strong>accepts the recommendation</strong> and ignores other sources, including their own judgement</td><td>ML pre-fills a form and the human just "validates" it, which typically lowers decision quality by about 5%, possibly much more. Phone autocorrect changes the meaning and nobody notices</td></tr>
@@ -81,6 +85,7 @@
 <section class="topic" id="docs">
 <h2>7.5 Documenting an AI component</h2>
 <p class="soon">Syllabus v1.0 §7.5 · AI-7.5.1 (K2): describe the documentation of an AI component and understand how documentation supports the testing of AI-based systems</p>
+<h3>What to document</h3>
 <div class="table-wrap" id="docs-table"><table>
 <tr><th>Section</th><th>Typical content</th></tr>
 <tr><td>General</td><td>Identifiers, description, developer, hardware needs, licence, version, date, contact</td></tr>
@@ -107,6 +112,7 @@
 <p class="soon">Syllabus v1.0 §7.6 · AI-7.6.1 (K2): explain the need for frequently testing the trained model to handle concept drift</p>
 <p><strong>Concept drift</strong>: the world changes but the trained model does not, so its outputs slowly become less accurate and less useful. Changes can be <strong>seasonal</strong> (marketing campaigns change customer behaviour) or <strong>sudden</strong> (COVID-19 upset models for sales forecasts and stock markets).</p>
 <p><strong>So test regularly</strong> against the agreed ML functional performance criteria, to spot drift early enough to act. The usual fixes:</p>
+<h3>Retire or re-train</h3>
 <ul id="drift-fix">
 <li><strong>Retire</strong> the system, or</li>
 <li><strong>Re-train</strong> it with up-to-date data, followed by confirmation testing, regression testing and maybe <strong>A/B testing</strong> (9.4), where the new B system must beat the original A system.</li></ul>
@@ -118,6 +124,7 @@
 <h2>7.7 Selecting a test approach</h2>
 <p class="soon">Syllabus v1.0 §7.7 · AI-7.7.1 (K4): for a given scenario determine a test approach to be followed when developing an ML system</p>
 <p>The test approach comes from a <strong>risk analysis</strong> and combines conventional testing with AI-specific testing. Typical ML risks and mitigations:</p>
+<h3>Risks and mitigations</h3>
 <div class="table-wrap" id="risk-table"><table>
 <tr><th>Risk</th><th>Likely cause</th><th>Mitigation</th></tr>
 <tr><td>Data quality lower than expected</td><td>Various (4.4)</td><td>Reviews, EDA, dynamic testing</td></tr>

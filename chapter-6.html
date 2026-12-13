@@ -22,6 +22,7 @@
 <p class="soon">Syllabus v1.0 §6.1 · AI-6.1.1 (K2): explain the structure and function of a neural network including a DNN · HO-6.1.1 (H1): experience the implementation of a perceptron</p>
 <p>Artificial neural networks were first meant to copy the way the brain works: many connected neurons. The <strong>single-layer perceptron</strong> was one of the first: a network of just one neuron, used in supervised learning to decide whether an input belongs to a class or not.</p>
 <p>Most networks today are <strong>deep neural networks (DNNs)</strong>: they have several layers, so you can think of them as <strong>multi-layer perceptrons</strong>.</p>
+<h3>Layers of a DNN</h3>
 <div class="table-wrap" id="nn-layers"><table>
 <tr><th>Layer</th><th>What it does</th></tr>
 <tr><td><strong>Input layer</strong></td><td>Takes the inputs, for example pixel values from a camera</td></tr>
@@ -51,6 +52,7 @@
 <p class="soon">Syllabus v1.0 §6.2 · AI-6.2.1 (K2): describe the different coverage measures for neural networks</p>
 <p>For ordinary code, white-box coverage (statement, branch, MC/DC) is required by some safety standards and helps you design new tests. For a neural network it tells you little: <strong>the same code runs every time</strong>, whatever the input. So researchers measure coverage of the network's <strong>neurons</strong> instead, mostly based on their activation values.</p>
 <p>This is a <strong>young research area</strong> (papers only since 2017), so there is little evidence yet that these measures work. Then again, there is little hard evidence for statement and decision coverage either, after 50 years of use.</p>
+<h3>The five coverage measures</h3>
 <div class="table-wrap" id="cov-table"><table>
 <tr><th>Measure</th><th>Full coverage means…</th></tr>
 <tr><td><strong>Neuron coverage</strong></td><td>every neuron reaches an activation value <strong>above zero</strong>. Very easy: close to 100% with only a few tests, so it is most useful as an alarm when it is <em>not</em> reached</td></tr>

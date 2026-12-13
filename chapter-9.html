@@ -23,6 +23,7 @@
 <h3 id="adv-attack">Adversarial attacks</h3>
 <p>An attacker makes <strong>tiny changes to valid inputs</strong> so the trained model predicts wrongly. These inputs are <strong>adversarial examples</strong>. They were first seen with spam filters (slightly reworded spam that still reads fine). Today the classic case is an image classifier: change a few pixels a human cannot see, and the network confidently calls it something completely different.</p>
 <p>Adversarial examples are usually <strong>transferable</strong>: one that fools one model often fools another model trained for the same task, even with different data and architecture.</p>
+<h3>White-box and black-box</h3>
 <div class="table-wrap" id="adv-table"><table>
 <tr><th>Attack</th><th>How it works</th></tr>
 <tr><td><strong>White-box</strong></td><td>The attacker knows the algorithm, settings and parameters, makes small input changes and watches for big output changes</td></tr>
@@ -62,6 +63,7 @@
 <h2>9.4 A/B testing</h2>
 <p class="soon">Syllabus v1.0 §9.4 · AI-9.4.1 (K2): explain how A/B testing is applied to the testing of AI-based systems</p>
 <p>Give two variants (A and B) the same inputs and see <strong>which is better</strong>. It is <strong>statistical</strong>: you usually compare results over many runs. Example: email offer A to half a marketing list and offer B to the other half. Web companies do this in production all the time.</p>
+<h3>How it is used</h3>
 <ul id="ab-uses">
 <li>It eases the oracle problem by using the <strong>existing system as a partial oracle</strong>. It does not generate test cases or guide test design; operational inputs are often used.</li>
 <li><strong>Updates:</strong> with agreed acceptance criteria (Chapter 5 metrics), check the new variant is at least as good as the old one, from a simple classifier to a smart-city routing system (compare average commute times over two weeks).</li>
@@ -81,6 +83,7 @@
 <li><strong>MR1: reorder the inputs → same result.</strong> Follow-ups: (9, 2, 4) → 5; (4, 9, 2) → 5.</li>
 <li><strong>MR2: multiply every input by k → result × k.</strong> Follow-up: (4, 8, 18) → 10.</li></ul></div>
 <p id="mt-nosource"><strong>No trusted source test?</strong> MT still helps: run several related tests and check that the relationships between their outputs hold. For example, an actuarial AI predicting age at death: <strong>more cigarettes smoked → predicted age should go down, or at least not go up</strong>.</p>
+<h3>Key facts</h3>
 <div class="table-wrap" id="mt-facts"><table>
 <tr><th>Fact</th><th>Detail</th></tr>
 <tr><td>Where used in AI</td><td>Image recognition, search engines, route optimisation, voice recognition; useful wherever an oracle is expensive</td></tr>
@@ -98,6 +101,7 @@
 <section class="topic" id="exp">
 <h2>9.6 Experience-based testing</h2>
 <p class="soon">Syllabus v1.0 §9.6 · AI-9.6.1 (K2): explain how experience-based testing can be applied to the testing of AI-based systems · HO-9.6.1 (H2): apply exploratory testing to an AI-based system</p>
+<h3>Error guessing, tours, EDA, checklist</h3>
 <ul id="exp-list">
 <li><strong>Error guessing:</strong> use knowledge of typical failures, for example ML systems that failed because of systematically biased training data.</li>
 <li><strong>Exploratory testing:</strong> design, run and learn in a loop. Especially useful with <strong>poor specs or oracle problems</strong>, which is common in AI. Use it to supplement systematic techniques such as MT.</li>
@@ -113,6 +117,7 @@
 <h2>9.7 Selecting test techniques</h2>
 <p class="soon">Syllabus v1.0 §9.7 · AI-9.7.1 (K4): for a given scenario, select appropriate test techniques when testing an AI-based system</p>
 <p>Non-AI components: choose techniques as usual. AI components: choose by risk.</p>
+<h3>Which technique when</h3>
 <div class="table-wrap" id="choose-table"><table>
 <tr><th>Situation</th><th>Technique</th><th>Note</th></tr>
 <tr><td>Oracle problem, an equivalent system exists</td><td><strong>Back-to-back</strong></td><td>Needs test cases and a pseudo-oracle; for regression, the previous version will do; for real defect detection, an <strong>independent</strong> one</td></tr>

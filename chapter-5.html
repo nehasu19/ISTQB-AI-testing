@@ -21,12 +21,14 @@
 <h2>5.1 Confusion matrix</h2>
 <p class="soon">Syllabus v1.0 §5.1 · AI-5.1.1 (K3): calculate the ML functional performance metrics from a given set of confusion matrix data</p>
 <p>A classification model is rarely right every time. A <strong>confusion matrix</strong> counts the four possible outcomes when a model predicts "positive" or "negative":</p>
+<h3>The four outcomes</h3>
 <div class="table-wrap" id="cm-grid"><table>
 <tr><th></th><th>Actually positive</th><th>Actually negative</th></tr>
 <tr><th>Predicted positive</th><td><strong>True positive (TP)</strong>: right alarm</td><td><strong>False positive (FP)</strong>: false alarm</td></tr>
 <tr><th>Predicted negative</th><td><strong>False negative (FN)</strong>: missed it</td><td><strong>True negative (TN)</strong>: rightly quiet</td></tr>
 </table></div>
 <p class="soon">The matrix can be drawn the other way round (actual in rows, predicted in columns). Always check the labels before you calculate.</p>
+<h3>Formulas</h3>
 <div class="table-wrap" id="cm-formulas"><table>
 <tr><th>Metric</th><th>Formula</th><th>Question it answers</th></tr>
 <tr><td><strong>Accuracy</strong></td><td>(TP + TN) / (TP + TN + FP + FN) × 100%</td><td>How many of <em>all</em> predictions were right?</td></tr>
@@ -48,6 +50,7 @@
 <section class="topic" id="more">
 <h2>5.2 Metrics for classification, regression and clustering</h2>
 <p class="soon">Syllabus v1.0 §5.2 · AI-5.2.1 (K2): contrast and compare the concepts behind the ML functional performance metrics for classification, regression and clustering methods</p>
+<h3>ROC, AUC, MSE, R-squared, silhouette</h3>
 <div class="table-wrap" id="more-table"><table>
 <tr><th>Problem type</th><th>Metric</th><th>What it shows</th></tr>
 <tr><td rowspan="2">Supervised <strong>classification</strong></td><td><strong>ROC curve</strong> (receiver operating characteristic)</td><td>A plot of how well a two-class model separates the classes as its decision threshold changes: <strong>true positive rate</strong> (recall) on the y-axis against <strong>false positive rate</strong> (FP / (TN + FP)) on the x-axis. It was first developed for military radar.</td></tr>
@@ -81,6 +84,7 @@
 <h2>5.4 Selecting metrics</h2>
 <p class="soon">Syllabus v1.0 §5.4 · AI-5.4.1 (K4): select appropriate ML functional performance metrics and/or their values for a given ML model and scenario · HO-5.4.1 (H2): evaluate the created ML model using selected ML functional performance metrics</p>
 <p>A model usually <strong>cannot score highest on every metric at once</strong>. So pick the metrics that matter for how the model will be used, and use them as <strong>acceptance criteria</strong>.</p>
+<h3>Which metric when</h3>
 <div class="table-wrap" id="sel-table"><table>
 <tr><th>Choose…</th><th>when…</th><th>Example</th></tr>
 <tr><td><strong>Accuracy</strong></td><td>the classes are balanced and false positives and false negatives cost about the same. A poor choice when one class dominates; consider F1 instead</td><td>Sorting photos into cats and dogs, roughly half each</td></tr>
@@ -101,6 +105,7 @@
 <p class="soon">Syllabus v1.0 §5.5 · AI-5.5.1 (K2): explain the use of benchmark suites in the context of ML</p>
 <p>New datasets, algorithms, models and hardware appear all the time, and it is hard to compare them fairly. <strong>Industry-standard ML benchmark suites</strong> give objective comparisons across hardware, software frameworks and cloud platforms.</p>
 <p>They measure things like <strong>training time</strong> (how fast a framework trains a model on a fixed dataset to a target quality, for example 75% accuracy) and <strong>inference time</strong> (how fast a trained model makes predictions).</p>
+<h3>MLCommons, DAWNBench, MLMark</h3>
 <div class="table-wrap" id="bench-list"><table>
 <tr><th>Suite</th><th>From</th></tr>
 <tr><td><strong>MLCommons</strong> (formerly MLPerf)</td><td>A not-for-profit formed in 2020: benchmarks for frameworks, AI chips and ML cloud platforms</td></tr>

@@ -21,6 +21,7 @@
 <h2>4.1 Data preparation</h2>
 <p class="soon">Syllabus v1.0 §4.1 · AI-4.1.1 (K2): describe the activities and challenges related to data preparation · HO-4.1.1 (H2): perform data preparation for an ML model</p>
 <p>Data preparation is the <strong>biggest effort in the ML workflow</strong>: on average about 43% of it, against about 17% for choosing and building the model. It is part of the <strong>data pipeline</strong>, which turns raw data into data the model can train on and make predictions with.</p>
+<h3>The preparation steps</h3>
 <div class="table-wrap" id="prep-steps"><table>
 <tr><th>Activity</th><th>What happens</th><th>Example</th></tr>
 <tr><td rowspan="3"><strong>Data acquisition</strong></td><td><strong>Identification:</strong> decide which kinds of data are needed</td><td>A self-driving car needs radar, video and LiDAR data</td></tr>
@@ -51,12 +52,14 @@
 <h2>4.2 Training, validation and test datasets</h2>
 <p class="soon">Syllabus v1.0 §4.2 · AI-4.2.1 (K2): contrast the use of training, validation and test datasets in the development of an ML model · HO-4.2.1 (H2): identify training and test datasets and create an ML model</p>
 <p>Three datasets are needed, ideally picked at random from the same data so they are equivalent:</p>
+<h3>Three datasets</h3>
 <div class="table-wrap" id="ds-three"><table>
 <tr><th>Dataset</th><th>Used for</th></tr>
 <tr><td><strong>Training dataset</strong></td><td>Training the model</td></tr>
 <tr><td><strong>Validation dataset</strong></td><td>Evaluating the model, then tuning it</td></tr>
 <tr><td><strong>Test dataset</strong> (also called <strong>holdout</strong>)</td><td>Testing the tuned model, once, at the end</td></tr>
 </table></div>
+<h3>How to split</h3>
 <ul id="ds-split">
 <li>How much data you use depends on the <strong>algorithm</strong> and on <strong>resources</strong>: memory, disk, computing power, network and time.</li>
 <li>Often training and validation data come from one combined set, but the <strong>test dataset is kept apart and never used in training</strong>, so the test result shows the model's real quality.</li>
@@ -71,6 +74,7 @@
 <section class="topic" id="quality">
 <h2>4.3 Dataset quality issues</h2>
 <p class="soon">Syllabus v1.0 §4.3 · AI-4.3.1 (K2): describe typical dataset quality issues</p>
+<h3>Quality issues table</h3>
 <div class="table-wrap" id="q-table"><table>
 <tr><th>Issue</th><th>What it means</th><th>Example</th></tr>
 <tr><td>Wrong data</td><td>Captured or entered incorrectly</td><td>A faulty sensor; a copy-paste error</td></tr>
@@ -94,6 +98,7 @@
 <h2>4.4 How data quality affects the model</h2>
 <p class="soon">Syllabus v1.0 §4.4 · AI-4.4.1 (K2): recognize how poor data quality can cause problems with the resultant ML model</p>
 <p>Poor data gives <strong>flawed models</strong> and <strong>flawed predictions</strong>. The syllabus groups the resulting defects into three kinds:</p>
+<h3>Effects on the model</h3>
 <div class="table-wrap" id="effect-table"><table>
 <tr><th>Defect</th><th>Caused by data that is…</th><th>Example</th></tr>
 <tr><td><strong>Reduced accuracy</strong></td><td>wrong, incomplete, mislabelled, insufficient, obsolete, irrelevant or not pre-processed</td><td>A house price model with almost no detached houses with conservatories in its training data predicts their prices badly</td></tr>
@@ -108,6 +113,7 @@
 <h2>4.5 Data labelling</h2>
 <p class="soon">Syllabus v1.0 §4.5 · AI-4.5.1 (K1): recall the different approaches to the labelling of data in datasets for supervised learning · AI-4.5.2 (K1): recall reasons for the data in datasets being mislabeled</p>
 <p><strong>Data labelling</strong> adds labels to unlabelled or badly labelled data so it can be used for supervised learning. It takes on average about <strong>25% of the time</strong> on ML projects. In its simplest form it means sorting files into folders by class, such as positive and negative reviews. Drawing boxes around objects in images is called <strong>annotation</strong>. Tools usually support both.</p>
+<h3>4.5.1 Ways to label</h3>
 <div class="table-wrap" id="labels-ways"><table>
 <tr><th>4.5.1 Approach</th><th>Who labels</th></tr>
 <tr><td>Internal</td><td>Developers, testers or a dedicated team inside the organisation</td></tr>
