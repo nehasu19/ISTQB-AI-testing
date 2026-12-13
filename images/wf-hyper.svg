@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-label="Two kinds of hyperparameters. Model hyperparameters set the shape of the model, for example how many layers a neural network has or how deep a decision tree grows. Algorithm hyperparameters set how training runs, for example how many epochs, that is full passes over the training data.">
+  <rect width="900" height="310" rx="12" fill="#f7f9fa"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d1e33"/></marker></defs>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle">
+    <rect x="20" y="20" width="420" height="270" rx="10" fill="#fff" stroke="#d1d7dc"/>
+    <text x="230" y="52" fill="#5624d0" font-size="18" font-weight="800">Model hyperparameters</text>
+    <text x="230" y="74" fill="#1d1e33" font-size="13">set the model's <tspan font-weight="700">shape</tspan></text>
+    <g fill="#8a63e6"><circle cx="70" cy="140" r="9"/><circle cx="70" cy="175" r="9"/><circle cx="70" cy="210" r="9"/><circle cx="120" cy="130" r="9"/><circle cx="120" cy="160" r="9"/><circle cx="120" cy="190" r="9"/><circle cx="120" cy="220" r="9"/><circle cx="170" cy="130" r="9"/><circle cx="170" cy="160" r="9"/><circle cx="170" cy="190" r="9"/><circle cx="170" cy="220" r="9"/><circle cx="220" cy="175" r="9"/></g>
+    <text x="145" y="260" fill="#1d1e33" font-size="13">How many layers?</text>
+    <g stroke="#1d1e33" stroke-width="2"><path d="M330 115l-40 45M330 115l40 45M290 160l-22 40M290 160l22 40M370 160l-22 40M370 160l22 40"/></g>
+    <g fill="#1e8a5a"><circle cx="330" cy="115" r="10"/><circle cx="290" cy="160" r="10"/><circle cx="370" cy="160" r="10"/></g><g fill="#e2a400"><circle cx="268" cy="200" r="9"/><circle cx="312" cy="200" r="9"/><circle cx="348" cy="200" r="9"/><circle cx="392" cy="200" r="9"/></g>
+    <path d="M412 115v85" stroke="#e8481c" stroke-width="2" marker-end="url(#a)"/><text x="330" y="260" fill="#1d1e33" font-size="13">How deep a tree?</text>
+    <rect x="460" y="20" width="420" height="270" rx="10" fill="#fff" stroke="#d1d7dc"/>
+    <text x="670" y="52" fill="#1e8a5a" font-size="18" font-weight="800">Algorithm hyperparameters</text>
+    <text x="670" y="74" fill="#1d1e33" font-size="13">set how <tspan font-weight="700">training runs</tspan></text>
+    <rect x="490" y="120" width="70" height="90" rx="6" fill="#e5dcfb"/><text x="525" y="170" fill="#5624d0" font-size="13" font-weight="700">training</text><text x="525" y="186" fill="#5624d0" font-size="13" font-weight="700">data</text>
+    <path d="M570 165h40" stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <g font-size="13" font-weight="700" fill="#fff"><rect x="615" y="110" width="80" height="30" rx="5" fill="#1e8a5a"/><text x="655" y="130">epoch 1</text><rect x="615" y="150" width="80" height="30" rx="5" fill="#1e8a5a"/><text x="655" y="170">epoch 2</text><rect x="615" y="190" width="80" height="30" rx="5" fill="#1e8a5a"/><text x="655" y="210">epoch 3</text></g>
+    <text x="780" y="160" fill="#1d1e33" font-size="13">1 epoch = one full</text><text x="780" y="178" fill="#1d1e33" font-size="13">pass over the data</text>
+    <text x="670" y="260" fill="#1d1e33" font-size="13">How many epochs? (and other training settings)</text>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-label="Model generation loop. Train the model on the training dataset, evaluate it on the validation dataset, tune the settings, and train again. Repeat until the agreed metrics are met. Only then test the final model once on the independent test dataset.">
+  <rect width="900" height="340" rx="12" fill="#f7f9fa"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d1e33"/></marker></defs>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle">
+    <text x="300" y="34" fill="#5624d0" font-size="15" font-weight="800">Model generation: repeat until good enough</text>
+    <circle cx="300" cy="185" r="118" fill="#e5dcfb"/>
+    <rect x="225" y="58" width="150" height="56" rx="8" fill="#5624d0"/><text x="300" y="82" fill="#fff" font-size="16" font-weight="700">5 Train</text><text x="300" y="102" fill="#e5dcfb" font-size="12">on training data</text>
+    <rect x="375" y="200" width="160" height="56" rx="8" fill="#5624d0"/><text x="455" y="224" fill="#fff" font-size="16" font-weight="700">6 Evaluate</text><text x="455" y="244" fill="#e5dcfb" font-size="12">on validation data</text>
+    <rect x="65" y="200" width="160" height="56" rx="8" fill="#5624d0"/><text x="145" y="224" fill="#fff" font-size="16" font-weight="700">7 Tune</text><text x="145" y="244" fill="#e5dcfb" font-size="12">change the settings</text>
+    <path d="M378 100Q440 130 455 196" stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <path d="M375 245Q300 290 229 245" stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <path d="M150 198Q160 130 221 100" stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <text x="300" y="185" fill="#1d1e33" font-size="13" font-weight="700">Metrics met?</text>
+    <text x="300" y="203" fill="#1d1e33" font-size="12">No → tune &amp; retrain</text>
+    <path d="M535 228h110" stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <text x="590" y="218" fill="#1e6b46" font-size="13" font-weight="700">Yes</text>
+    <rect x="650" y="190" width="220" height="76" rx="8" fill="#1d1e33"/><text x="760" y="220" fill="#fff" font-size="17" font-weight="700">8 Test</text><text x="760" y="243" fill="#c9cbe0" font-size="12">once, on the independent</text><text x="760" y="259" fill="#c9cbe0" font-size="12">test dataset (holdout)</text>
+    <text x="760" y="120" fill="#1d1e33" font-size="13">Much worse than in evaluation?</text><text x="760" y="138" fill="#1d1e33" font-size="13">Probably overfitting (3.5):</text><text x="760" y="156" fill="#1d1e33" font-size="13">consider another model.</text>
+  </g>
+</svg>

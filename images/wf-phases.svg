@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="The ML workflow in three phases. Phase 1, plan and prepare: steps 1 to 4, objectives, framework, algorithm, data. Phase 2, build and check: steps 5 to 8, train, evaluate, tune in a loop, then test. Phase 3, run and watch: steps 9 to 11, deploy, use, monitor and tune. Monitoring can send you back to earlier phases.">
+  <rect width="900" height="300" rx="12" fill="#f7f9fa"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d1e33"/></marker></defs>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle">
+    <rect x="25" y="40" width="260" height="170" rx="10" fill="#1d1e33"/>
+    <text x="155" y="72" fill="#e8e800" font-size="13" font-weight="800" letter-spacing="1">PHASE 1 · STEPS 1–4</text>
+    <text x="155" y="100" fill="#fff" font-size="20" font-weight="800">Plan &amp; prepare</text>
+    <text x="155" y="132" fill="#c9cbe0" font-size="14">1 Objectives</text><text x="155" y="152" fill="#c9cbe0" font-size="14">2 Framework</text><text x="155" y="172" fill="#c9cbe0" font-size="14">3 Algorithm</text><text x="155" y="192" fill="#c9cbe0" font-size="14">4 Data</text>
+    <path d="M285 125h40" stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <rect x="330" y="40" width="260" height="170" rx="10" fill="#5624d0"/>
+    <text x="460" y="72" fill="#e8e800" font-size="13" font-weight="800" letter-spacing="1">PHASE 2 · STEPS 5–8</text>
+    <text x="460" y="100" fill="#fff" font-size="20" font-weight="800">Build &amp; check</text>
+    <text x="460" y="132" fill="#e5dcfb" font-size="14">5 Train · 6 Evaluate · 7 Tune</text><text x="460" y="152" fill="#e5dcfb" font-size="13">(repeat until good enough)</text><text x="460" y="182" fill="#e5dcfb" font-size="14">8 Test</text>
+    <path d="M590 125h40" stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <rect x="635" y="40" width="240" height="170" rx="10" fill="#1e8a5a"/>
+    <text x="755" y="72" fill="#e8e800" font-size="13" font-weight="800" letter-spacing="1">PHASE 3 · STEPS 9–11</text>
+    <text x="755" y="100" fill="#fff" font-size="20" font-weight="800">Run &amp; watch</text>
+    <text x="755" y="132" fill="#d8f3e4" font-size="14">9 Deploy</text><text x="755" y="152" fill="#d8f3e4" font-size="14">10 Use</text><text x="755" y="172" fill="#d8f3e4" font-size="14">11 Monitor &amp; tune</text>
+    <path d="M755 210v40H155v-34" stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)" stroke-dasharray="6 5"/>
+    <text x="455" y="272" fill="#1d1e33" font-size="14">Monitoring finds a problem (for example drift)? Go back and retrain, or even rethink.</text>
+  </g>
+</svg>

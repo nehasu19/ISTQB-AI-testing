@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-label="After testing: deploy the model to its target, such as the cloud or an embedded device; use it in batches or in real time; monitor it against the acceptance criteria. If performance drops, for example because of drift, retrain with fresh data and compare the new model with the old one, for example with A/B testing, before deploying it.">
+  <rect width="900" height="260" rx="12" fill="#f7f9fa"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d1e33"/></marker></defs>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle">
+    <rect x="30" y="50" width="200" height="80" rx="8" fill="#1e8a5a"/><text x="130" y="82" fill="#fff" font-size="17" font-weight="700">9 Deploy</text><text x="130" y="104" fill="#d8f3e4" font-size="12">cloud API or embedded device</text>
+    <path d="M230 90h45" stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <rect x="280" y="50" width="200" height="80" rx="8" fill="#1e8a5a"/><text x="380" y="82" fill="#fff" font-size="17" font-weight="700">10 Use</text><text x="380" y="104" fill="#d8f3e4" font-size="12">in batches or in real time</text>
+    <path d="M480 90h45" stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <rect x="530" y="50" width="200" height="80" rx="8" fill="#1d1e33"/><text x="630" y="82" fill="#fff" font-size="17" font-weight="700">11 Monitor</text><text x="630" y="104" fill="#c9cbe0" font-size="12">still meets the criteria?</text>
+    <path d="M730 90h40" stroke="#c0392b" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="775" y="62" width="100" height="56" rx="8" fill="#e8481c"/><text x="825" y="86" fill="#fff" font-size="13" font-weight="700">Drift!</text><text x="825" y="104" fill="#fff" font-size="12">accuracy drops</text>
+    <path d="M825 118v62H555" stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <rect x="330" y="160" width="220" height="56" rx="8" fill="#5624d0"/><text x="440" y="185" fill="#fff" font-size="15" font-weight="700">Retrain with fresh data</text><text x="440" y="204" fill="#e5dcfb" font-size="12">then A/B test: new vs old</text>
+    <path d="M330 188H130v-52" stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <text x="225" y="180" fill="#1d1e33" font-size="12">new one wins → deploy</text>
+    <text x="630" y="30" fill="#1d1e33" font-size="13">Phase 3 never really ends: the model is watched for as long as it is used.</text>
+  </g>
+</svg>

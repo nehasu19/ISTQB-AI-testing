@@ -54,27 +54,49 @@
 <section class="topic" id="workflow">
 <h2>3.2 ML workflow</h2>
 <p class="soon">Syllabus v1.0 §3.2 · AI-3.2.1 (K2): summarize the workflow used to create an ML system</p>
-<p>Building an ML model follows a set of activities. The syllabus groups <strong>train, evaluate and tune</strong> as "model generation", and adds <strong>test</strong> to make "model generation and test".</p>
+<p>An ML model is not written line by line like normal code. It is <strong>grown from data</strong>. The ML workflow is the recipe for doing that: <strong>11 steps</strong>, which are easiest to remember as <strong>three phases</strong>.</p>
+<img class="hero" src="images/wf-phases.svg" alt="The ML workflow in three phases: plan and prepare (steps 1 to 4), build and check (steps 5 to 8, with train, evaluate and tune repeated), run and watch (steps 9 to 11). Monitoring can send you back to the start." loading="lazy">
+<p class="card live-note"><strong>Running example (our own, not from the syllabus):</strong> a team builds an email <strong>spam filter</strong>. Follow it through every step in the tables below.</p>
+<p>Here is the full map with all 11 steps. The syllabus calls steps 5–7 <strong>model generation</strong>, and steps 5–8 <strong>model generation and test</strong>.</p>
 <img class="hero" src="images/ml-workflow.svg" alt="ML workflow: understand objectives, select framework, select and build algorithm, prepare and test data, then train, evaluate and tune in a loop, test the model, deploy, use, and monitor and tune">
-<div class="table-wrap" id="wf-steps"><table>
-<tr><th>Step</th><th>What happens</th></tr>
-<tr><td>1 Understand the objectives</td><td>Agree the model's purpose with stakeholders, and define <strong>acceptance criteria</strong>, including ML functional performance metrics (Chapter 5).</td></tr>
-<tr><td>2 Select a framework</td><td>Pick an AI development framework that fits the objectives and priorities (Chapter 1.5).</td></tr>
-<tr><td>3 Select &amp; build the algorithm</td><td>Choose an algorithm (see 3.4). It is often taken from a library rather than written by hand, then compiled if needed.</td></tr>
-<tr><td>4 Prepare &amp; test data</td><td>Collect data, pre-process it and do feature engineering (Chapter 4). Data must <strong>represent the real operational data</strong>. Test the data and any automated preparation steps.</td></tr>
-<tr><td>5 Train the model</td><td>The algorithm learns from the training data. Some read the data many times; each pass is an <strong>epoch</strong>. Settings are passed in as <strong>hyperparameters</strong> (see below).</td></tr>
-<tr><td>6 Evaluate the model</td><td>Measure it against the agreed metrics using the <strong>validation dataset</strong>. Often several algorithms are trained and the best one is kept. Treat it like a careful, documented experiment.</td></tr>
-<tr><td>7 Tune the model</td><td>Use the evaluation results to adjust settings, for example more training steps, more data, more layers or a deeper decision tree.</td></tr>
-<tr><td>8 Test the model</td><td>Test the finished model on an <strong>independent test dataset</strong> against the agreed criteria. If it does much worse than in evaluation, consider another model. Also test non-functional things: training time, prediction time, resource use.</td></tr>
-<tr><td>9 Deploy the model</td><td>Re-engineer the model and its data pipeline for the target, such as an embedded system or the cloud behind a web API.</td></tr>
-<tr><td>10 Use the model</td><td>It runs as part of a bigger system, either in batches at set times or on request in real time.</td></tr>
-<tr><td>11 Monitor &amp; tune</td><td>Watch for <strong>drift</strong> (Chapter 2.3), check regularly against the acceptance criteria, and retrain if needed. Compare a new model with the old one, for example with A/B testing.</td></tr>
+<div id="wf-steps">
+<h3>Phase 1: Plan and prepare (steps 1–4)</h3>
+<p>Before any learning happens, decide what "good" means, pick your tools and get the data ready.</p>
+<div class="table-wrap"><table>
+<tr><th>Step</th><th>What happens</th><th>Spam filter example</th></tr>
+<tr><td>1 Understand the objectives</td><td>Agree the model's purpose with stakeholders, and define <strong>acceptance criteria</strong>, including ML functional performance metrics (Chapter 5).</td><td>Goal: move spam out of the inbox. Criterion: precision of at least 95%, so almost no real email is lost.</td></tr>
+<tr><td>2 Select a framework</td><td>Pick an AI development framework that fits the objectives and priorities (1.5).</td><td>A Python ML library the team already knows.</td></tr>
+<tr><td>3 Select &amp; build the algorithm</td><td>Choose an algorithm (3.4). It usually comes from a library rather than being written by hand, then is compiled if needed.</td><td>A simple text classifier from that library.</td></tr>
+<tr><td>4 Prepare &amp; test data</td><td>Collect data, pre-process it and do feature engineering (Chapter 4). The data must <strong>represent real operational data</strong>. Test the data and any automated preparation steps.</td><td>50,000 emails labelled "spam" or "not spam", cleaned, and split into training, validation and test sets.</td></tr>
 </table></div>
-<div class="card" id="wf-hyper"><p><strong>Two kinds of hyperparameters:</strong></p><ul>
-<li><strong>Model hyperparameters</strong> set the model's <em>structure</em>: for example the number of layers in a neural network or the depth of a decision tree.</li>
+<h3>Phase 2: Build and check (steps 5–8)</h3>
+<p>This is a loop, not a straight line. Train, check the result on the validation data, adjust, and go round again until the agreed metrics are met. Only then run the final test, once.</p>
+<img class="hero" src="images/wf-loop.svg" alt="Model generation loop: train on training data, evaluate on validation data, tune the settings, and train again until the metrics are met; then test once on the independent test dataset." loading="lazy">
+<div class="table-wrap"><table>
+<tr><th>Step</th><th>What happens</th><th>Spam filter example</th></tr>
+<tr><td>5 Train the model</td><td>The algorithm learns from the <strong>training data</strong>. Some algorithms read the data many times; each full pass is an <strong>epoch</strong>. Settings are passed in as <strong>hyperparameters</strong> (see below).</td><td>The filter learns which words and senders go with spam.</td></tr>
+<tr><td>6 Evaluate the model</td><td>Measure it against the agreed metrics using the <strong>validation dataset</strong>. Often several algorithms are trained and the best one is kept. Treat it as a careful, documented experiment.</td><td>Precision on the validation set: 91%. Not good enough yet.</td></tr>
+<tr><td>7 Tune the model</td><td>Use the evaluation results to change settings: for example more training, more data, more layers or a deeper tree. Then train and evaluate again.</td><td>Add more examples of tricky emails and retrain: now 96%.</td></tr>
+<tr><td>8 Test the model</td><td>Test the final model once on the <strong>independent test dataset</strong> against the agreed criteria. Much worse than in evaluation? Consider another model. Also test non-functional needs such as training time, prediction time and resource use.</td><td>Test set: 95.5% precision, and each email is checked in under 50 ms. Accepted.</td></tr>
+</table></div>
+<h3>Phase 3: Run and watch (steps 9–11)</h3>
+<p>A tested model still has to be put to work, and the world it works in keeps changing, so it is watched for as long as it is used.</p>
+<img class="hero" src="images/wf-ops.svg" alt="Deploy the model, use it in batches or real time, and monitor it. If performance drops because of drift, retrain with fresh data and compare new and old with A/B testing before deploying." loading="lazy">
+<div class="table-wrap"><table>
+<tr><th>Step</th><th>What happens</th><th>Spam filter example</th></tr>
+<tr><td>9 Deploy the model</td><td>Re-engineer the model and its data pipeline for the target, such as an embedded system or the cloud behind a web API.</td><td>Packaged as a service the mail server calls.</td></tr>
+<tr><td>10 Use the model</td><td>It runs as part of a bigger system, either in <strong>batches</strong> at set times or <strong>on request in real time</strong>.</td><td>Every incoming email is checked in real time.</td></tr>
+<tr><td>11 Monitor &amp; tune</td><td>Watch for <strong>drift</strong> (2.3), check regularly against the acceptance criteria, and retrain if needed. Compare a new model with the old one, for example with A/B testing.</td><td>Spammers change their tricks, precision slips to 89%: retrain on recent emails and A/B test the new filter against the old one.</td></tr>
+</table></div>
+</div>
+<div class="card" id="wf-hyper"><h3 style="margin-top:0">Hyperparameters: the settings you choose</h3>
+<p>The model learns its own internal values from the data. <strong>Hyperparameters</strong> are the settings that people choose <em>before</em> training, and change during tuning (step 7). There are two kinds:</p>
+<img class="hero" src="images/wf-hyper.svg" alt="Model hyperparameters set the model's shape, such as the number of layers or the depth of a tree. Algorithm hyperparameters set how training runs, such as the number of epochs." loading="lazy">
+<ul>
+<li><strong>Model hyperparameters</strong> set the model's <em>shape</em>: for example the number of layers in a neural network or the depth of a decision tree.</li>
 <li><strong>Algorithm hyperparameters</strong> control the <em>training</em>: for example how many epochs to run.</li></ul></div>
 <div class="card" id="wf-loop"><p><strong>In real life it loops.</strong> The steps are a logical order, not a straight line: after evaluation you often go back to training, and sometimes back to data preparation.</p>
-<p><strong>And it is never alone.</strong> The diagram leaves out integration with the non-ML parts, such as a pipeline that cleans images before they reach the model. So integration, system and acceptance testing still apply (Chapter 7).</p></div>
+<p><strong>And it is never alone.</strong> The workflow leaves out integration with the non-ML parts, such as a pipeline that cleans images before they reach the model. So integration, system and acceptance testing still apply (Chapter 7).</p></div>
 <div class="card teacher" id="wf-notes"><h3>Teacher's notes</h3><p class="lo">K2: summarize the steps in order and say what each one does.</p><ul>
 <li>Know which dataset belongs where: <strong>training → train</strong>, <strong>validation → evaluate and tune</strong>, <strong>independent test set → test</strong>. Mixing these up is a favourite wrong answer.</li>
 <li>Model generation = <strong>train + evaluate + tune</strong>. "Model generation and test" adds <strong>test</strong>.</li>
