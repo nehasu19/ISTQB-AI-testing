@@ -103,19 +103,22 @@ main,footer{max-width:1240px;padding-left:2rem;padding-right:2rem}
 .live-note{border-left:4px solid #1e8a5a;background:#eefaf3}
 .tag.live-tag{background:#e3f6ea;color:#1e6b46}
 .toc li.live{margin-top:.6rem}
-/* waitlist overlay on gated chapters (waitlist.js) */
-.wl-locked main{filter:blur(6px);user-select:none}
-.wl-locked body{overflow:hidden}
-.wl{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(29,30,51,.55);overflow:auto}
-.wl-card{background:#fff;max-width:520px;width:100%;padding:1.6rem 1.8rem;border-radius:12px;border-top:6px solid var(--accent);box-shadow:0 12px 40px rgba(0,0,0,.25)}
-.wl-card h2{margin:.2rem 0 .6rem;font-size:1.4rem}
-.wl-kicker{margin:0;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
-.wl-card label{display:block;margin:.8rem 0 0;font-weight:600}
-.wl-card input[type=email],.wl-card input[type=text]{display:block;width:100%;margin-top:.3rem;padding:.6rem .7rem;font:inherit;border:1px solid var(--line);border-radius:6px}
-.wl-card .wl-consent{display:flex;gap:.5rem;align-items:flex-start;font-weight:400;font-size:.9rem}
-.wl-consent input{margin-top:.35rem}
-.wl-opt{font-weight:400;color:var(--muted)}
-.wl-card button{margin-top:1rem;width:100%;padding:.75rem;font:inherit;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:6px;cursor:pointer}
-.wl-card button:disabled{opacity:.6;cursor:wait}
-.wl-msg{min-height:1.2em;margin:.6rem 0 0;color:#c0392b;font-size:.9rem}
-.wl-back{margin:.4rem 0 0;font-size:.9rem}
+/* v2.0 waitlist band at the top of the home page (waitlist.js): dark title colour, banner yellow, purple button */
+.wl-strip{display:grid;grid-template-columns:1fr minmax(320px,460px);gap:1rem 2.5rem;align-items:center;width:100vw;margin:-1rem calc(50% - 50vw) 0;padding:1.4rem max(2rem,calc(50vw - 620px + 2rem));background:var(--dark);color:#fff}
+.wl-strip h2{margin:.35rem 0 .2rem;font-size:1.35rem;line-height:1.3;color:#fff}
+.wl-strip p{margin:0;color:#c9cbe0;font-size:.95rem}
+.wl-kicker{display:inline-block;margin:0;padding:.1rem .55rem;border-radius:4px;background:#e8e800;color:var(--dark)!important;font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.wl-row{display:flex;gap:.5rem}
+.wl-v2 input[type=email]{flex:1;min-width:0;padding:.65rem .8rem;font:inherit;border:0;border-radius:4px;background:#fff;color:var(--fg)}
+.wl-v2 button{padding:.65rem 1.1rem;font:inherit;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:4px;cursor:pointer;white-space:nowrap}
+.wl-v2 button:hover{filter:brightness(1.15)}
+.wl-v2 button:disabled{opacity:.6;cursor:wait}
+.wl-v2 input:focus-visible,.wl-v2 button:focus-visible{outline:3px solid #e8e800;outline-offset:2px}
+.wl-v2 .wl-consent{display:flex;gap:.5rem;align-items:flex-start;margin-top:.55rem;font-size:.8rem;line-height:1.45;color:#c9cbe0}
+.wl-v2 .wl-consent input{margin-top:.2rem;accent-color:#e8e800}
+.wl-v2 .wl-consent a{color:#e8e800}
+.wl-msg{min-height:1.1em;margin:.3rem 0 0;color:#ffb4a8;font-size:.85rem}
+.wl-msg:empty{display:none}
+.wl-done{margin:0;font-weight:700;color:#e8e800}
+.wl-strip+.banner{margin-top:0}
+@media (max-width:760px){.wl-strip{grid-template-columns:1fr;padding:1.2rem 1.25rem}.wl-row{flex-direction:column}}
