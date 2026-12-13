@@ -122,3 +122,6 @@ main,footer{max-width:1240px;padding-left:2rem;padding-right:2rem}
 .wl-done{margin:0;font-weight:700;color:#e8e800}
 .wl-strip+.banner{margin-top:0}
 @media (max-width:760px){.wl-strip{grid-template-columns:1fr;padding:1.2rem 1.25rem}.wl-row{flex-direction:column}}
+/* K4 worked examples: scenario, steps, answer */
+.k4{border-left:4px solid var(--accent);background:#faf8ff}
+.k4 ol li{margin:.3rem 0}
