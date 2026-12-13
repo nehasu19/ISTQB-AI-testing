@@ -29,12 +29,14 @@
 <tr><td><strong>Hidden layers</strong></td><td>Artificial neurons (also called <strong>nodes</strong>) that do the computing. Each neuron connects to every neuron in the next layer; layers can have different numbers of neurons</td></tr>
 <tr><td><strong>Output layer</strong></td><td>Gives the result to the outside world, for example how likely it is that the image shows a cat</td></tr>
 </table></div>
+<img class="hero" src="images/dnn-structure.svg" alt="Diagram: a deep neural network with an input layer, two hidden layers and an output layer, every neuron connected to every neuron in the next layer" loading="lazy">
 <h3 id="nn-activation">What each neuron computes</h3>
 <p>Every neuron outside the input layer produces an <strong>activation value</strong>. An <strong>activation function</strong> calculates it from three things:</p>
 <ul>
 <li>the activation values of all neurons in the previous layer,</li>
 <li>the <strong>weights</strong> on the connections (these change as the network learns),</li>
 <li>the neuron's own <strong>bias</strong>, a preset constant. This is <em>not</em> the unfair bias of Chapter 2.</li></ul>
+<img class="hero" src="images/neuron.svg" alt="Diagram: one neuron combines the previous activation values and weights with its bias in an activation function, giving its activation value" loading="lazy">
 <p>Activation values usually sit around zero, between −1 ("not interested") and +1 ("very interested"). Different activation functions give different values.</p>
 <h3 id="nn-learning">How it learns</h3>
 <ol>

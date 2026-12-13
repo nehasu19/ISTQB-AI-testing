@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" role="img" aria-label="Metamorphic testing: a source test case, average of 2, 4 and 9 equals 5, passes. Metamorphic relation 1, reorder the inputs, gives the follow-up test 9, 2, 4 with the same expected result 5. Metamorphic relation 2, multiply every input by 2, gives the follow-up test 4, 8, 18 with expected result 10.">
+  <rect width="900" height="320" rx="12" fill="#f7f9fa"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d1e33"/></marker></defs>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle" font-size="15">
+    <rect x="30" y="110" width="220" height="100" rx="8" fill="#1d1e33"/>
+    <text x="140" y="140" fill="#c9cbe0" font-size="13">SOURCE TEST (passed)</text>
+    <text x="140" y="168" fill="#fff" font-weight="700">average(2, 4, 9)</text><text x="140" y="192" fill="#fff">expected 5 ✓</text>
+    <path d="M250 145L330 85" stroke="#1d1e33" stroke-width="2" marker-end="url(#a)"/><path d="M250 175L330 235" stroke="#1d1e33" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="335" y="45" width="230" height="80" rx="8" fill="#5624d0"/><text x="450" y="76" fill="#fff" font-size="13">MR1</text><text x="450" y="100" fill="#fff" font-weight="700">Reorder the inputs</text>
+    <rect x="335" y="195" width="230" height="80" rx="8" fill="#5624d0"/><text x="450" y="226" fill="#fff" font-size="13">MR2</text><text x="450" y="250" fill="#fff" font-weight="700">Multiply every input by 2</text>
+    <path d="M565 85h65" stroke="#1d1e33" stroke-width="2" marker-end="url(#a)"/><path d="M565 235h65" stroke="#1d1e33" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="635" y="45" width="235" height="80" rx="8" fill="#1e8a5a"/><text x="752" y="76" fill="#fff" font-weight="700">average(9, 2, 4)</text><text x="752" y="100" fill="#fff">expected: same, 5</text>
+    <rect x="635" y="195" width="235" height="80" rx="8" fill="#1e8a5a"/><text x="752" y="226" fill="#fff" font-weight="700">average(4, 8, 18)</text><text x="752" y="250" fill="#fff">expected: 5 × 2 = 10</text>
+    <text x="752" y="160" fill="#1d1e33" font-weight="700">Follow-up tests</text>
+    <text x="450" y="160" fill="#1d1e33" font-weight="700">Metamorphic relations</text>
+    <text x="450" y="305" fill="#6a6f73" font-size="13">No absolute oracle needed: each expected result is relative to the source test.</text>
+  </g>
+</svg>

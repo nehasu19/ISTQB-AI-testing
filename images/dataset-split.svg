@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="One prepared dataset is split at random into a training dataset to train the model, a validation dataset to evaluate and tune it, and a test dataset, also called holdout, to test the tuned model once at the end.">
+  <rect width="900" height="300" rx="12" fill="#f7f9fa"/>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle" font-size="15">
+    <rect x="40" y="30" width="820" height="50" rx="6" fill="#1d1e33"/><text x="450" y="61" fill="#fff" font-weight="700">One prepared dataset, split at random so the parts are equivalent</text>
+    <path d="M200 80v30M560 80v30M760 80v30" stroke="#1d1e33" stroke-width="2"/>
+    <rect x="40" y="110" width="500" height="70" rx="6" fill="#5624d0"/><text x="290" y="141" fill="#fff" font-weight="700" font-size="17">Training dataset</text><text x="290" y="164" fill="#fff">the biggest part</text>
+    <rect x="550" y="110" width="150" height="70" rx="6" fill="#e2a400"/><text x="625" y="141" fill="#1d1e33" font-weight="700" font-size="17">Validation</text><text x="625" y="164" fill="#1d1e33">dataset</text>
+    <rect x="710" y="110" width="150" height="70" rx="6" fill="#1e8a5a"/><text x="785" y="141" fill="#fff" font-weight="700" font-size="17">Test dataset</text><text x="785" y="164" fill="#fff">(holdout)</text>
+    <text x="290" y="215" fill="#1d1e33">Train the model</text>
+    <text x="625" y="215" fill="#1d1e33">Evaluate and tune,</text><text x="625" y="235" fill="#1d1e33">many times</text>
+    <text x="785" y="215" fill="#1d1e33">Test the tuned model,</text><text x="785" y="235" fill="#1d1e33">once, at the end</text>
+    <text x="450" y="278" fill="#6a6f73" font-size="13">Proportions vary by project. Never tune on the test dataset.</text>
+  </g>
+</svg>

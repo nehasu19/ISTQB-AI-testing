@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-label="Confusion matrix: predicted positive and actually positive is a true positive; predicted positive but actually negative is a false positive; predicted negative but actually positive is a false negative; predicted negative and actually negative is a true negative. Precision reads along the predicted positive row, recall down the actually positive column.">
+  <rect width="900" height="400" rx="12" fill="#f7f9fa"/>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle">
+    <text x="470" y="40" font-size="16" font-weight="700" fill="#1d1e33">What really happened</text>
+    <rect x="250" y="56" width="220" height="40" rx="6" fill="#1d1e33"/><text x="360" y="82" font-size="15" fill="#fff">Actually positive</text>
+    <rect x="480" y="56" width="220" height="40" rx="6" fill="#1d1e33"/><text x="590" y="82" font-size="15" fill="#fff">Actually negative</text>
+    <text x="60" y="230" font-size="16" font-weight="700" fill="#1d1e33" transform="rotate(-90 60 230)">What the model said</text>
+    <rect x="90" y="106" width="150" height="110" rx="6" fill="#1d1e33"/><text x="165" y="166" font-size="15" fill="#fff">Predicted positive</text>
+    <rect x="90" y="226" width="150" height="110" rx="6" fill="#1d1e33"/><text x="165" y="286" font-size="15" fill="#fff">Predicted negative</text>
+    <rect x="250" y="106" width="220" height="110" rx="6" fill="#1e8a5a"/><text x="360" y="152" font-size="28" font-weight="800" fill="#fff">TP</text><text x="360" y="180" font-size="15" fill="#fff">True positive: right alarm</text>
+    <rect x="480" y="106" width="220" height="110" rx="6" fill="#e8481c"/><text x="590" y="152" font-size="28" font-weight="800" fill="#fff">FP</text><text x="590" y="180" font-size="15" fill="#fff">False positive: false alarm</text>
+    <rect x="250" y="226" width="220" height="110" rx="6" fill="#e8481c"/><text x="360" y="272" font-size="28" font-weight="800" fill="#fff">FN</text><text x="360" y="300" font-size="15" fill="#fff">False negative: missed it</text>
+    <rect x="480" y="226" width="220" height="110" rx="6" fill="#1e8a5a"/><text x="590" y="272" font-size="28" font-weight="800" fill="#fff">TN</text><text x="590" y="300" font-size="15" fill="#fff">True negative: rightly quiet</text>
+    <!-- precision row, recall column -->
+    <rect x="244" y="100" width="462" height="122" rx="9" fill="none" stroke="#5624d0" stroke-width="4" stroke-dasharray="10 6"/>
+    <rect x="244" y="100" width="232" height="242" rx="9" fill="none" stroke="#e2a400" stroke-width="4" stroke-dasharray="4 5"/>
+    <g text-anchor="start" font-size="15">
+      <rect x="725" y="120" width="160" height="70" rx="6" fill="#fff" stroke="#5624d0" stroke-width="2"/>
+      <text x="740" y="146" font-weight="700" fill="#5624d0">Precision</text><text x="740" y="172" fill="#1d1e33">TP / (TP + FP)</text>
+      <rect x="725" y="240" width="160" height="70" rx="6" fill="#fff" stroke="#e2a400" stroke-width="2"/>
+      <text x="740" y="266" font-weight="700" fill="#a87a00">Recall</text><text x="740" y="292" fill="#1d1e33">TP / (TP + FN)</text>
+    </g>
+    <text x="330" y="374" font-size="15" fill="#1d1e33">Accuracy = (TP + TN) / all</text><text x="640" y="374" font-size="15" fill="#1d1e33">F1 = 2 × P × R / (P + R)</text>
+  </g>
+</svg>
