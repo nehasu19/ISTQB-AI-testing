@@ -58,7 +58,7 @@ html{scroll-behavior:smooth}
 /* chapter page: topic list only; a topic shows when its link is clicked (#id in the URL) */
 .topic{display:none}
 .topic:target,.topic:has(:target){display:block}
-.toc ol{padding-left:1.5rem}.toc li{padding:.15rem 0}
+.toc ol{list-style:none;padding-left:0}.toc li{padding:.15rem 0}
 /* arrows so clickable items look clickable */
 summary{list-style:none}
 summary::-webkit-details-marker{display:none}
