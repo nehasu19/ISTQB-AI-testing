@@ -125,3 +125,29 @@ main,footer{max-width:1240px;padding-left:2rem;padding-right:2rem}
 /* K4 worked examples: scenario, steps, answer */
 .k4{border-left:4px solid var(--accent);background:#faf8ff}
 .k4 ol li{margin:.3rem 0}
+/* calmer links: navigation lists read as plain text and light up on hover; links in text keep a light underline */
+a{font-weight:500;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(86,36,208,.35)}
+a:hover{text-decoration-color:currentColor}
+.curriculum li a::after,.toc li a::after{content:none}
+.curriculum a,.toc a,ul.chapters a,.hero+h2+ul.chapters a{text-decoration:none}
+.curriculum a:hover,.toc a:hover,ul.chapters a:hover{color:var(--accent);text-decoration:underline}
+.curriculum ul{list-style:none;padding-left:.2rem}
+.curriculum details>ul>li{padding:.35rem 0}
+.curriculum details>ul>li>a{color:var(--fg);font-weight:600}
+.curriculum ul ul{margin:.35rem 0 .2rem .3rem;padding-left:1rem;border-left:2px solid #e5dcfb}
+.curriculum ul ul li{padding:.12rem 0}
+.curriculum ul ul a{color:#4a4d6e;font-weight:400}
+.curriculum li.extra{color:var(--muted);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+.curriculum li.extra li{text-transform:none;letter-spacing:0;font-size:.95rem}
+.toc a{color:var(--fg);font-weight:500}
+.toc li{padding:.3rem 0;border-bottom:1px solid #ecebe7}
+.toc li:last-child{border-bottom:0}
+ul.chapters a{color:var(--fg);font-weight:600}
+.curriculum details>ul{padding:.5rem 1.25rem .9rem 3.1rem;margin:0}
+.toc li{padding:0}
+.toc li>a{display:flex;justify-content:space-between;align-items:center;padding:.5rem .6rem;border-radius:4px}
+.toc li>a::after{content:"\203A"!important;color:var(--accent);font-size:1.3rem;line-height:1}
+.toc li>a:hover{background:#efe9fd;text-decoration:none}
+.toc li.live{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.toc li.live>a{flex:1}
+.curriculum details>ul>li>a:hover,.curriculum ul ul a:hover{color:var(--accent)}
