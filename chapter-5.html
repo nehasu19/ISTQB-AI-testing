@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 5: ML functional performance metrics – CT-AI Study Notes</title>
+<meta name="description" content="ISTQB CT-AI Chapter 5 explained: the confusion matrix, accuracy, precision, recall and F1-score, metrics for regression and clustering, their limits, choosing metrics, and benchmark suites.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/chapter-5.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 5: ML functional performance metrics – CT-AI Study Notes">
+<meta property="og:description" content="ISTQB CT-AI Chapter 5 explained: the confusion matrix, accuracy, precision, recall and F1-score, metrics for regression and clustering, their limits, choosing metrics, and benchmark suites."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/chapter-5.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"><script src="waitlist.js" defer></script></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="index.html">All chapters</a></header>
+<main>
+<p class="soon">Chapter 5</p>
+<h1>Chapter 5: ML functional performance metrics</h1>
+<p class="soon">Syllabus v1.0 · 120 minutes · 5 learning objectives (3 × K2, 1 × K3, 1 × K4) and 1 hands-on exercise. Checked against the syllabus PDF. Explanations in my own words.</p>
+<p>How do you know whether an ML model is good enough? You measure it. This chapter covers the numbers used to judge ML models, how to calculate them, what they cannot tell you, and how to pick the right ones for a project. Keywords to know: accuracy, area under curve (AUC), confusion matrix, F1-score, inter-cluster metrics, intra-cluster metrics, mean square error (MSE), ML benchmark suites, ML functional performance metrics, precision, recall, receiver operating characteristic (ROC) curve, regression model, R-squared, silhouette coefficient.</p>
+<p class="card"><strong>Exam alert:</strong> this chapter has a <strong>K3</strong> (calculate metrics from a confusion matrix) and the syllabus's only <strong>K4</strong> so far (select the right metric for a scenario). Practise the formulas until you can do them without thinking.</p>
+<nav class="toc" id="top"><h2>Topics</h2><ol><li><a href="#matrix">5.1 Confusion matrix</a></li><li><a href="#more">5.2 Metrics for classification, regression and clustering</a></li><li><a href="#limits">5.3 Limitations of the metrics</a></li><li><a href="#select">5.4 Selecting metrics</a></li><li><a href="#bench">5.5 Benchmark suites</a></li><li><a href="#review">Key takeaways and quiz</a></li></ol></nav>
+
+<section class="topic" id="matrix">
+<h2>5.1 Confusion matrix</h2>
+<p class="soon">Syllabus v1.0 §5.1 · AI-5.1.1 (K3): calculate the ML functional performance metrics from a given set of confusion matrix data</p>
+<p>A classification model is rarely right every time. A <strong>confusion matrix</strong> counts the four possible outcomes when a model predicts "positive" or "negative":</p>
+<div class="table-wrap" id="cm-grid"><table>
+<tr><th></th><th>Actually positive</th><th>Actually negative</th></tr>
+<tr><th>Predicted positive</th><td><strong>True positive (TP)</strong>: right alarm</td><td><strong>False positive (FP)</strong>: false alarm</td></tr>
+<tr><th>Predicted negative</th><td><strong>False negative (FN)</strong>: missed it</td><td><strong>True negative (TN)</strong>: rightly quiet</td></tr>
+</table></div>
+<p class="soon">The matrix can be drawn the other way round (actual in rows, predicted in columns). Always check the labels before you calculate.</p>
+<div class="table-wrap" id="cm-formulas"><table>
+<tr><th>Metric</th><th>Formula</th><th>Question it answers</th></tr>
+<tr><td><strong>Accuracy</strong></td><td>(TP + TN) / (TP + TN + FP + FN) × 100%</td><td>How many of <em>all</em> predictions were right?</td></tr>
+<tr><td><strong>Precision</strong></td><td>TP / (TP + FP) × 100%</td><td>When it says "positive", how often is it right?</td></tr>
+<tr><td><strong>Recall</strong> (also called <strong>sensitivity</strong>)</td><td>TP / (TP + FN) × 100%</td><td>Of all real positives, how many did it find?</td></tr>
+<tr><td><strong>F1-score</strong></td><td>2 × (Precision × Recall) / (Precision + Recall)</td><td>A balance of precision and recall (their harmonic mean), between 0 and 1. Close to 1 is good; low means it is poor at finding positives</td></tr>
+</table></div>
+<div class="card" id="cm-example"><h3 style="margin-top:0">Worked example</h3>
+<p>A spam filter checks 100 emails. TP = 40 (spam caught), FP = 10 (good emails sent to spam), FN = 20 (spam that got through), TN = 30 (good emails delivered).</p>
+<ul>
+<li>Accuracy = (40 + 30) / 100 = <strong>70%</strong></li>
+<li>Precision = 40 / (40 + 10) = <strong>80%</strong></li>
+<li>Recall = 40 / (40 + 20) = <strong>66.7%</strong></li>
+<li>F1 = 2 × (0.8 × 0.667) / (0.8 + 0.667) = <strong>0.73</strong></li></ul></div>
+<div class="card teacher" id="matrix-notes"><h3>Teacher's notes</h3><p class="lo">K3: calculate all four metrics from a confusion matrix.</p><ul><li>Precision looks along the <strong>predicted positive row</strong> (TP and FP). Recall looks down the <strong>actually positive column</strong> (TP and FN).</li><li>Memory hook: <strong>Precision = "Positives Predicted"</strong>, <strong>Recall = "Real ones Recovered"</strong>.</li><li>Use decimals (0.8, not 80) in the F1 formula. Check the matrix orientation first; exam questions sometimes swap it.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="chapter-4.html#review">&larr; Previous<span>Chapter 4: Key takeaways and quiz</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#more">Next &rarr;<span>5.2 Metrics for classification, regression and clustering</span></a></nav>
+</section>
+
+<section class="topic" id="more">
+<h2>5.2 Metrics for classification, regression and clustering</h2>
+<p class="soon">Syllabus v1.0 §5.2 · AI-5.2.1 (K2): contrast and compare the concepts behind the ML functional performance metrics for classification, regression and clustering methods</p>
+<div class="table-wrap" id="more-table"><table>
+<tr><th>Problem type</th><th>Metric</th><th>What it shows</th></tr>
+<tr><td rowspan="2">Supervised <strong>classification</strong></td><td><strong>ROC curve</strong> (receiver operating characteristic)</td><td>A plot of how well a two-class model separates the classes as its decision threshold changes: <strong>true positive rate</strong> (recall) on the y-axis against <strong>false positive rate</strong> (FP / (TN + FP)) on the x-axis. It was first developed for military radar.</td></tr>
+<tr><td><strong>AUC</strong> (area under the ROC curve)</td><td>How well the model tells the classes apart. Higher is better.</td></tr>
+<tr><td rowspan="2">Supervised <strong>regression</strong></td><td><strong>MSE</strong> (mean square error)</td><td>The average of the squared differences between actual and predicted values. Always positive; closer to 0 is better. Squaring stops positive and negative errors cancelling out.</td></tr>
+<tr><td><strong>R-squared</strong> (coefficient of determination)</td><td>How well the regression model fits the data.</td></tr>
+<tr><td rowspan="3">Unsupervised <strong>clustering</strong></td><td><strong>Intra-cluster</strong> metrics</td><td>How similar the points <em>inside</em> a cluster are</td></tr>
+<tr><td><strong>Inter-cluster</strong> metrics</td><td>How similar points in <em>different</em> clusters are</td></tr>
+<tr><td><strong>Silhouette coefficient</strong> (silhouette score)</td><td>From −1 to +1, using both distances: <strong>+1</strong> = clusters well separated, <strong>0</strong> = random clustering, <strong>−1</strong> = points in the wrong clusters</td></tr>
+</table></div>
+<div class="card teacher" id="more-notes"><h3>Teacher's notes</h3><p class="lo">K2: say which metrics belong to which kind of ML problem, and what they measure.</p><ul><li>Match type to metric: <strong>classification → confusion-matrix metrics, ROC, AUC</strong>; <strong>regression → MSE, R-squared</strong>; <strong>clustering → intra-/inter-cluster, silhouette</strong>.</li><li>Hook: <em>intra</em> = inside (like intranet), <em>inter</em> = between (like internet).</li><li>Silhouette: +1 great, 0 random, −1 wrong. MSE: lower is better. AUC: higher is better.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#matrix">&larr; Previous<span>5.1 Confusion matrix</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#limits">Next &rarr;<span>5.3 Limitations of the metrics</span></a></nav>
+</section>
+
+<section class="topic" id="limits">
+<h2>5.3 Limitations of the metrics</h2>
+<p class="soon">Syllabus v1.0 §5.3 · AI-5.3.1 (K2): summarize the limitations of using ML functional performance metrics to determine the quality of the ML system</p>
+<p>These metrics only measure the <strong>functional</strong> side of the model: how often it is right. They say nothing about non-functional qualities such as performance efficiency (ISO 25010) or the Chapter 2 characteristics such as explainability, flexibility and autonomy.</p>
+<p class="soon">The syllabus says "ML functional performance metrics" on purpose: they have nothing to do with performance efficiency metrics such as response time.</p>
+<p id="limits-more"><strong>They are also limited because:</strong></p>
+<ul>
+<li>For supervised learning they rely on <strong>labelled data</strong>, so wrong labels give wrong metrics (4.5).</li>
+<li>The measurement data may <strong>not be representative</strong>, for example biased (2.4).</li>
+<li>They measure <strong>only the ML model</strong>, not the rest of the system, such as the data pipeline.</li>
+<li>Most of them need <strong>tool support</strong> to measure.</li></ul>
+<div class="card teacher" id="limits-notes"><h3>Teacher's notes</h3><p class="lo">K2: summarize what these metrics cannot tell you.</p><ul><li>High accuracy does not mean a good <em>system</em>: the model could still be slow, unexplainable or fed by a broken pipeline.</li><li>Metrics are only as good as the <strong>labels and data</strong> they are measured on.</li><li>Trap: "ML functional performance" is <strong>not</strong> about speed or load.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#more">&larr; Previous<span>5.2 Metrics for classification, regression and clustering</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#select">Next &rarr;<span>5.4 Selecting metrics</span></a></nav>
+</section>
+
+<section class="topic" id="select">
+<h2>5.4 Selecting metrics</h2>
+<p class="soon">Syllabus v1.0 §5.4 · AI-5.4.1 (K4): select appropriate ML functional performance metrics and/or their values for a given ML model and scenario · HO-5.4.1 (H2): evaluate the created ML model using selected ML functional performance metrics</p>
+<p>A model usually <strong>cannot score highest on every metric at once</strong>. So pick the metrics that matter for how the model will be used, and use them as <strong>acceptance criteria</strong>.</p>
+<div class="table-wrap" id="sel-table"><table>
+<tr><th>Choose…</th><th>when…</th><th>Example</th></tr>
+<tr><td><strong>Accuracy</strong></td><td>the classes are balanced and false positives and false negatives cost about the same. A poor choice when one class dominates; consider F1 instead</td><td>Sorting photos into cats and dogs, roughly half each</td></tr>
+<tr><td><strong>Precision</strong></td><td>false positives are expensive and you must trust a "positive". Precision alone is weak when nearly all cases are positive</td><td>A spam filter: good emails in the spam folder are not acceptable</td></tr>
+<tr><td><strong>Recall</strong></td><td>missing a positive is not acceptable</td><td>Cancer detection: a missed cancer is far worse than a false alarm</td></tr>
+<tr><td><strong>F1-score</strong></td><td>the classes are imbalanced and precision and recall matter about equally</td><td>Fraud detection, where fraud is rare</td></tr>
+<tr><td>AUC</td><td>supervised classification</td><td>Comparing two classifiers</td></tr>
+<tr><td>MSE, R-squared</td><td>supervised regression</td><td>Predicting house prices</td></tr>
+<tr><td>Intra-/inter-cluster, silhouette</td><td>unsupervised clustering</td><td>Customer groups</td></tr>
+</table></div>
+<p class="soon" id="sel-ho">5.4.1 Hands-on (not examined): calculate accuracy, precision, recall and F1 for your model, using your framework's library functions.</p>
+<div class="card teacher" id="select-notes"><h3>Teacher's notes</h3><p class="lo">K4: analyse a scenario and choose the metric (and target value) that fits.</p><ul><li>Ask one question: <strong>which mistake hurts more?</strong> False alarms → precision. Misses → recall. Both, with rare positives → F1. Equal and balanced → accuracy.</li><li>Accuracy trap: if 99% of emails are not spam, a model that never flags spam is 99% accurate and useless.</li><li>This is the only K4 so far. Expect a scenario with several plausible answers; the costs of FP versus FN decide.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#limits">&larr; Previous<span>5.3 Limitations of the metrics</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#bench">Next &rarr;<span>5.5 Benchmark suites</span></a></nav>
+</section>
+
+<section class="topic" id="bench">
+<h2>5.5 Benchmark suites</h2>
+<p class="soon">Syllabus v1.0 §5.5 · AI-5.5.1 (K2): explain the use of benchmark suites in the context of ML</p>
+<p>New datasets, algorithms, models and hardware appear all the time, and it is hard to compare them fairly. <strong>Industry-standard ML benchmark suites</strong> give objective comparisons across hardware, software frameworks and cloud platforms.</p>
+<p>They measure things like <strong>training time</strong> (how fast a framework trains a model on a fixed dataset to a target quality, for example 75% accuracy) and <strong>inference time</strong> (how fast a trained model makes predictions).</p>
+<div class="table-wrap" id="bench-list"><table>
+<tr><th>Suite</th><th>From</th></tr>
+<tr><td><strong>MLCommons</strong> (formerly MLPerf)</td><td>A not-for-profit formed in 2020: benchmarks for frameworks, AI chips and ML cloud platforms</td></tr>
+<tr><td><strong>DAWNBench</strong></td><td>Stanford University</td></tr>
+<tr><td><strong>MLMark</strong></td><td>The Embedded Microprocessor Benchmark Consortium: speed and accuracy of inference on embedded devices</td></tr>
+</table></div>
+<div class="card teacher" id="bench-notes"><h3>Teacher's notes</h3><p class="lo">K2: explain why benchmark suites exist and what they measure.</p><ul><li>Purpose in one line: <strong>fair, objective comparison</strong> of AI hardware, frameworks and platforms.</li><li>Two classic measures: <strong>time to train</strong> to a target quality, and <strong>inference time</strong>.</li><li>Match the names: MLCommons (ex-MLPerf), DAWNBench (Stanford), MLMark (embedded).</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#select">&larr; Previous<span>5.4 Selecting metrics</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#review">Next &rarr;<span>Key takeaways and quiz</span></a></nav>
+</section>
+
+<section class="topic" id="review">
+<h2>Key takeaways and quiz</h2>
+<div class="card takeaways" id="ch5-takeaways"><h3 style="margin-top:0">Key takeaways</h3><ul>
+<li>Confusion matrix: TP, FP, FN, TN. Check whether rows are predicted or actual before calculating.</li>
+<li>Accuracy = (TP+TN)/all; Precision = TP/(TP+FP); Recall = TP/(TP+FN); F1 = 2PR/(P+R).</li>
+<li>Classification: ROC and AUC. Regression: MSE and R-squared. Clustering: intra-/inter-cluster and silhouette (−1 to +1).</li>
+<li>The metrics measure only the model's functional correctness, depend on good labels and representative data, and need tools.</li>
+<li>Pick metrics by cost of mistakes: precision when false alarms hurt, recall when misses hurt, F1 for imbalanced classes, accuracy for balanced ones.</li>
+<li>Benchmark suites (MLCommons, DAWNBench, MLMark) compare training and inference speed fairly.</li>
+</ul></div>
+<h3 id="ch5-quiz">Quick quiz</h3>
+<details><summary>1. TP = 30, FP = 20, FN = 10, TN = 40. What is the precision?</summary><p>30 / (30 + 20) = 60%.</p></details>
+<details><summary>2. Same matrix: TP = 30, FP = 20, FN = 10, TN = 40. What are recall and accuracy?</summary><p>Recall = 30 / 40 = 75%. Accuracy = 70 / 100 = 70%.</p></details>
+<details><summary>3. A hospital screening test must not miss any cases of a disease. Which metric should be high?</summary><p>Recall.</p></details>
+<details><summary>4. Which metric would you use to judge a model that predicts house prices?</summary><p>MSE or R-squared (regression metrics).</p></details>
+<details><summary>5. A clustering result has a silhouette coefficient of 0. What does that suggest?</summary><p>The clustering is no better than random.</p></details>
+<details><summary>6. Why is accuracy a poor metric when 98% of transactions are not fraud?</summary><p>A model that never predicts fraud would still be 98% accurate. Use F1 (or precision and recall) instead.</p></details>
+<nav class="lesson-nav"><a class="prev" href="#bench">&larr; Previous<span>5.5 Benchmark suites</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="chapter-6.html#nn">Next &rarr;<span>Chapter 6: 6.1 Neural networks</span></a></nav>
+</section>
+<nav class="pager"><a href="chapter-4.html">&larr; Chapter 4</a><a href="chapter-6.html">Chapter 6 &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>

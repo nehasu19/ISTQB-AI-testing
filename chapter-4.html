@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 4: ML – data – CT-AI Study Notes</title>
+<meta name="description" content="ISTQB CT-AI Chapter 4 explained: data preparation, training, validation and test datasets, dataset quality issues, how data quality affects the model, and data labelling.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/chapter-4.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 4: ML – data – CT-AI Study Notes">
+<meta property="og:description" content="ISTQB CT-AI Chapter 4 explained: data preparation, training, validation and test datasets, dataset quality issues, how data quality affects the model, and data labelling."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/chapter-4.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"><script src="waitlist.js" defer></script></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="index.html">All chapters</a></header>
+<main>
+<p class="soon">Chapter 4</p>
+<h1>Chapter 4: ML – data</h1>
+<p class="soon">Syllabus v1.0 · 230 minutes · 6 learning objectives (4 × K2, 2 × K1) and 2 hands-on exercises. Checked against the syllabus PDF. Explanations in my own words.</p>
+<p>An ML model is only as good as the data it learns from. This chapter looks at the data side of the ML workflow: how data is prepared, how it is split for training and testing, what can be wrong with it, and how labels are made. For a tester, data is now a test object of its own. Keywords to know: annotation, augmentation, classification model, data labelling, data preparation, ML training data, supervised learning, test dataset, validation dataset.</p>
+<p class="card"><strong>Why this chapter matters:</strong> it is the longest of the first five chapters (230 minutes). Expect several questions on the dataset quality table (4.3) and on which dataset is used for what (4.2).</p>
+<nav class="toc" id="top"><h2>Topics</h2><ol><li><a href="#prep">4.1 Data preparation</a></li><li><a href="#datasets">4.2 Training, validation and test datasets</a></li><li><a href="#quality">4.3 Dataset quality issues</a></li><li><a href="#effect">4.4 How data quality affects the model</a></li><li><a href="#labels">4.5 Data labelling</a></li><li><a href="#review">Key takeaways and quiz</a></li></ol></nav>
+
+<section class="topic" id="prep">
+<h2>4.1 Data preparation</h2>
+<p class="soon">Syllabus v1.0 §4.1 · AI-4.1.1 (K2): describe the activities and challenges related to data preparation · HO-4.1.1 (H2): perform data preparation for an ML model</p>
+<p>Data preparation is the <strong>biggest effort in the ML workflow</strong>: on average about 43% of it, against about 17% for choosing and building the model. It is part of the <strong>data pipeline</strong>, which turns raw data into data the model can train on and make predictions with.</p>
+<div class="table-wrap" id="prep-steps"><table>
+<tr><th>Activity</th><th>What happens</th><th>Example</th></tr>
+<tr><td rowspan="3"><strong>Data acquisition</strong></td><td><strong>Identification:</strong> decide which kinds of data are needed</td><td>A self-driving car needs radar, video and LiDAR data</td></tr>
+<tr><td><strong>Gathering:</strong> find the sources and how to collect the data</td><td>Financial data from a public institution, and the channels to feed it in</td></tr>
+<tr><td><strong>Labelling:</strong> add the right answers (see 4.5)</td><td>Mark each photo "cat" or "dog"</td></tr>
+<tr><td rowspan="4"><strong>Pre-processing</strong></td><td><strong>Cleaning:</strong> remove or fix wrong data, duplicates and outliers; fill gaps (imputation, for example with the mean, median or mode); remove or anonymise personal data</td><td>Replace a missing age with the median age</td></tr>
+<tr><td><strong>Transformation:</strong> change the format</td><td>Split an address into street and city; turn categories into numbers; scale numbers into the same range (for example standardise to mean 0 and standard deviation 1, or normalise to between 0 and 1)</td></tr>
+<tr><td><strong>Augmentation:</strong> create extra samples</td><td>Rotated or brightened copies of images; adding adversarial examples makes the model more robust (Chapter 9.1)</td></tr>
+<tr><td><strong>Sampling:</strong> use only part of the data</td><td>Train on a representative 10% to save time and cost</td></tr>
+<tr><td rowspan="2"><strong>Feature engineering</strong></td><td><strong>Feature selection:</strong> keep the features most likely to help, drop noise</td><td>Drop a random ID column. Less noise means faster training, less overfitting and better accuracy</td></tr>
+<tr><td><strong>Feature extraction:</strong> derive new, useful features from existing ones</td><td>Turn "date of birth" into "age"; a smaller dataset can give the same accuracy more cheaply</td></tr>
+</table></div>
+<p>Alongside these, teams usually do <strong>exploratory data analysis (EDA)</strong>: analysing and plotting the data to spot trends. The order of the steps can change between projects. One-off steps, such as finding a source, can be manual; steps in the live data pipeline should be automated.</p>
+<p><strong>Watch out:</strong> every pre-processing step can damage good data or add bad data. So the pipeline itself needs testing.</p>
+<div class="card" id="prep-challenges"><h3 style="margin-top:0">4.1.1 Challenges in data preparation</h3><ul>
+<li>You need knowledge of the <strong>domain</strong>, of the <strong>data</strong> and of the <strong>preparation techniques</strong>.</li>
+<li>Getting <strong>high-quality data from several sources</strong> is hard.</li>
+<li><strong>Automating the pipeline</strong> so it scales and is fast enough is hard.</li>
+<li>Data preparation is <strong>expensive</strong>.</li>
+<li>Teams often give too little priority to <strong>checking the pipeline for defects</strong>.</li>
+<li>It can introduce <strong>sample bias</strong> (Chapter 2.4).</li></ul></div>
+<p class="soon" id="prep-ho">4.1.2 Hands-on (not examined): prepare a raw dataset for a supervised classification model, using the steps above.</p>
+<div class="card teacher" id="prep-notes"><h3>Teacher's notes</h3><p class="lo">K2: describe the activities (acquisition, pre-processing, feature engineering) and the challenges.</p><ul><li>Learn the three groups and what sits in each: <strong>acquisition</strong> (identify, gather, label), <strong>pre-processing</strong> (clean, transform, augment, sample), <strong>feature engineering</strong> (select, extract).</li><li>Numbers worth remembering: data preparation ≈ <strong>43%</strong> of the effort; labelling ≈ <strong>25%</strong> of ML project time (4.5).</li><li>Tester angle: the data pipeline is software. Test each step, and check it did not change valid data or add invalid data.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="chapter-3.html#review">&larr; Previous<span>Chapter 3: Key takeaways and quiz</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#datasets">Next &rarr;<span>4.2 Training, validation and test datasets</span></a></nav>
+</section>
+
+<section class="topic" id="datasets">
+<h2>4.2 Training, validation and test datasets</h2>
+<p class="soon">Syllabus v1.0 §4.2 · AI-4.2.1 (K2): contrast the use of training, validation and test datasets in the development of an ML model · HO-4.2.1 (H2): identify training and test datasets and create an ML model</p>
+<p>Three datasets are needed, ideally picked at random from the same data so they are equivalent:</p>
+<div class="table-wrap" id="ds-three"><table>
+<tr><th>Dataset</th><th>Used for</th></tr>
+<tr><td><strong>Training dataset</strong></td><td>Training the model</td></tr>
+<tr><td><strong>Validation dataset</strong></td><td>Evaluating the model, then tuning it</td></tr>
+<tr><td><strong>Test dataset</strong> (also called <strong>holdout</strong>)</td><td>Testing the tuned model, once, at the end</td></tr>
+</table></div>
+<ul id="ds-split">
+<li>How much data you use depends on the <strong>algorithm</strong> and on <strong>resources</strong>: memory, disk, computing power, network and time.</li>
+<li>Often training and validation data come from one combined set, but the <strong>test dataset is kept apart and never used in training</strong>, so the test result shows the model's real quality.</li>
+<li>There is no perfect split. Common guidelines range from <strong>60:20:20 to 80:10:10</strong> (training : validation : test). The split is usually random, unless the dataset is small or the parts might not represent real data.</li>
+</ul>
+<div class="card" id="ds-small"><p><strong>Not much data?</strong> Keep the test set apart, combine training and validation data, and split that combination several times in different ways (for example 80/20). Train, validate and tune on each split, and average the results. Methods for this include <strong>split-test, bootstrap, K-fold cross-validation and leave-one-out cross-validation</strong>.</p></div>
+<p class="soon" id="ds-ho">4.2.1 Hands-on (not examined): split the prepared data, train a classifier, and compare the accuracy on validation data with the accuracy on test data.</p>
+<div class="card teacher" id="datasets-notes"><h3>Teacher's notes</h3><p class="lo">K2: contrast the three datasets and say what each is used for.</p><ul><li>One-liner: <strong>train</strong> on training data, <strong>tune</strong> on validation data, <strong>test once</strong> on the holdout test data.</li><li>If test data leaks into training, the test result looks better than the model really is. Keeping it apart is the whole point.</li><li>Know the split range <strong>60:20:20 to 80:10:10</strong> and the names of the small-data methods (K-fold, leave-one-out, bootstrap, split-test).</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#prep">&larr; Previous<span>4.1 Data preparation</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#quality">Next &rarr;<span>4.3 Dataset quality issues</span></a></nav>
+</section>
+
+<section class="topic" id="quality">
+<h2>4.3 Dataset quality issues</h2>
+<p class="soon">Syllabus v1.0 §4.3 · AI-4.3.1 (K2): describe typical dataset quality issues</p>
+<div class="table-wrap" id="q-table"><table>
+<tr><th>Issue</th><th>What it means</th><th>Example</th></tr>
+<tr><td>Wrong data</td><td>Captured or entered incorrectly</td><td>A faulty sensor; a copy-paste error</td></tr>
+<tr><td>Incomplete data</td><td>Values or whole time periods missing</td><td>Empty fields after a system outage</td></tr>
+<tr><td>Mislabelled data</td><td>The label is wrong (see 4.5.2)</td><td>A dog photo labelled "cat"</td></tr>
+<tr><td>Insufficient data</td><td>Too little for the algorithm to find patterns; how much is enough depends on the algorithm</td><td>200 examples for a complex image task</td></tr>
+<tr><td>Data not pre-processed</td><td>Not cleaned, inconsistent format, unwanted outliers</td><td>Dates in three formats</td></tr>
+<tr><td>Obsolete data</td><td>Too old for today's situation</td><td>Using financial data from years ago</td></tr>
+<tr><td>Unbalanced data</td><td>Some groups or cases are under-represented</td><td>Face images taken only by cameras mounted at ceiling height; data mostly from one ethnic group</td></tr>
+<tr><td>Unfair data</td><td>Fairness is subjective but can often be judged. Data deliberately weighted towards disadvantaged groups may be fair but not balanced</td><td>Extra samples from under-represented groups</td></tr>
+<tr><td>Duplicate data</td><td>Repeated records give some cases too much weight</td><td>The same customer stored three times</td></tr>
+<tr><td>Irrelevant data</td><td>Has nothing to do with the problem; can hurt results and waste resources</td><td>Shoe size in a credit model</td></tr>
+<tr><td>Privacy issues</td><td>Use must follow data protection law</td><td>Personal data under GDPR</td></tr>
+<tr><td>Security issues</td><td>Fraudulent or misleading data inserted on purpose</td><td>Data poisoning (Chapter 9.1)</td></tr>
+</table></div>
+<div class="card teacher" id="quality-notes"><h3>Teacher's notes</h3><p class="lo">K2: describe each issue and give an example.</p><ul><li>There are <strong>12</strong> issues. A memory hook by theme: <em>accuracy</em> (wrong, incomplete, mislabelled, insufficient, not pre-processed, obsolete), <em>fairness</em> (unbalanced, unfair, duplicate, irrelevant), <em>law and safety</em> (privacy, security).</li><li>Trap: <strong>unbalanced is not the same as unfair</strong>. Data can be deliberately unbalanced to be fair.</li><li>Tester angle: these are your data test ideas. Turn each row into a check on the training data.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#datasets">&larr; Previous<span>4.2 Training, validation and test datasets</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#effect">Next &rarr;<span>4.4 How data quality affects the model</span></a></nav>
+</section>
+
+<section class="topic" id="effect">
+<h2>4.4 How data quality affects the model</h2>
+<p class="soon">Syllabus v1.0 §4.4 · AI-4.4.1 (K2): recognize how poor data quality can cause problems with the resultant ML model</p>
+<p>Poor data gives <strong>flawed models</strong> and <strong>flawed predictions</strong>. The syllabus groups the resulting defects into three kinds:</p>
+<div class="table-wrap" id="effect-table"><table>
+<tr><th>Defect</th><th>Caused by data that is…</th><th>Example</th></tr>
+<tr><td><strong>Reduced accuracy</strong></td><td>wrong, incomplete, mislabelled, insufficient, obsolete, irrelevant or not pre-processed</td><td>A house price model with almost no detached houses with conservatories in its training data predicts their prices badly</td></tr>
+<tr><td><strong>Biased model</strong></td><td>incomplete, unbalanced, unfair, lacking diversity or duplicated</td><td>A disease model trained only on data from one gender works poorly for the other, unless it is only ever used for that one gender</td></tr>
+<tr><td><strong>Compromised model</strong></td><td>affected by privacy and security problems</td><td>Attackers reverse-engineer personal information from the model</td></tr>
+</table></div>
+<div class="card teacher" id="effect-notes"><h3>Teacher's notes</h3><p class="lo">K2: link data problems to the kind of model defect they cause.</p><ul><li>Three results to remember: <strong>less accurate, biased, compromised</strong>.</li><li>Match by cause: accuracy problems come from <em>wrong or missing</em> data; bias from <em>unbalanced or unfair</em> data; compromise from <em>privacy or security</em> problems.</li><li>A model trained on one group can still be fine if it is <strong>only used for that group</strong>. The exam likes this nuance.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#quality">&larr; Previous<span>4.3 Dataset quality issues</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#labels">Next &rarr;<span>4.5 Data labelling</span></a></nav>
+</section>
+
+<section class="topic" id="labels">
+<h2>4.5 Data labelling</h2>
+<p class="soon">Syllabus v1.0 §4.5 · AI-4.5.1 (K1): recall the different approaches to the labelling of data in datasets for supervised learning · AI-4.5.2 (K1): recall reasons for the data in datasets being mislabeled</p>
+<p><strong>Data labelling</strong> adds labels to unlabelled or badly labelled data so it can be used for supervised learning. It takes on average about <strong>25% of the time</strong> on ML projects. In its simplest form it means sorting files into folders by class, such as positive and negative reviews. Drawing boxes around objects in images is called <strong>annotation</strong>. Tools usually support both.</p>
+<div class="table-wrap" id="labels-ways"><table>
+<tr><th>4.5.1 Approach</th><th>Who labels</th></tr>
+<tr><td>Internal</td><td>Developers, testers or a dedicated team inside the organisation</td></tr>
+<tr><td>Outsourced</td><td>An external specialist company</td></tr>
+<tr><td>Crowdsourced</td><td>A large group of people. Quality is hard to control, so several people often label the same item and the final label is decided from their answers</td></tr>
+<tr><td>AI-assisted</td><td>An AI tool suggests labels, groups similar data or draws boxes; a human confirms or corrects them</td></tr>
+<tr><td>Hybrid</td><td>A mix, such as crowdsourcing run by an outside company with AI-based tools</td></tr>
+</table></div>
+<p>Sometimes you can skip labelling by reusing a <strong>pre-labelled public dataset</strong>, for example from Kaggle.</p>
+<div class="card" id="labels-wrong"><h3 style="margin-top:0">4.5.2 Why data ends up mislabelled</h3><ul>
+<li><strong>Random</strong> mistakes, like pressing the wrong button</li>
+<li><strong>Systemic</strong> mistakes from wrong instructions or poor training</li>
+<li><strong>Deliberate</strong> mistakes by malicious labellers</li>
+<li><strong>Translation</strong> errors between languages</li>
+<li><strong>Subjective</strong> judgements where people disagree</li>
+<li>Missing <strong>domain knowledge</strong></li>
+<li><strong>Complex</strong> classification tasks</li>
+<li><strong>Defects in labelling tools</strong></li>
+<li><strong>ML-based labelling</strong> is probabilistic, so some labels are wrong</li></ul></div>
+<div class="card teacher" id="labels-notes"><h3>Teacher's notes</h3><p class="lo">K1: recall the five approaches and the reasons for mislabelling.</p><ul><li>Five approaches: <strong>internal, outsourced, crowdsourced, AI-assisted, hybrid</strong>.</li><li>Nine reasons for wrong labels. Hook: <strong>"Random, Systemic, Deliberate, Translation, Subjective, Knowledge, Complexity, Tools, ML"</strong>.</li><li>Supervised learning <em>assumes</em> labels are right, but in practice they rarely all are. Mislabelled data lowers accuracy (4.4).</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#effect">&larr; Previous<span>4.4 How data quality affects the model</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#review">Next &rarr;<span>Key takeaways and quiz</span></a></nav>
+</section>
+
+<section class="topic" id="review">
+<h2>Key takeaways and quiz</h2>
+<div class="card takeaways" id="ch4-takeaways"><h3 style="margin-top:0">Key takeaways</h3><ul>
+<li>Data preparation is the biggest part of the ML workflow (about 43%): acquisition, pre-processing, feature engineering.</li>
+<li>Every pre-processing step can damage good data, so the data pipeline must be tested.</li>
+<li>Training data trains, validation data evaluates and tunes, the holdout test set tests once. Typical splits: 60:20:20 to 80:10:10.</li>
+<li>With little data, use repeated splits such as K-fold cross-validation, but keep the test set apart.</li>
+<li>Twelve dataset quality issues, from wrong and incomplete data to privacy and security problems.</li>
+<li>Poor data leads to reduced accuracy, a biased model or a compromised model.</li>
+<li>Labelling takes about 25% of project time; it can be internal, outsourced, crowdsourced, AI-assisted or hybrid.</li>
+<li>Labels go wrong for many reasons: random, systemic, deliberate, translation, subjective, knowledge, complexity, tools, ML.</li>
+</ul></div>
+<h3 id="ch4-quiz">Quick quiz</h3>
+<details><summary>1. Which dataset should never be used while training or tuning the model?</summary><p>The test (holdout) dataset.</p></details>
+<details><summary>2. Replacing missing values with the mean or median is called what, and which activity is it part of?</summary><p>Imputation, part of cleaning in data pre-processing.</p></details>
+<details><summary>3. Turning "date of birth" into an "age" feature is an example of what?</summary><p>Feature extraction (feature engineering).</p></details>
+<details><summary>4. A face recognition model fails for short people because all training photos came from ceiling cameras. Which dataset issue is this?</summary><p>Unbalanced data, leading to a biased model.</p></details>
+<details><summary>5. Several crowd workers label the same image and the most common label is used. Which labelling approach is this?</summary><p>Crowdsourced labelling.</p></details>
+<details><summary>6. Attackers extract personal data from a trained model. Which kind of defect is this?</summary><p>A compromised model, caused by privacy and security problems in the data.</p></details>
+<nav class="lesson-nav"><a class="prev" href="#labels">&larr; Previous<span>4.5 Data labelling</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="chapter-5.html#matrix">Next &rarr;<span>Chapter 5: 5.1 Confusion matrix</span></a></nav>
+</section>
+<nav class="pager"><a href="chapter-3.html">&larr; Chapter 3</a><a href="chapter-5.html">Chapter 5 &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>
