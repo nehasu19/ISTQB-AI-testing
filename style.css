@@ -151,3 +151,9 @@ ul.chapters a{color:var(--fg);font-weight:600}
 .toc li.live{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .toc li.live>a{flex:1}
 .curriculum details>ul>li>a:hover,.curriculum ul ul a:hover{color:var(--accent)}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem;margin:1rem 0}
+.intro .lead{font-size:1.1rem;margin:0}
+.intro h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:1.1rem 0 .4rem}
+.intro ul{margin:0;padding-left:1.25rem}
+.intro ul.kw{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.kw li{background:#efe9fd;color:#3b1a99;border-radius:999px;padding:.15rem .65rem;font-size:.85rem}
