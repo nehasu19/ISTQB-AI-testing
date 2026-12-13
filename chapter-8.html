@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 8: Testing AI-specific quality characteristics – CT-AI Study Notes</title>
+<meta name="description" content="ISTQB CT-AI Chapter 8 explained: testing self-learning, autonomous, biased, probabilistic and complex systems, transparency and explainability (LIME), test oracles, and choosing acceptance criteria.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/chapter-8.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 8: Testing AI-specific quality characteristics – CT-AI Study Notes">
+<meta property="og:description" content="ISTQB CT-AI Chapter 8 explained: testing self-learning, autonomous, biased, probabilistic and complex systems, transparency and explainability (LIME), test oracles, and choosing acceptance criteria."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/chapter-8.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="index.html">All chapters</a></header>
+<main>
+<p class="soon">Chapter 8</p>
+<h1>Chapter 8: Testing AI-specific quality characteristics</h1>
+<p class="soon">Syllabus v1.0 · 150 minutes · 8 learning objectives (7 × K2, 1 × K4) and 1 hands-on exercise. Checked against the syllabus PDF. Explanations in my own words.</p>
+<p>Chapter 2 named the quality characteristics that make AI different. This chapter is the tester's side: what makes each one hard to test, how to test it anyway, and how to write acceptance criteria for it. Keywords to know: test oracle, algorithmic bias, autonomous system, autonomy, expert system, explainability, inappropriate bias, interpretability, LIME method, ML training data, non-deterministic system, probabilistic system, sample bias, self-learning system, transparency.</p>
+<p class="card"><strong>Exam alert:</strong> 8.8 is a <strong>K4</strong>: given a system, pick the right test objectives and acceptance criteria for its AI characteristics. The last lesson's table is the one to know.</p>
+<nav class="toc" id="top"><h2>Topics</h2><ol><li><a href="#selflearn">8.1 Testing self-learning systems</a></li><li><a href="#autonomy">8.2 Testing autonomous systems</a></li><li><a href="#biastest">8.3 Testing for bias</a></li><li><a href="#prob">8.4 Probabilistic and non-deterministic systems</a></li><li><a href="#complex">8.5 Complex AI-based systems</a></li><li><a href="#explain">8.6 Transparency, interpretability and explainability</a></li><li><a href="#oracle">8.7 Test oracles</a></li><li><a href="#criteria">8.8 Test objectives and acceptance criteria</a></li><li><a href="#review">Key takeaways and quiz</a></li></ol></nav>
+
+<section class="topic" id="selflearn">
+<h2>8.1 Testing self-learning systems</h2>
+<p class="soon">Syllabus v1.0 §8.1 · AI-8.1.1 (K2): explain the challenges in testing created by the self-learning of AI-based systems</p>
+<div class="table-wrap" id="sl-table"><table>
+<tr><th>Challenge</th><th>What it means</th><th>How to handle it</th></tr>
+<tr><td><strong>Unexpected change</strong></td><td>You know the original requirements, but not what the system changed in itself. Tests that passed may now fail</td><td>Design tests that stay relevant as behaviour changes; add new tests for newly observed behaviour</td></tr>
+<tr><td><strong>Complex acceptance criteria</strong></td><td>"It should improve" quickly becomes "at least 10% better at X if factor F changes by more than Y"</td><td>Specify those criteria, and keep a running <strong>baseline</strong> of current performance</td></tr>
+<tr><td><strong>Insufficient testing time</strong></td><td>If it adapts fast, there is no time to run new tests by hand after each change</td><td>Acceptance criteria on learning speed; <strong>automated continuous testing</strong></td></tr>
+<tr><td><strong>Resource requirements</strong></td><td>Limits on the processing time and memory it may use to learn, perhaps tied to a measurable gain</td><td>Write them into the acceptance criteria</td></tr>
+<tr><td><strong>Operational environment poorly specified</strong></td><td>Inputs outside expected ranges, or missing from training data, change it. These could be attacks (data poisoning, 9.1.2)</td><td>Ideally, define every environmental change it must respond to as acceptance criteria</td></tr>
+<tr><td><strong>Complex test environment</strong></td><td>The environment must mimic all high-risk changes</td><td>Tools such as fault injection; manipulate inputs and sensors; use different physical environments</td></tr>
+<tr><td><strong>Undesirable behaviour changes</strong></td><td>Testing itself can teach the system, for example getting good at your repeated tests, especially on a third-party or production system</td><td>Plan test design and test management so testing does not harm it</td></tr>
+</table></div>
+<div class="card teacher" id="selflearn-notes"><h3>Teacher's notes</h3><p class="lo">K2: explain the seven challenges self-learning creates for testers.</p><ul><li>Seven challenges: <strong>unexpected change, complex acceptance criteria, too little time, resources, environment spec, test environment, behaviour changed by testing</strong>.</li><li>The surprising one: <strong>your tests can change the system</strong>.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="chapter-7.html#review">&larr; Previous<span>Chapter 7: Key takeaways and quiz</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#autonomy">Next &rarr;<span>8.2 Testing autonomous systems</span></a></nav>
+</section>
+
+<section class="topic" id="autonomy">
+<h2>8.2 Testing autonomous systems</h2>
+<p class="soon">Syllabus v1.0 §8.2 · AI-8.2.1 (K2): describe how autonomous AI-based systems are tested</p>
+<p>An autonomous system must know <strong>when it needs a human and when it does not</strong>. So tests must create the conditions that make it decide. Test whether it:</p>
+<ul id="aut-list">
+<li><strong>asks for a human</strong> when it should give up control, for example when the environment changes or it goes past the limits of its autonomy;</li>
+<li><strong>asks for a human after a set time</strong>, when it should;</li>
+<li>does <strong>not ask unnecessarily</strong> when it should still be working on its own.</li></ul>
+<p><strong>Boundary value analysis</strong> on the operating environment helps create these conditions. The hard part is working out how the autonomy limits show up in the real environment.</p>
+<div class="card teacher" id="autonomy-notes"><h3>Teacher's notes</h3><p class="lo">K2: describe the three things to test for autonomy.</p><ul><li>Test both directions: hands over when it <strong>should</strong>, keeps control when it <strong>should not</strong> hand over.</li><li>Technique to remember: <strong>boundary value analysis</strong> on the operating environment.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#selflearn">&larr; Previous<span>8.1 Testing self-learning systems</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#biastest">Next &rarr;<span>8.3 Testing for bias</span></a></nav>
+</section>
+
+<section class="topic" id="biastest">
+<h2>8.3 Testing for bias</h2>
+<p class="soon">Syllabus v1.0 §8.3 · AI-8.3.1 (K2): explain how to test for bias in an AI-based system</p>
+<p>Evaluate the system for each kind of bias (2.4) and act on inappropriate bias, sometimes by deliberately adding positive bias to counter it. An <strong>independent dataset</strong> often reveals bias, but not all of it: the algorithm may combine unrelated-looking features to produce unfair results.</p>
+<div class="table-wrap" id="bias-table"><table>
+<tr><th>Bias</th><th>How to test for it</th></tr>
+<tr><td><strong>Algorithmic</strong></td><td>Analyse during training, evaluation and tuning</td></tr>
+<tr><td><strong>Sample</strong></td><td>Review where the training data came from and how it was collected; review the data pre-processing</td></tr>
+<tr><td><strong>Inappropriate</strong></td><td>Measure how changing inputs changes outputs over many interactions, and compare results by group of people or objects. This is similar to LIME and can also run in production. Gather extra attributes (for example demographic data) and correlate them with results, because bias can hide in <strong>variables the model infers</strong> but never receives</td></tr>
+</table></div>
+<div class="card teacher" id="biastest-notes"><h3>Teacher's notes</h3><p class="lo">K2: explain how to test for algorithmic, sample and inappropriate bias.</p><ul><li>Algorithmic → during <strong>training and tuning</strong>. Sample → review <strong>data source and pre-processing</strong>. Inappropriate → <strong>vary inputs, compare groups, correlate with external data</strong>.</li><li>Bias can come from <strong>hidden (inferred) variables</strong>, so removing a column such as gender is not enough.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#autonomy">&larr; Previous<span>8.2 Testing autonomous systems</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#prob">Next &rarr;<span>8.4 Probabilistic and non-deterministic systems</span></a></nav>
+</section>
+
+<section class="topic" id="prob">
+<h2>8.4 Probabilistic and non-deterministic systems</h2>
+<p class="soon">Syllabus v1.0 §8.4 · AI-8.4.1 (K2): explain the challenges in testing created by the probabilistic and non-deterministic nature of AI-based systems</p>
+<p>Most probabilistic systems are also non-deterministic. The challenges:</p>
+<ul id="prob-list">
+<li><strong>Several valid outcomes</strong> for the same preconditions and inputs. That makes expected results hard to define, and hurts confirmation testing, regression testing, reproducibility and test automation.</li>
+<li>Testers need <strong>deeper knowledge</strong> of the required behaviour to write sensible pass checks, often with <strong>tolerances</strong> (for example "within 2% of the optimal solution").</li>
+<li>When one run cannot give a definite answer, <strong>run the test several times</strong> to get a statistically valid result.</li></ul>
+<div class="card teacher" id="prob-notes"><h3>Teacher's notes</h3><p class="lo">K2: explain why probabilistic results complicate expected results and how testers cope.</p><ul><li>Three answers: <strong>tolerances</strong>, <strong>deeper domain knowledge</strong>, <strong>repeat runs for statistics</strong>.</li><li>Hit hardest: regression and confirmation testing, reproducibility, and automation.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#biastest">&larr; Previous<span>8.3 Testing for bias</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#complex">Next &rarr;<span>8.5 Complex AI-based systems</span></a></nav>
+</section>
+
+<section class="topic" id="complex">
+<h2>8.5 Complex AI-based systems</h2>
+<p class="soon">Syllabus v1.0 §8.5 · AI-8.5.1 (K2): explain the challenges in testing created by the complexity of AI-based systems</p>
+<ul id="cx-list">
+<li>AI is used for tasks <strong>too complex for humans</strong>, such as finding patterns in huge data. If people cannot find the pattern, they cannot work out the expected result: a <strong>test oracle problem</strong>.</li>
+<li>The internal structure is <strong>generated by software</strong> and too complex to understand, so the system can only be tested as a <strong>black box</strong>. Seeing the structure does not help.</li>
+<li>Probabilistic, non-deterministic results add more complexity (8.4).</li>
+<li><strong>Several interacting AI components</strong>, each probabilistic, make it worse. Face recognition, for example, uses one model to find the face and another to recognise it. The interactions make risks hard to identify and tests hard to design.</li></ul>
+<div class="card teacher" id="complex-notes"><h3>Teacher's notes</h3><p class="lo">K2: explain how complexity leads to oracle problems and black-box-only testing.</p><ul><li>Complexity → <strong>oracle problem</strong> and <strong>black-box only</strong>.</li><li>Chained probabilistic models multiply the uncertainty.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#prob">&larr; Previous<span>8.4 Probabilistic and non-deterministic systems</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#explain">Next &rarr;<span>8.6 Transparency, interpretability and explainability</span></a></nav>
+</section>
+
+<section class="topic" id="explain">
+<h2>8.6 Transparency, interpretability and explainability</h2>
+<p class="soon">Syllabus v1.0 §8.6 · AI-8.6.1 (K2): describe how the transparency, interpretability and explainability of AI-based systems can be tested · HO-8.6.1 (H2): use a tool to show how explainability can be used by testers</p>
+<div class="table-wrap" id="tie-table"><table>
+<tr><th>Characteristic</th><th>How to test it</th></tr>
+<tr><td><strong>Transparency</strong></td><td>Compare what is documented about the data and algorithm with the <strong>actual implementation</strong>: how closely do they match? Without information on the training data, finding its gaps is hard (much like black-box versus white-box testing)</td></tr>
+<tr><td><strong>Explainability</strong></td><td>Dynamic testing with <strong>perturbations</strong> of the test data, with methods that measure and visualise the effect; exploratory testing of input–output links</td></tr>
+<tr><td><strong>Interpretability</strong></td><td>Depends on <em>who</em> needs to understand it. Usually tested with <strong>user surveys or questionnaires</strong></td></tr>
+</table></div>
+<p id="tie-lime"><strong>LIME</strong> (Local Interpretable Model-Agnostic Explanations) is <strong>model-agnostic</strong>: it injects small input changes and analyses the outputs to show how inputs relate to outputs. Its limits: it gives <strong>possible</strong> reasons, not definite ones, and does not work for every algorithm.</p>
+<p>ML is harder to explain than ordinary code because the model is generated by an algorithm and does not reflect how humans think. Different model types explain themselves differently, so choose one that meets the explainability and testability requirements. Measuring understanding is hard: stakeholders differ in ability, may disagree, and are hard to profile.</p>
+<p class="soon" id="tie-ho">8.6.1 Hands-on (not examined): use a tool such as LIME on your image or text classifier to see which input features drive its decisions.</p>
+<div class="card teacher" id="explain-notes"><h3>Teacher's notes</h3><p class="lo">K2: describe how each of the three characteristics is tested, and what LIME does.</p><ul><li>Transparency → <strong>compare docs with implementation</strong>. Explainability → <strong>perturb inputs</strong> (LIME). Interpretability → <strong>ask users</strong> (surveys).</li><li>LIME = <strong>model-agnostic</strong>, perturbation-based, gives <strong>possible</strong> not definitive reasons.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#complex">&larr; Previous<span>8.5 Complex AI-based systems</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#oracle">Next &rarr;<span>8.7 Test oracles</span></a></nav>
+</section>
+
+<section class="topic" id="oracle">
+<h2>8.7 Test oracles</h2>
+<p class="soon">Syllabus v1.0 §8.7 · AI-8.7.1 (K2): explain the challenges in creating test oracles resulting from the specific characteristics of AI-based systems</p>
+<p>A <strong>test oracle</strong> is the source of a test's expected result; trouble getting one is the <strong>test oracle problem</strong>. For AI it is hard because:</p>
+<ul id="or-list">
+<li>For complex, probabilistic systems, you may not know the <strong>ground truth</strong> (what actually happens in the real world). An oracle need not give a value, though: it can just be a way to tell whether the system behaves correctly.</li>
+<li><strong>Evolving and self-learning systems</strong> keep changing, so expectations need updating often.</li>
+<li>Correctness can be <strong>subjective</strong>: virtual assistants give different results for different users' wording and speech.</li></ul>
+<p id="or-help"><strong>What helps:</strong> expected results with <strong>limits or tolerances</strong> (a self-driving car stops within a maximum distance of a point). For expert systems, ask <strong>human experts</strong>, keeping in mind that:</p>
+<ul>
+<li>they must be at least as competent as the experts the system replaces;</li>
+<li>they may disagree with each other;</li>
+<li>they may dislike their judgement being automated, so rate outputs <strong>double-blind</strong>;</li>
+<li>humans add caveats ("I'm not sure, but…") that the AI may not be able to give.</li></ul>
+<p>Test techniques that ease the oracle problem: <strong>A/B testing</strong> (9.4), <strong>back-to-back testing</strong> (9.3) and <strong>metamorphic testing</strong> (9.5).</p>
+<div class="card teacher" id="oracle-notes"><h3>Teacher's notes</h3><p class="lo">K2: explain why test oracles are hard for AI and what can help.</p><ul><li>Causes: <strong>unknown ground truth, evolving systems, subjective correctness</strong>.</li><li>Fixes: <strong>tolerances, expert judgement (double-blind), A/B, back-to-back, metamorphic testing</strong>.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#explain">&larr; Previous<span>8.6 Transparency, interpretability and explainability</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#criteria">Next &rarr;<span>8.8 Test objectives and acceptance criteria</span></a></nav>
+</section>
+
+<section class="topic" id="criteria">
+<h2>8.8 Test objectives and acceptance criteria</h2>
+<p class="soon">Syllabus v1.0 §8.8 · AI-8.8.1 (K4): select appropriate test objectives and acceptance criteria for the AI-specific quality characteristics of a given AI-based system</p>
+<p>Base them on product risks, found by analysing the required quality characteristics: the ISO/IEC 25010 ones plus these AI ones. For ML systems, also specify the required ML functional performance metrics (Chapter 5).</p>
+<div class="table-wrap" id="ac-table"><table>
+<tr><th>Aspect</th><th>Acceptance criteria to check</th></tr>
+<tr><td><strong>Adaptability</strong></td><td>Still works and meets non-functional requirements after adapting (automated regression); time to adapt; resources used</td></tr>
+<tr><td><strong>Flexibility</strong></td><td>Copes outside the original specification (automated regression in the changed environment); time and resources to handle a new context</td></tr>
+<tr><td><strong>Evolution</strong></td><td>How well it learns from experience; how it copes when the data profile changes (concept drift)</td></tr>
+<tr><td><strong>Autonomy</strong></td><td>Response when forced outside its fully autonomous envelope; whether it can be "persuaded" to call a human when it should not need one</td></tr>
+<tr><td><strong>Transparency, interpretability, explainability</strong></td><td>Transparency: how easy it is to access the algorithm and dataset. Interpretability and explainability: ask users, or people with a similar background</td></tr>
+<tr><td><strong>Freedom from inappropriate bias</strong></td><td>An independent, bias-free test suite or expert reviewers; compare with external data such as census data to find bias on inferred variables (<strong>external validity testing</strong>)</td></tr>
+<tr><td><strong>Ethics</strong></td><td>A checklist such as the EC <strong>Assessment List for Trustworthy AI</strong></td></tr>
+<tr><td><strong>Probabilistic / non-deterministic</strong></td><td>No precise criteria possible; results may vary slightly when working correctly</td></tr>
+<tr><td><strong>Side-effects</strong></td><td>Identify harmful side-effects and try to trigger them</td></tr>
+<tr><td><strong>Reward hacking</strong></td><td>Independent tests that measure success differently from the agent</td></tr>
+<tr><td><strong>Safety</strong></td><td>Careful evaluation, perhaps in a <strong>virtual test environment</strong> (10.2), including trying to make it harm itself</td></tr>
+</table></div>
+<div class="card teacher" id="criteria-notes"><h3>Teacher's notes</h3><p class="lo">K4: for a given system, choose the test objectives and acceptance criteria for its AI characteristics.</p><ul><li>Start from the scenario's <strong>riskiest characteristic</strong>, then pick its row.</li><li>Hooks: reward hacking → <strong>independent measure of success</strong>; ethics → <strong>EC checklist</strong>; bias → <strong>census / external validity</strong>; safety → <strong>virtual environment</strong>.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#oracle">&larr; Previous<span>8.7 Test oracles</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#review">Next &rarr;<span>Key takeaways and quiz</span></a></nav>
+</section>
+
+<section class="topic" id="review">
+<h2>Key takeaways and quiz</h2>
+<div class="card takeaways" id="ch8-takeaways"><h3 style="margin-top:0">Key takeaways</h3><ul>
+<li>Self-learning systems: unexpected change, complex criteria, little time, resource limits, environment spec, test environment, and tests that change the system.</li>
+<li>Autonomy testing: does it hand over when it should, after a set time, and not when it shouldn't? Use boundary value analysis on the environment.</li>
+<li>Bias: algorithmic during training and tuning, sample via data source and pre-processing, inappropriate via varied inputs, group comparison and external data.</li>
+<li>Probabilistic systems need tolerances, domain knowledge and repeated runs.</li>
+<li>Complex systems cause oracle problems and black-box-only testing.</li>
+<li>Transparency: compare docs with implementation. Explainability: perturbation methods such as LIME. Interpretability: user surveys.</li>
+<li>Oracle helpers: tolerances, double-blind expert review, A/B, back-to-back and metamorphic testing.</li>
+<li>Acceptance criteria come from risks on ISO 25010 plus AI characteristics, and the ML performance metrics.</li>
+</ul></div>
+<h3 id="ch8-quiz">Quick quiz</h3>
+<details><summary>1. Why might repeating the same tests on a production self-learning system be a problem?</summary><p>The system can learn from the tests and change its long-term behaviour in an unwanted way.</p></details>
+<details><summary>2. Which test technique helps create the conditions for testing autonomy?</summary><p>Boundary value analysis applied to the operating environment.</p></details>
+<details><summary>3. A loan model never sees ethnicity but still treats groups differently. Why, and how could you detect it?</summary><p>It infers hidden variables from other features. Gather demographic data and correlate it with results, for example against census data (external validity testing).</p></details>
+<details><summary>4. A route planner may return different valid routes. How do you write the expected result?</summary><p>Use a tolerance, for example within 2% of the optimal solution, and run the test several times if needed.</p></details>
+<details><summary>5. What are LIME's two limitations?</summary><p>It gives possible rather than definite reasons, and does not apply to every type of algorithm.</p></details>
+<details><summary>6. How should expert ratings be collected when experts may resent automation?</summary><p>Double-blind: neither experts nor evaluators know which outputs were automated.</p></details>
+<details><summary>7. Which acceptance check targets reward hacking?</summary><p>Independent tests that measure success differently from the way the agent does.</p></details>
+<nav class="lesson-nav"><a class="prev" href="#criteria">&larr; Previous<span>8.8 Test objectives and acceptance criteria</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="chapter-9.html#adv">Next &rarr;<span>Chapter 9: 9.1 Adversarial attacks and data poisoning</span></a></nav>
+</section>
+<nav class="pager"><a href="chapter-7.html">&larr; Chapter 7</a><a href="chapter-9.html">Chapter 9 &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>

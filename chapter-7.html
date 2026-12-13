@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 7: Testing AI-based systems overview – CT-AI Study Notes</title>
+<meta name="description" content="ISTQB CT-AI Chapter 7 explained: specification challenges, test levels including input data and model testing, test data problems, automation bias, documenting an AI component, concept drift, and choosing a test approach.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/chapter-7.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 7: Testing AI-based systems overview – CT-AI Study Notes">
+<meta property="og:description" content="ISTQB CT-AI Chapter 7 explained: specification challenges, test levels including input data and model testing, test data problems, automation bias, documenting an AI component, concept drift, and choosing a test approach."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/chapter-7.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="index.html">All chapters</a></header>
+<main>
+<p class="soon">Chapter 7</p>
+<h1>Chapter 7: Testing AI-based systems overview</h1>
+<p class="soon">Syllabus v1.0 · 115 minutes · 7 learning objectives (5 × K2, 1 × K1, 1 × K4). Checked against the syllabus PDF. Explanations in my own words.</p>
+<p>This chapter brings it together for testers. Why are AI systems hard to specify? What changes at each test level? What can go wrong with test data, with human trust, and with time? And how do you turn the risks into a test approach? Keywords to know: input data testing, ML model testing, AI component, automation bias, big data, concept drift, data pipeline, ML functional performance metrics, training data.</p>
+<p class="card"><strong>Exam alert:</strong> 7.7 is a <strong>K4</strong>: you get a scenario and must pick the test approach. Learn the risk → mitigation pairs in the last lesson.</p>
+<nav class="toc" id="top"><h2>Topics</h2><ol><li><a href="#spec">7.1 Specifying AI-based systems</a></li><li><a href="#levels">7.2 Test levels for AI-based systems</a></li><li><a href="#data">7.3 Test data challenges</a></li><li><a href="#autobias">7.4 Automation bias</a></li><li><a href="#docs">7.5 Documenting an AI component</a></li><li><a href="#drift">7.6 Testing for concept drift</a></li><li><a href="#approach">7.7 Selecting a test approach</a></li><li><a href="#review">Key takeaways and quiz</a></li></ol></nav>
+
+<section class="topic" id="spec">
+<h2>7.1 Specifying AI-based systems</h2>
+<p class="soon">Syllabus v1.0 §7.1 · AI-7.1.1 (K2): explain how system specifications for AI-based systems can create challenges in testing</p>
+<p>Specifications matter for AI systems as much as for any other: they are what testers check behaviour against. If they are incomplete or not testable, you have a <strong>test oracle problem</strong> (8.7). AI specs are often weak because:</p>
+<div class="table-wrap" id="spec-table"><table>
+<tr><th>Reason</th><th>Why it hurts testing</th></tr>
+<tr><td><strong>Only high-level goals</strong></td><td>Projects often start with a dataset and explore what it can predict, instead of specifying the logic up front</td></tr>
+<tr><td><strong>Accuracy unknown until tested</strong></td><td>Acceptance criteria get decided while implementation is already under way</td></tr>
+<tr><td><strong>Probabilistic results</strong></td><td>Requirements such as accuracy need <strong>tolerances</strong>, not exact values</td></tr>
+<tr><td><strong>"As good as a human"</strong></td><td>Hard to define an oracle, especially when the humans being replaced vary a lot</td></tr>
+<tr><td><strong>AI user interfaces</strong></td><td>Speech, vision and physical interaction need flexibility, so it is hard to list every way users might interact</td></tr>
+<tr><td><strong>New quality characteristics</strong></td><td>Adaptability, flexibility, evolution and autonomy (Chapter 2) are new and hard to define and test</td></tr>
+</table></div>
+<div class="card teacher" id="spec-notes"><h3>Teacher's notes</h3><p class="lo">K2: explain why AI specifications are often vague and what that does to testing.</p><ul><li>The common thread: weak specs → <strong>test oracle problem</strong>.</li><li>Probabilistic systems need requirements with <strong>tolerances</strong>.</li><li>Data-first, exploratory projects decide acceptance criteria late.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="chapter-6.html#review">&larr; Previous<span>Chapter 6: Key takeaways and quiz</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#levels">Next &rarr;<span>7.2 Test levels for AI-based systems</span></a></nav>
+</section>
+
+<section class="topic" id="levels">
+<h2>7.2 Test levels for AI-based systems</h2>
+<p class="soon">Syllabus v1.0 §7.2 · AI-7.2.1 (K2): describe how AI-based systems are tested at each test level</p>
+<p>AI systems mix AI and non-AI components. Non-AI parts are tested the usual way. Wherever AI components are involved, testers should work closely with <strong>data engineers or scientists and domain experts</strong>. The big change: <strong>two new test levels</strong>, for the input data and for the model.</p>
+<div class="table-wrap" id="levels-table"><table>
+<tr><th>Test level</th><th>What it covers for AI</th></tr>
+<tr><td><strong>Input data testing</strong> <em>(new)</em></td><td>Makes sure training and prediction data is of the highest quality: reviews, statistical techniques (for example testing for bias), EDA of the training data, and static and dynamic testing of the <strong>data pipeline</strong> (component and integration testing). The training pipeline is often a prototype while the operational one is fully engineered, so test them separately, and consider testing that they are functionally equivalent</td></tr>
+<tr><td><strong>ML model testing</strong> <em>(new)</em></td><td>Checks the model meets its ML functional performance criteria (5.1, 5.2) and non-functional criteria that apply to the model alone: training speed, prediction speed, computing resources, adaptability, transparency. Also checks that the framework, algorithm, model, settings and hyperparameters are close to optimal. May include neural network coverage (6.2)</td></tr>
+<tr><td><strong>Component testing</strong></td><td>Conventional, for non-model components such as user interfaces and communication</td></tr>
+<tr><td><strong>Component integration testing</strong></td><td>AI and non-AI components work together: pipeline inputs reach the model as expected, and predictions reach the right components (for example the UI) and are used correctly. For <strong>AI as a service</strong>, API testing goes here</td></tr>
+<tr><td><strong>System testing</strong></td><td>The whole system in a near-operational environment, or in <strong>field trials</strong> or a <strong>simulator</strong> when scenarios are dangerous or hard to reproduce. <strong>Re-test the ML functional performance criteria</strong> to check that embedding the model did not hurt them, especially if the model was changed, for example compressed. Most non-functional testing happens here: adversarial testing for robustness, explainability, hardware interfaces such as sensors</td></tr>
+<tr><td><strong>Acceptance testing</strong></td><td>Is it acceptable to the customer? Acceptance criteria are hard to define for AI (8.8). For AI as a service, check that the service suits the system and meets its ML functional performance criteria</td></tr>
+</table></div>
+<div class="card teacher" id="levels-notes"><h3>Teacher's notes</h3><p class="lo">K2: describe what each test level does for an AI-based system.</p><ul><li>The two <strong>new</strong> levels: <strong>input data testing</strong> and <strong>ML model testing</strong>.</li><li>AI as a service → <strong>API testing</strong> during component integration testing.</li><li>System testing <strong>re-tests the model's metrics</strong> once it is embedded, especially after compression.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#spec">&larr; Previous<span>7.1 Specifying AI-based systems</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#data">Next &rarr;<span>7.3 Test data challenges</span></a></nav>
+</section>
+
+<section class="topic" id="data">
+<h2>7.3 Test data challenges</h2>
+<p class="soon">Syllabus v1.0 §7.3 · AI-7.3.1 (K1): recall those factors associated with test data that can make testing AI-based systems difficult</p>
+<p>Getting good test data for AI systems can be hard because of:</p>
+<ul id="data-list">
+<li><strong>Big data</strong> (high volume, velocity and variety): hard to create and manage, for example representative test data for a system taking in lots of images and audio at high speed.</li>
+<li><strong>Data that must change over time</strong> to reflect the real world, for example photos for face recognition that need "ageing" to show people years later.</li>
+<li><strong>Personal or confidential data</strong>: needs sanitising, encryption or redaction, and maybe legal approval.</li>
+<li><strong>Shared implementation</strong>: if testers reuse the data scientists' own code for acquiring and preparing data, defects in those steps are <strong>masked</strong>.</li></ul>
+<div class="card teacher" id="data-notes"><h3>Teacher's notes</h3><p class="lo">K1: recall the four test data difficulties.</p><ul><li>Four factors: <strong>big data, ageing data, confidential data, shared pre-processing code</strong>.</li><li>Independence matters: reusing the data scientists' pipeline hides their defects.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#levels">&larr; Previous<span>7.2 Test levels for AI-based systems</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#autobias">Next &rarr;<span>7.4 Automation bias</span></a></nav>
+</section>
+
+<section class="topic" id="autobias">
+<h2>7.4 Automation bias</h2>
+<p class="soon">Syllabus v1.0 §7.4 · AI-7.4.1 (K2): explain automation bias and how this affects testing</p>
+<p>Systems that help humans decide can make people <strong>trust them too much</strong>. This is <strong>automation bias</strong> (also called <strong>complacency bias</strong>). It comes in two forms:</p>
+<div class="table-wrap" id="ab-table"><table>
+<tr><th>Form</th><th>Example</th></tr>
+<tr><td>1. The human <strong>accepts the recommendation</strong> and ignores other sources, including their own judgement</td><td>ML pre-fills a form and the human just "validates" it, which typically lowers decision quality by about 5%, possibly much more. Phone autocorrect changes the meaning and nobody notices</td></tr>
+<tr><td>2. The human <strong>misses a system failure</strong> because they stop monitoring</td><td>In a semi-autonomous car, the occupant slowly pays less attention and cannot take over in time</td></tr>
+</table></div>
+<p><strong>For testers:</strong> understand how human decision-making can be weakened, and test both the <strong>quality of the system's recommendations</strong> and the <strong>quality of the human input</strong> from representative users.</p>
+<div class="card teacher" id="autobias-notes"><h3>Teacher's notes</h3><p class="lo">K2: explain the two forms of automation bias and what testers should test.</p><ul><li>Two forms: <strong>over-accepting</strong> advice, and <strong>under-monitoring</strong> the system.</li><li>Test the human too: use <strong>representative users</strong>, not just the model output.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#data">&larr; Previous<span>7.3 Test data challenges</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#docs">Next &rarr;<span>7.5 Documenting an AI component</span></a></nav>
+</section>
+
+<section class="topic" id="docs">
+<h2>7.5 Documenting an AI component</h2>
+<p class="soon">Syllabus v1.0 §7.5 · AI-7.5.1 (K2): describe the documentation of an AI component and understand how documentation supports the testing of AI-based systems</p>
+<div class="table-wrap" id="docs-table"><table>
+<tr><th>Section</th><th>Typical content</th></tr>
+<tr><td>General</td><td>Identifiers, description, developer, hardware needs, licence, version, date, contact</td></tr>
+<tr><td>Design</td><td>Assumptions and technical decisions</td></tr>
+<tr><td>Usage</td><td>Primary and secondary use cases, typical users, self-learning approach, known bias, ethical and safety issues, transparency, decision thresholds, platform, concept drift</td></tr>
+<tr><td>Datasets</td><td>Features, collection, availability, pre-processing, use, content, labelling, size, privacy, security, bias and fairness, restrictions</td></tr>
+<tr><td>Testing</td><td>Test dataset, independence of testing, results, approach for robustness, explainability, concept drift and portability</td></tr>
+<tr><td>Training and ML functional performance</td><td>Algorithm, weights, validation dataset, chosen metrics, their thresholds, and the actual values</td></tr>
+</table></div>
+<h3 id="docs-why">How documentation helps testing</h3>
+<ul>
+<li><strong>Purpose and requirements</strong> → part of the test basis.</li>
+<li><strong>Architecture and design</strong> (how AI and non-AI parts interact) → integration test objectives, and a basis for white-box testing.</li>
+<li><strong>Operating environment</strong> → needed to test autonomy, flexibility and adaptability.</li>
+<li><strong>Source of input data and its metadata</strong> → needed to test untrustworthy inputs, sample bias, and mis-learning from poor data in self-learning systems.</li>
+<li><strong>How the system should adapt</strong> → test basis for adaptability.</li>
+<li><strong>Expected users</strong> → makes testing representative.</li></ul>
+<div class="card teacher" id="docs-notes"><h3>Teacher's notes</h3><p class="lo">K2: describe what goes into AI component documentation and how each part supports testing.</p><ul><li>Six content areas: <strong>general, design, usage, datasets, testing, training and performance</strong>.</li><li>Documentation gives <strong>transparency</strong>, which gives testers a test basis.</li><li>Match: environment spec → autonomy/flexibility/adaptability; data source → bias and untrustworthy inputs; users → representative tests.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#autobias">&larr; Previous<span>7.4 Automation bias</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#drift">Next &rarr;<span>7.6 Testing for concept drift</span></a></nav>
+</section>
+
+<section class="topic" id="drift">
+<h2>7.6 Testing for concept drift</h2>
+<p class="soon">Syllabus v1.0 §7.6 · AI-7.6.1 (K2): explain the need for frequently testing the trained model to handle concept drift</p>
+<p><strong>Concept drift</strong>: the world changes but the trained model does not, so its outputs slowly become less accurate and less useful. Changes can be <strong>seasonal</strong> (marketing campaigns change customer behaviour) or <strong>sudden</strong> (COVID-19 upset models for sales forecasts and stock markets).</p>
+<p><strong>So test regularly</strong> against the agreed ML functional performance criteria, to spot drift early enough to act. The usual fixes:</p>
+<ul id="drift-fix">
+<li><strong>Retire</strong> the system, or</li>
+<li><strong>Re-train</strong> it with up-to-date data, followed by confirmation testing, regression testing and maybe <strong>A/B testing</strong> (9.4), where the new B system must beat the original A system.</li></ul>
+<div class="card teacher" id="drift-notes"><h3>Teacher's notes</h3><p class="lo">K2: explain why models prone to concept drift must be tested frequently.</p><ul><li>Concept drift = the <strong>environment</strong> changes, the <strong>model</strong> does not.</li><li>Mitigation: <strong>retire or re-train</strong>; after re-training, confirmation and regression tests, maybe A/B testing.</li><li>Do not confuse it with overfitting (good on training data, poor elsewhere).</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#docs">&larr; Previous<span>7.5 Documenting an AI component</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#approach">Next &rarr;<span>7.7 Selecting a test approach</span></a></nav>
+</section>
+
+<section class="topic" id="approach">
+<h2>7.7 Selecting a test approach</h2>
+<p class="soon">Syllabus v1.0 §7.7 · AI-7.7.1 (K4): for a given scenario determine a test approach to be followed when developing an ML system</p>
+<p>The test approach comes from a <strong>risk analysis</strong> and combines conventional testing with AI-specific testing. Typical ML risks and mitigations:</p>
+<div class="table-wrap" id="risk-table"><table>
+<tr><th>Risk</th><th>Likely cause</th><th>Mitigation</th></tr>
+<tr><td>Data quality lower than expected</td><td>Various (4.4)</td><td>Reviews, EDA, dynamic testing</td></tr>
+<tr><td>Operational data pipeline faulty</td><td>Defects in pipeline parts</td><td>Dynamic testing of each component, integration testing of the whole pipeline</td></tr>
+<tr><td>ML workflow sub-optimal (3.2)</td><td>No agreed workflow, wrong choice, or not followed</td><td>Expert reviews; hands-on management or audits</td></tr>
+<tr><td>Framework, algorithm, model, settings or hyperparameters sub-optimal</td><td>Lack of expertise; poor evaluation and tuning</td><td>Expert reviews; better management of the evaluation, tuning and test steps</td></tr>
+<tr><td>Metrics met in isolation but not in operation</td><td>Training and test data not representative</td><td>Expert or user reviews of the datasets</td></tr>
+<tr><td>Metrics met but users unhappy with the <strong>results</strong></td><td>Wrong metric chosen (recall instead of precision), or concept drift</td><td>Expert reviews of metrics; experience-based testing; test the live system more often</td></tr>
+<tr><td>Metrics met but users unhappy with the <strong>service</strong></td><td>Non-functional requirements neglected</td><td>Risk-based non-functional testing (Chapter 8); experience-based testing in system testing</td></tr>
+<tr><td>Self-learning system not doing what users expect</td><td>Bad learning data; unacceptable new behaviour; unexpected learning</td><td>Expert reviews of data; automated regression tests comparing with previous performance; experience-based testing</td></tr>
+<tr><td>Users frustrated by not understanding decisions</td><td>Poor explainability, interpretability, transparency</td><td>Test those characteristics (8.6)</td></tr>
+<tr><td>Great on data like the training data, poor otherwise</td><td>Overfitting (3.5.1)</td><td>Test with a fully independent dataset; experience-based testing</td></tr>
+</table></div>
+<div class="card teacher" id="approach-notes"><h3>Teacher's notes</h3><p class="lo">K4: for a scenario, identify the risk and choose the matching test approach.</p><ul><li>Work backwards from the symptom: "good in the lab, bad in production" → <strong>unrepresentative data</strong>; "good on familiar data only" → <strong>overfitting</strong>; "metrics fine, users unhappy" → <strong>wrong metric, drift, or non-functional gaps</strong>.</li><li><strong>Expert reviews</strong> are the most common mitigation. Experience-based testing comes second.</li><li>The list is examples only; a real approach starts from a <strong>risk analysis</strong>.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#drift">&larr; Previous<span>7.6 Testing for concept drift</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#review">Next &rarr;<span>Key takeaways and quiz</span></a></nav>
+</section>
+
+<section class="topic" id="review">
+<h2>Key takeaways and quiz</h2>
+<div class="card takeaways" id="ch7-takeaways"><h3 style="margin-top:0">Key takeaways</h3><ul>
+<li>AI specs are often vague: goals-only, accuracy unknown up front, probabilistic, "as good as a human", flexible interfaces, new quality characteristics. This leads to a test oracle problem.</li>
+<li>Two new test levels: input data testing (including the data pipeline) and ML model testing. System testing re-checks the model metrics once integrated.</li>
+<li>AI as a service → API testing during component integration testing.</li>
+<li>Test data is hard: big data, data that must age, confidential data, and shared pre-processing code that masks defects.</li>
+<li>Automation bias: people over-accept advice or stop monitoring. Test the human input too.</li>
+<li>Documentation (general, design, usage, datasets, testing, performance) gives testers a test basis.</li>
+<li>Concept drift → test regularly; retire or re-train, then confirmation, regression and maybe A/B testing.</li>
+<li>Choose the test approach from a risk analysis; most mitigations are expert reviews, EDA, pipeline testing and experience-based testing.</li>
+</ul></div>
+<h3 id="ch7-quiz">Quick quiz</h3>
+<details><summary>1. Name the two test levels added for AI-based systems.</summary><p>Input data testing and ML model testing.</p></details>
+<details><summary>2. An AI component is bought as a cloud service. Where is its API tested?</summary><p>In component integration testing.</p></details>
+<details><summary>3. A DNN was compressed to fit a phone. What should system testing do?</summary><p>Re-test the ML functional performance criteria to check compression did not hurt them.</p></details>
+<details><summary>4. A driver in a self-driving car stops watching the road. What is this?</summary><p>The second form of automation (complacency) bias: missing a failure because the human no longer monitors the system.</p></details>
+<details><summary>5. Sales forecasts became inaccurate after a sudden market change. What is it, and what should you do?</summary><p>Concept drift. Test regularly against the performance criteria; retire or re-train, then confirmation, regression and maybe A/B testing.</p></details>
+<details><summary>6. The model meets its target recall, but users complain about too many false alarms. What went wrong?</summary><p>The wrong metric was chosen: precision mattered more. Expert reviews of the metrics would help.</p></details>
+<nav class="lesson-nav"><a class="prev" href="#approach">&larr; Previous<span>7.7 Selecting a test approach</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="chapter-8.html#selflearn">Next &rarr;<span>Chapter 8: 8.1 Testing self-learning systems</span></a></nav>
+</section>
+<nav class="pager"><a href="chapter-6.html">&larr; Chapter 6</a><a href="chapter-8.html">Chapter 8 &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>

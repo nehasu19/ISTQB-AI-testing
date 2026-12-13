@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6: Neural networks and testing – CT-AI Study Notes</title>
+<meta name="description" content="ISTQB CT-AI Chapter 6 explained: how a neural network and a deep neural network work, how they learn, and the coverage measures proposed for testing them.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/chapter-6.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 6: Neural networks and testing – CT-AI Study Notes">
+<meta property="og:description" content="ISTQB CT-AI Chapter 6 explained: how a neural network and a deep neural network work, how they learn, and the coverage measures proposed for testing them."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/chapter-6.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="index.html">All chapters</a></header>
+<main>
+<p class="soon">Chapter 6</p>
+<h1>Chapter 6: Neural networks and testing</h1>
+<p class="soon">Syllabus v1.0 · 65 minutes · 2 learning objectives (2 × K2) and 1 hands-on exercise. Checked against the syllabus PDF. Explanations in my own words.</p>
+<p>Most modern AI runs on neural networks. This short chapter explains how they are built and how they learn, then asks a tester's question: if the same code runs every time, what does "coverage" even mean? Keywords to know: activation value, deep neural network (DNN), ML training data, multi-layer perceptron, neural network, neuron coverage, perceptron, sign change coverage, sign-sign coverage, supervised learning, threshold coverage, training data, value change coverage.</p>
+<p class="card"><strong>Exam tip:</strong> know the five coverage measures by name and by what each one asks a neuron (or pair of neurons) to do. Sign-sign coverage is the one compared with MC/DC.</p>
+<nav class="toc" id="top"><h2>Topics</h2><ol><li><a href="#nn">6.1 Neural networks</a></li><li><a href="#coverage">6.2 Coverage measures for neural networks</a></li><li><a href="#review">Key takeaways and quiz</a></li></ol></nav>
+
+<section class="topic" id="nn">
+<h2>6.1 Neural networks</h2>
+<p class="soon">Syllabus v1.0 §6.1 · AI-6.1.1 (K2): explain the structure and function of a neural network including a DNN · HO-6.1.1 (H1): experience the implementation of a perceptron</p>
+<p>Artificial neural networks were first meant to copy the way the brain works: many connected neurons. The <strong>single-layer perceptron</strong> was one of the first: a network of just one neuron, used in supervised learning to decide whether an input belongs to a class or not.</p>
+<p>Most networks today are <strong>deep neural networks (DNNs)</strong>: they have several layers, so you can think of them as <strong>multi-layer perceptrons</strong>.</p>
+<div class="table-wrap" id="nn-layers"><table>
+<tr><th>Layer</th><th>What it does</th></tr>
+<tr><td><strong>Input layer</strong></td><td>Takes the inputs, for example pixel values from a camera</td></tr>
+<tr><td><strong>Hidden layers</strong></td><td>Artificial neurons (also called <strong>nodes</strong>) that do the computing. Each neuron connects to every neuron in the next layer; layers can have different numbers of neurons</td></tr>
+<tr><td><strong>Output layer</strong></td><td>Gives the result to the outside world, for example how likely it is that the image shows a cat</td></tr>
+</table></div>
+<h3 id="nn-activation">What each neuron computes</h3>
+<p>Every neuron outside the input layer produces an <strong>activation value</strong>. An <strong>activation function</strong> calculates it from three things:</p>
+<ul>
+<li>the activation values of all neurons in the previous layer,</li>
+<li>the <strong>weights</strong> on the connections (these change as the network learns),</li>
+<li>the neuron's own <strong>bias</strong>, a preset constant. This is <em>not</em> the unfair bias of Chapter 2.</li></ul>
+<p>Activation values usually sit around zero, between −1 ("not interested") and +1 ("very interested"). Different activation functions give different values.</p>
+<h3 id="nn-learning">How it learns</h3>
+<ol>
+<li>Training data is passed through the network; every neuron runs its activation function, giving an output.</li>
+<li>The output is compared with the known correct answer (labelled data, so this is supervised learning).</li>
+<li>The difference is fed <strong>back</strong> through the network to adjust the weights so the difference gets smaller.</li>
+<li>Repeat with more data until the outputs are good enough.</li></ol>
+<p class="soon" id="nn-ho">6.1.1 Hands-on (not examined): watch a perceptron learn a simple function such as logical AND, adjusting its weights over several epochs until the error reaches zero. A spreadsheet is enough.</p>
+<div class="card teacher" id="nn-notes"><h3>Teacher's notes</h3><p class="lo">K2: explain the layers of a DNN, what a neuron computes, and how training adjusts the weights.</p><ul><li>Three layer types: <strong>input, hidden, output</strong>. DNN = several layers = multi-layer perceptron.</li><li>Activation value = activation function(previous activations, <strong>weights</strong>, <strong>bias</strong>). Training changes the <strong>weights</strong>.</li><li>Trap: neuron "bias" here is a constant in the formula, not unfairness.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="chapter-5.html#review">&larr; Previous<span>Chapter 5: Key takeaways and quiz</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#coverage">Next &rarr;<span>6.2 Coverage measures for neural networks</span></a></nav>
+</section>
+
+<section class="topic" id="coverage">
+<h2>6.2 Coverage measures for neural networks</h2>
+<p class="soon">Syllabus v1.0 §6.2 · AI-6.2.1 (K2): describe the different coverage measures for neural networks</p>
+<p>For ordinary code, white-box coverage (statement, branch, MC/DC) is required by some safety standards and helps you design new tests. For a neural network it tells you little: <strong>the same code runs every time</strong>, whatever the input. So researchers measure coverage of the network's <strong>neurons</strong> instead, mostly based on their activation values.</p>
+<p>This is a <strong>young research area</strong> (papers only since 2017), so there is little evidence yet that these measures work. Then again, there is little hard evidence for statement and decision coverage either, after 50 years of use.</p>
+<div class="table-wrap" id="cov-table"><table>
+<tr><th>Measure</th><th>Full coverage means…</th></tr>
+<tr><td><strong>Neuron coverage</strong></td><td>every neuron reaches an activation value <strong>above zero</strong>. Very easy: close to 100% with only a few tests, so it is most useful as an alarm when it is <em>not</em> reached</td></tr>
+<tr><td><strong>Threshold coverage</strong></td><td>every neuron reaches an activation value <strong>above a chosen threshold</strong>. The DeepXplore researchers used 0.75 and found thousands of wrong corner-case behaviours</td></tr>
+<tr><td><strong>Sign-change coverage</strong></td><td>every neuron reaches both a <strong>positive and a negative</strong> activation value</td></tr>
+<tr><td><strong>Value-change coverage</strong></td><td>every neuron reaches <strong>two values that differ by more than a chosen amount</strong></td></tr>
+<tr><td><strong>Sign-sign coverage</strong></td><td>for pairs of neurons in <strong>adjacent layers</strong>: flipping the sign of the first neuron flips the sign of the second, while every other neuron in the second layer keeps its sign. Similar in idea to <strong>MC/DC</strong></td></tr>
+</table></div>
+<p id="cov-more">Researchers have also proposed layer-based measures, and the <strong>TensorFuzz</strong> tool uses nearest-neighbour algorithms to spot meaningful changes in groups of neighbouring neurons.</p>
+<div class="card teacher" id="coverage-notes"><h3>Teacher's notes</h3><p class="lo">K2: describe each coverage measure and what it requires.</p><ul><li>Why new measures? Traditional code coverage is useless here because <strong>the same code runs for every input</strong>.</li><li>Easiest → hardest: neuron (&gt;0) → threshold (&gt;t) → sign-change / value-change → sign-sign (pairs, like MC/DC).</li><li>Neuron coverage is so easy to reach that it is best used as an <strong>alarm signal</strong> when missing.</li></ul></div>
+<nav class="lesson-nav"><a class="prev" href="#nn">&larr; Previous<span>6.1 Neural networks</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="#review">Next &rarr;<span>Key takeaways and quiz</span></a></nav>
+</section>
+
+<section class="topic" id="review">
+<h2>Key takeaways and quiz</h2>
+<div class="card takeaways" id="ch6-takeaways"><h3 style="margin-top:0">Key takeaways</h3><ul>
+<li>A perceptron is a single-neuron network; a DNN has input, hidden and output layers and is a multi-layer perceptron.</li>
+<li>Each neuron's activation value comes from previous activations, connection weights and its bias; values range roughly from −1 to +1.</li>
+<li>Training feeds the output error back through the network to adjust the weights.</li>
+<li>Code coverage tells you little for neural networks, because the same code runs every time.</li>
+<li>Neural network coverage: neuron, threshold, sign-change, value-change and sign-sign (similar to MC/DC). It is still a young research area.</li>
+</ul></div>
+<h3 id="ch6-quiz">Quick quiz</h3>
+<details><summary>1. What are the three types of layer in a DNN?</summary><p>Input layer, hidden layers and output layer.</p></details>
+<details><summary>2. What changes in a neural network while it learns?</summary><p>The weights on the connections between neurons.</p></details>
+<details><summary>3. Why is statement coverage of little value for a neural network?</summary><p>The same code runs each time the network is executed, whatever the input.</p></details>
+<details><summary>4. Which coverage measure needs every neuron to have both positive and negative activation values?</summary><p>Sign-change coverage.</p></details>
+<details><summary>5. Which neural network coverage measure is most like MC/DC?</summary><p>Sign-sign coverage.</p></details>
+<details><summary>6. Neuron coverage reaches almost 100% with a few tests. How is it best used?</summary><p>As an alarm signal when it is not reached.</p></details>
+<nav class="lesson-nav"><a class="prev" href="#coverage">&larr; Previous<span>6.2 Coverage measures for neural networks</span></a><a class="up" href="#top">&uarr; Topics</a><a class="next" href="chapter-7.html#spec">Next &rarr;<span>Chapter 7: 7.1 Specifying AI-based systems</span></a></nav>
+</section>
+<nav class="pager"><a href="chapter-5.html">&larr; Chapter 5</a><a href="chapter-7.html">Chapter 7 &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB.</footer>
+</body></html>
