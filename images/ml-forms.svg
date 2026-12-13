@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Three forms of machine learning. Supervised: the model learns from fruit photos that already have the right answer, apple or banana, then names a new fruit; example, a spam filter. Unsupervised: the model gets mixed dots with no answers and sorts them into groups by itself; example, customer groups. Reinforcement: a robot tries moves, gets a reward for reaching the star and a penalty for falling in the hole, and learns by trying again; example, a robot vacuum or a game player.">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d1e33"/></marker></defs>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle">
+  <!-- 1 supervised -->
+  <rect x="10" y="10" width="300" height="420" rx="12" fill="#efe9fd"/>
+  <rect x="10" y="10" width="300" height="56" rx="12" fill="#5624d0"/><rect x="10" y="50" width="300" height="16" fill="#5624d0"/>
+  <text x="160" y="36" fill="#fff" font-size="18" font-weight="800">Supervised</text><text x="160" y="56" fill="#fff" font-size="13">learns from examples with answers</text>
+  <g font-size="13" font-weight="700" fill="#1d1e33">
+    <rect x="30" y="86" width="80" height="96" rx="8" fill="#fff"/><circle cx="70" cy="128" r="22" fill="#e53935"/><path d="M70 106q6-12 16-10q-8 8-16 10z" fill="#2e7d32"/><rect x="38" y="156" width="64" height="20" rx="4" fill="#1e8a5a"/><text x="70" y="171" fill="#fff">apple</text>
+    <rect x="120" y="86" width="80" height="96" rx="8" fill="#fff"/><path d="M138 112q22 36 46 0q-4 30-23 32q-19-2-23-32z" fill="#f5c842"/><rect x="128" y="156" width="64" height="20" rx="4" fill="#1e8a5a"/><text x="160" y="171" fill="#fff">banana</text>
+    <rect x="210" y="86" width="80" height="96" rx="8" fill="#fff"/><circle cx="250" cy="128" r="22" fill="#e53935"/><path d="M250 106q6-12 16-10q-8 8-16 10z" fill="#2e7d32"/><rect x="218" y="156" width="64" height="20" rx="4" fill="#1e8a5a"/><text x="250" y="171" fill="#fff">apple</text>
+  </g>
+  <text x="160" y="206" font-size="13" fill="#5624d0" font-weight="700">labelled training data</text>
+  <path d="M160 214v18" stroke="#1d1e33" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="40" y="238" width="80" height="80" rx="8" fill="#fff" stroke="#5624d0" stroke-dasharray="5 4"/><circle cx="80" cy="278" r="22" fill="#e53935"/><path d="M80 256q6-12 16-10q-8 8-16 10z" fill="#2e7d32"/><text x="80" y="312" font-size="12" fill="#6a6f73">new photo</text>
+  <path d="M122 278h34" stroke="#1d1e33" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="160" y="252" width="120" height="52" rx="8" fill="#1d1e33"/><text x="220" y="284" fill="#fff" font-size="15" font-weight="700">"apple" ✓</text>
+  <text x="160" y="360" font-size="14" fill="#1d1e33" font-weight="700">Like a teacher with an answer key</text>
+  <text x="160" y="390" font-size="13" fill="#1d1e33">Example: a spam filter learns</text><text x="160" y="408" font-size="13" fill="#1d1e33">from emails marked "spam"</text>
+
+  <!-- 2 unsupervised -->
+  <rect x="330" y="10" width="300" height="420" rx="12" fill="#fff6dc"/>
+  <rect x="330" y="10" width="300" height="56" rx="12" fill="#e2a400"/><rect x="330" y="50" width="300" height="16" fill="#e2a400"/>
+  <text x="480" y="36" fill="#1d1e33" font-size="18" font-weight="800">Unsupervised</text><text x="480" y="56" fill="#1d1e33" font-size="13">finds groups on its own, no answers</text>
+  <rect x="355" y="86" width="250" height="110" rx="8" fill="#fff"/>
+  <g fill="#9e9e9e"><circle cx="380" cy="110" r="8"/><circle cx="430" cy="160" r="8"/><circle cx="470" cy="105" r="8"/><circle cx="520" cy="170" r="8"/><circle cx="560" cy="115" r="8"/><circle cx="400" cy="175" r="8"/><circle cx="500" cy="135" r="8"/><circle cx="585" cy="160" r="8"/><circle cx="445" cy="130" r="8"/></g>
+  <text x="480" y="216" font-size="13" fill="#a87a00" font-weight="700">unlabelled data: just customers</text>
+  <path d="M480 224v18" stroke="#1d1e33" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="355" y="248" width="250" height="80" rx="8" fill="#fff"/>
+  <circle cx="400" cy="288" r="32" fill="#efe9fd"/><g fill="#5624d0"><circle cx="390" cy="278" r="8"/><circle cx="410" cy="294" r="8"/><circle cx="388" cy="300" r="8"/></g>
+  <circle cx="480" cy="288" r="32" fill="#e3f6ea"/><g fill="#1e8a5a"><circle cx="470" cy="280" r="8"/><circle cx="492" cy="284" r="8"/><circle cx="478" cy="302" r="8"/></g>
+  <circle cx="560" cy="288" r="32" fill="#fde4dc"/><g fill="#e8481c"><circle cx="550" cy="278" r="8"/><circle cx="570" cy="292" r="8"/><circle cx="552" cy="302" r="8"/></g>
+  <text x="480" y="360" font-size="14" fill="#1d1e33" font-weight="700">Like sorting a mixed box of toys</text>
+  <text x="480" y="390" font-size="13" fill="#1d1e33">Example: a shop finds groups of</text><text x="480" y="408" font-size="13" fill="#1d1e33">customers who buy alike</text>
+
+  <!-- 3 reinforcement -->
+  <rect x="650" y="10" width="300" height="420" rx="12" fill="#e3f6ea"/>
+  <rect x="650" y="10" width="300" height="56" rx="12" fill="#1e8a5a"/><rect x="650" y="50" width="300" height="16" fill="#1e8a5a"/>
+  <text x="800" y="36" fill="#fff" font-size="18" font-weight="800">Reinforcement</text><text x="800" y="56" fill="#fff" font-size="13">learns by trying, reward or penalty</text>
+  <rect x="670" y="86" width="260" height="170" rx="8" fill="#fff"/>
+  <!-- robot -->
+  <rect x="690" y="150" width="44" height="40" rx="8" fill="#1d1e33"/><circle cx="703" cy="168" r="5" fill="#e8e800"/><circle cx="721" cy="168" r="5" fill="#e8e800"/><path d="M712 150v-10" stroke="#1d1e33" stroke-width="3"/><circle cx="712" cy="138" r="4" fill="#e8481c"/>
+  <text x="712" y="210" font-size="12" fill="#6a6f73">agent</text>
+  <path d="M740 160L842 116" stroke="#1d1e33" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M740 180L842 222" stroke="#1d1e33" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M875 96l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#e2a400"/>
+  <text x="888" y="158" font-size="15" font-weight="800" fill="#1e8a5a">+1 reward</text>
+  <ellipse cx="878" cy="222" rx="24" ry="10" fill="#1d1e33"/>
+  <text x="878" y="250" font-size="15" font-weight="800" fill="#c0392b">−1 penalty</text>
+  <path d="M800 268c0 20-90 20-90 0" fill="none" stroke="#1d1e33" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="800" y="296" font-size="13" fill="#1e6b46" font-weight="700">try again, do more of what earned a reward</text>
+  <text x="800" y="360" font-size="14" fill="#1d1e33" font-weight="700">Like training a dog with treats</text>
+  <text x="800" y="390" font-size="13" fill="#1d1e33">Example: a robot vacuum or a game</text><text x="800" y="408" font-size="13" fill="#1d1e33">player learns from wins and losses</text>
+  </g>
+</svg>
