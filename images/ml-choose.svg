@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Which kind of ML? Answer up to three questions. Question 1: is something learning by trying, step by step, and getting rewards? Yes: reinforcement learning, like a robot that gets a star for each good step, or a robot vacuum. No: question 2, do the examples come with the answers? Yes, it is supervised: question 3, is the answer a name or a number? A name: classification, like is this fruit an apple or a banana, or spam or not spam. A number: regression, like how many ice creams sell on a hot day, or house prices. No answers, it is unsupervised: do we make groups or find things that go together? Groups: clustering, like sorting a toy box into piles of alike toys, or customer groups. Together: association, like kids who buy crisps often buy juice too, or people also bought tips.">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d1e33"/></marker></defs>
+  <rect width="960" height="640" rx="12" fill="#f7f9fa"/>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle">
+  <!-- questions -->
+  <rect x="230" y="20" width="480" height="58" rx="29" fill="#1d1e33"/><text x="470" y="44" fill="#e8e800" font-size="13" font-weight="800">QUESTION 1</text><text x="470" y="65" fill="#fff" font-size="15" font-weight="700">Is something learning by trying, step by step, for rewards?</text>
+  <rect x="230" y="122" width="480" height="58" rx="29" fill="#1d1e33"/><text x="470" y="146" fill="#e8e800" font-size="13" font-weight="800">QUESTION 2</text><text x="470" y="167" fill="#fff" font-size="15" font-weight="700">Do the examples come with the answers?</text>
+  <rect x="40" y="240" width="400" height="58" rx="29" fill="#5624d0"/><text x="240" y="264" fill="#e8e800" font-size="13" font-weight="800">QUESTION 3 · supervised</text><text x="240" y="285" fill="#fff" font-size="15" font-weight="700">Is the answer a name or a number?</text>
+  <rect x="520" y="240" width="400" height="58" rx="29" fill="#1e8a5a"/><text x="720" y="264" fill="#e8e800" font-size="13" font-weight="800">QUESTION 3 · unsupervised</text><text x="720" y="285" fill="#fff" font-size="15" font-weight="700">Make groups, or find things that go together?</text>
+  <!-- arrows + labels -->
+  <g stroke="#1d1e33" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M710 49h52"/><path d="M470 78v40"/><path d="M360 180L260 236"/><path d="M580 180L700 236"/><path d="M150 298v40"/><path d="M330 298v40"/><path d="M630 298v40"/><path d="M810 298v40"/></g>
+  <g font-size="13" font-weight="800" fill="#1d1e33"><text x="736" y="40">Yes</text><text x="492" y="104">No</text><text x="268" y="206">Yes</text><text x="676" y="206">No</text><text x="122" y="324">a name</text><text x="364" y="324">a number</text><text x="596" y="324">groups</text><text x="852" y="324">together</text></g>
+  <!-- reinforcement leaf -->
+  <rect x="766" y="10" width="180" height="210" rx="12" fill="#fff" stroke="#00838f" stroke-width="2"/>
+  <rect x="766" y="10" width="180" height="36" rx="12" fill="#00838f"/><rect x="766" y="32" width="180" height="14" fill="#00838f"/><text x="856" y="34" fill="#fff" font-size="15" font-weight="800">Reinforcement</text>
+  <rect x="800" y="78" width="40" height="36" rx="7" fill="#1d1e33"/><circle cx="812" cy="94" r="4" fill="#e8e800"/><circle cx="828" cy="94" r="4" fill="#e8e800"/><path d="M820 78v-9" stroke="#1d1e33" stroke-width="3"/><circle cx="820" cy="66" r="4" fill="#e8481c"/><rect x="806" y="114" width="8" height="12" fill="#1d1e33"/><rect x="826" y="114" width="8" height="12" fill="#1d1e33"/>
+  <path d="M850 100h30" stroke="#1d1e33" stroke-width="2" marker-end="url(#a)"/><path d="M902 78l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#e2a400"/>
+  <text x="856" y="160" fill="#1d1e33" font-size="12.5">A robot learns to walk:</text><text x="856" y="176" fill="#1d1e33" font-size="12.5">a star for each good step</text>
+  <text x="856" y="204" fill="#6a6f73" font-size="12">Real life: robot vacuum, games</text>
+  <!-- leaf helper: 4 cards at y 342 -->
+  <!-- classification -->
+  <rect x="40" y="342" width="200" height="280" rx="12" fill="#fff" stroke="#5624d0" stroke-width="2"/><rect x="40" y="342" width="200" height="38" rx="12" fill="#5624d0"/><rect x="40" y="366" width="200" height="14" fill="#5624d0"/><text x="140" y="367" fill="#fff" font-size="15" font-weight="800">Classification</text>
+  <circle cx="100" cy="440" r="26" fill="#e53935"/><path d="M100 414q7-14 19-12q-9 9-19 12z" fill="#2e7d32"/><path d="M152 428q26 42 54 0q-5 35-27 37q-22-2-27-37z" fill="#f5c842"/>
+  <text x="140" y="500" fill="#5624d0" font-size="14" font-weight="800">"apple" or "banana"?</text>
+  <text x="140" y="532" fill="#1d1e33" font-size="12.5">Pick a name from a</text><text x="140" y="548" fill="#1d1e33" font-size="12.5">short list of answers</text>
+  <text x="140" y="600" fill="#6a6f73" font-size="12">Real life: spam or not spam</text>
+  <!-- regression -->
+  <rect x="260" y="342" width="200" height="280" rx="12" fill="#fff" stroke="#e2a400" stroke-width="2"/><rect x="260" y="342" width="200" height="38" rx="12" fill="#e2a400"/><rect x="260" y="366" width="200" height="14" fill="#e2a400"/><text x="360" y="367" fill="#1d1e33" font-size="15" font-weight="800">Regression</text>
+  <g fill="#e2a400"><rect x="295" y="455" width="22" height="25" rx="3"/><rect x="325" y="440" width="22" height="40" rx="3"/><rect x="355" y="422" width="22" height="58" rx="3"/></g><rect x="385" y="400" width="22" height="80" rx="3" fill="none" stroke="#e2a400" stroke-width="2" stroke-dasharray="4 3"/><text x="396" y="446" fill="#a87a00" font-size="16" font-weight="800">?</text>
+  <path d="M288 480h128" stroke="#1d1e33" stroke-width="2"/>
+  <text x="360" y="500" fill="#a87a00" font-size="14" font-weight="800">How many ice creams?</text>
+  <text x="360" y="532" fill="#1d1e33" font-size="12.5">Guess a number, like</text><text x="360" y="548" fill="#1d1e33" font-size="12.5">sales on a 30° day</text>
+  <text x="360" y="600" fill="#6a6f73" font-size="12">Real life: house prices</text>
+  <!-- clustering -->
+  <rect x="500" y="342" width="200" height="280" rx="12" fill="#fff" stroke="#1e8a5a" stroke-width="2"/><rect x="500" y="342" width="200" height="38" rx="12" fill="#1e8a5a"/><rect x="500" y="366" width="200" height="14" fill="#1e8a5a"/><text x="600" y="367" fill="#fff" font-size="15" font-weight="800">Clustering</text>
+  <circle cx="545" cy="440" r="28" fill="#efe9fd"/><g fill="#5624d0"><circle cx="535" cy="430" r="8"/><circle cx="556" cy="440" r="8"/><circle cx="538" cy="454" r="8"/></g>
+  <circle cx="600" cy="440" r="28" fill="#e3f6ea"/><g fill="#1e8a5a"><rect x="584" y="424" width="14" height="14" rx="2"/><rect x="603" y="430" width="14" height="14" rx="2"/><rect x="590" y="446" width="14" height="14" rx="2"/></g>
+  <circle cx="655" cy="440" r="28" fill="#fde4dc"/><g fill="#e8481c"><path d="M645 420l9 16h-18z"/><path d="M664 428l9 16h-18z"/><path d="M650 442l9 16h-18z"/></g>
+  <text x="600" y="500" fill="#1e6b46" font-size="14" font-weight="800">Sort the toy box</text>
+  <text x="600" y="532" fill="#1d1e33" font-size="12.5">Put alike things in piles;</text><text x="600" y="548" fill="#1d1e33" font-size="12.5">nobody names the piles</text>
+  <text x="600" y="600" fill="#6a6f73" font-size="12">Real life: customer groups</text>
+  <!-- association -->
+  <rect x="720" y="342" width="200" height="280" rx="12" fill="#fff" stroke="#e8481c" stroke-width="2"/><rect x="720" y="342" width="200" height="38" rx="12" fill="#e8481c"/><rect x="720" y="366" width="200" height="14" fill="#e8481c"/><text x="820" y="367" fill="#fff" font-size="15" font-weight="800">Association</text>
+  <rect x="750" y="415" width="44" height="56" rx="6" fill="#f5c842"/><path d="M750 425h44" stroke="#e2a400" stroke-width="3"/><text x="772" y="452" fill="#1d1e33" font-size="11" font-weight="800">crisps</text>
+  <text x="820" y="452" fill="#1d1e33" font-size="24" font-weight="800">+</text>
+  <rect x="848" y="420" width="34" height="50" rx="5" fill="#ff7a50"/><rect x="858" y="408" width="14" height="14" rx="2" fill="#e8481c"/><text x="865" y="452" fill="#fff" font-size="11" font-weight="800">juice</text>
+  <text x="820" y="500" fill="#c63a12" font-size="14" font-weight="800">Bought together</text>
+  <text x="820" y="532" fill="#1d1e33" font-size="12.5">Kids who buy crisps</text><text x="820" y="548" fill="#1d1e33" font-size="12.5">often buy juice too</text>
+  <text x="820" y="600" fill="#6a6f73" font-size="12">Real life: "also bought" tips</text>
+  </g>
+</svg>
