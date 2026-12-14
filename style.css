@@ -171,3 +171,4 @@ ul.chapters a{color:var(--fg);font-weight:600}
 .pnav.sticky{position:sticky;top:0;z-index:5;padding:.5rem 0;background:rgba(247,246,243,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .quiz-ch{scroll-margin-top:3.5rem}
 .quiz-links{font-size:.9rem;color:var(--muted)}
+.byline{color:var(--muted);font-size:.95rem;font-style:italic;margin-top:-.4rem}
