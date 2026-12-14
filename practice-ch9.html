@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 9 practice questions – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 9 practice questions at easy, medium and hard level, with answers and explanations.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch9.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 9 practice questions – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 9 practice questions at easy, medium and hard level, with answers and explanations."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch9.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-9.html">Chapter 9</a></header>
+<main>
+<p class="soon">Chapter 9 practice</p>
+<h1>Practice questions: Methods and techniques for testing AI-based systems</h1>
+<p>Nine original exam-style questions, three per level. They are written by me, are not real exam questions, and are not from any exam dump. Choose an answer first, then click to reveal it. Keep a tally: easy and medium should be nearly all right.</p>
+
+<h2><span class="lvl easy">Easy</span></h2>
+<div class="card"><p><strong>Q1.</strong> What is an <strong>adversarial example</strong>?</p>
+<ol type="A"><li>A test written by an angry tester</li><li>An input with a tiny, deliberate change that makes the model give a wrong result</li><li>A training example with a wrong label</li><li>A duplicate record</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> Adversarial examples look normal to people but fool the model.</p></details></div>
+
+<div class="card"><p><strong>Q2.</strong> When is <strong>pairwise testing</strong> most useful?</p>
+<ol type="A"><li>When there are too many parameter combinations to test them all</li><li>When there is only one input</li><li>When the model has no parameters</li><li>When the system is deterministic</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Most defects are triggered by one or two parameters together, so covering all pairs finds most of them with far fewer tests.</p></details></div>
+
+<div class="card"><p><strong>Q3.</strong> What does <strong>A/B testing</strong> do?</p>
+<ol type="A"><li>Tests the alphabet</li><li>Compares two code reviews</li><li>Tests only the first two features</li><li>Compares two variants statistically to see which performs better</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> A/B testing splits users or traffic between two versions and compares the results.</p></details></div>
+
+
+<h2><span class="lvl medium">Medium</span></h2>
+<div class="card"><p><strong>Q4.</strong> In back-to-back testing, what must be true of the second system (the pseudo-oracle)?</p>
+<ol type="A"><li>It must be faster.</li><li>It must share code with the system under test.</li><li>It must be developed independently, without shared code.</li><li>It must be a neural network.</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Shared code would share defects, so both would give the same wrong answer and the defect would stay hidden.</p></details></div>
+
+<div class="card"><p><strong>Q5.</strong> Which is a sensible metamorphic relation for an image classifier?</p>
+<ol type="A"><li>Slightly brightening a photo of a cat should still give "cat".</li><li>Every image should give "cat".</li><li>The model should run in under 1 second.</li><li>The image file must be under 1 MB.</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> A metamorphic relation says how the output should (or should not) change when the input is changed in a known way.</p></details></div>
+
+<div class="card"><p><strong>Q6.</strong> How can you detect data poisoning?</p>
+<ol type="A"><li>Only by measuring speed</li><li>Exploratory data analysis for odd outliers and a review of where the data came from</li><li>By adding more data from the same source</li><li>By deploying faster</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> Poisoned records often show up as outliers, and unknown or untrusted sources are a warning sign.</p></details></div>
+
+
+<h2><span class="lvl hard">Hard</span></h2>
+<div class="card"><p><strong>Q7.</strong> A model predicts flat prices. Source test: 80 m² flat → €300,000. MR: a bigger flat, everything else the same, should not cost less. Which follow-up test is right?</p>
+<ol type="A"><li>70 m², expect exactly €300,000</li><li>80 m², expect €0</li><li>90 m² in a different city, expect more</li><li>90 m², same location and features, expect at least €300,000</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> The follow-up changes only the size, upward, and the relation predicts the price must not go down.</p></details></div>
+
+<div class="card"><p><strong>Q8.</strong> A new chatbot has no proper specification and no oracle. Which techniques fit best to start?</p>
+<ol type="A"><li>Pairwise testing only</li><li>Statement coverage only</li><li>Exploratory testing (for example with tours) and metamorphic testing</li><li>No testing until there is a full spec</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Experience-based testing works with poor specs, and metamorphic testing gives checks without exact expected results.</p></details></div>
+
+<div class="card"><p><strong>Q9.</strong> Adversarial examples often <strong>transfer</strong> between models. Why does this matter?</p>
+<ol type="A"><li>An attacker can craft them on their own model and use them against yours without seeing it.</li><li>It means they are harmless.</li><li>It only matters for regression models.</li><li>It makes training faster.</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Transferability makes black-box attacks possible, so adversarial testing matters even for closed models.</p></details></div>
+
+<nav class="pager"><a href="chapter-9.html">&larr; Chapter 9</a><a href="practice-ch10.html">Chapter 10 practice &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>

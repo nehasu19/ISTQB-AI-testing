@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 4 practice questions – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 4 practice questions at easy, medium and hard level, with answers and explanations.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch4.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 4 practice questions – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 4 practice questions at easy, medium and hard level, with answers and explanations."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch4.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-4.html">Chapter 4</a></header>
+<main>
+<p class="soon">Chapter 4 practice</p>
+<h1>Practice questions: ML – data</h1>
+<p>Nine original exam-style questions, three per level. They are written by me, are not real exam questions, and are not from any exam dump. Choose an answer first, then click to reveal it. Keep a tally: easy and medium should be nearly all right.</p>
+
+<h2><span class="lvl easy">Easy</span></h2>
+<div class="card"><p><strong>Q1.</strong> Which dataset is used to evaluate and tune the model during training?</p>
+<ol type="A"><li>Training dataset</li><li>Validation dataset</li><li>Test dataset</li><li>Production log</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> The validation dataset is used to evaluate and tune. The test dataset is kept apart and used once at the end.</p></details></div>
+
+<div class="card"><p><strong>Q2.</strong> Which part of the ML workflow usually takes the most effort?</p>
+<ol type="A"><li>Data preparation</li><li>Deployment</li><li>Choosing the framework</li><li>Writing the objectives</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Data preparation (acquisition, pre-processing and feature engineering) is by far the largest part of the effort.</p></details></div>
+
+<div class="card"><p><strong>Q3.</strong> Many people online each label a small part of a dataset. Which labelling approach is this?</p>
+<ol type="A"><li>Internal</li><li>AI-assisted</li><li>Outsourced to one vendor</li><li>Crowdsourced</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> Splitting labelling work across many online workers is crowdsourcing.</p></details></div>
+
+
+<h2><span class="lvl medium">Medium</span></h2>
+<div class="card"><p><strong>Q4.</strong> A team has only 500 records. What is a sensible way to train and evaluate?</p>
+<ol type="A"><li>Train and test on all 500 records.</li><li>Skip testing because there is too little data.</li><li>Use K-fold cross-validation on the training part, and still keep a separate test set.</li><li>Use the test set for tuning as well.</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Repeated splits such as K-fold get more out of little data. The holdout test set must still stay unseen.</p></details></div>
+
+<div class="card"><p><strong>Q5.</strong> A pre-processing script turns every date into the wrong format before training. Why does this matter for testers?</p>
+<ol type="A"><li>Each pre-processing step can damage good data, so the data pipeline itself must be tested.</li><li>It does not matter; the model will learn around it.</li><li>Only developers care about pre-processing.</li><li>Dates are never used in ML.</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Pre-processing is code too. Bugs there silently change the data the model learns from.</p></details></div>
+
+<div class="card"><p><strong>Q6.</strong> In a fraud dataset, 98% of records are "not fraud". What is the likely effect on the model?</p>
+<ol type="A"><li>None, if the dataset is large.</li><li>The model will be perfectly fair.</li><li>The model will always predict fraud.</li><li>The model may favour the majority class and do badly on the rare fraud cases.</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> Imbalanced data is a quality issue. A model can look accurate while missing almost all of the rare class.</p></details></div>
+
+
+<h2><span class="lvl hard">Hard</span></h2>
+<div class="card"><p><strong>Q7.</strong> Annotators from different countries disagree whether comments are "rude". Which cause of mislabelling is this?</p>
+<ol type="A"><li>Random error</li><li>Subjective labelling</li><li>Tool problems</li><li>Deliberate mislabelling</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> When the right label depends on opinion or culture, labels differ between people: subjective labelling.</p></details></div>
+
+<div class="card"><p><strong>Q8.</strong> Some test records were accidentally also used for training. What happens to the reported results?</p>
+<ol type="A"><li>They become too pessimistic.</li><li>Nothing changes.</li><li>They become too optimistic, and overfitting can stay hidden.</li><li>The model cannot be trained.</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> The model has already seen those records, so it scores better on them than it would on new data.</p></details></div>
+
+<div class="card"><p><strong>Q9.</strong> An attacker slipped crafted records into a public dataset used for training. Which effect of poor data quality does this lead to?</p>
+<ol type="A"><li>Reduced speed</li><li>Better accuracy</li><li>A more transparent model</li><li>A compromised model</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> Poor data can lead to reduced accuracy, a biased model or a compromised model. Deliberately planted data leads to a compromised model.</p></details></div>
+
+<nav class="pager"><a href="chapter-4.html">&larr; Chapter 4</a><a href="practice-ch5.html">Chapter 5 practice &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>

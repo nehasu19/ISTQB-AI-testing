@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 10 practice questions – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 10 practice questions at easy, medium and hard level, with answers and explanations.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch10.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 10 practice questions – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 10 practice questions at easy, medium and hard level, with answers and explanations."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch10.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-10.html">Chapter 10</a></header>
+<main>
+<p class="soon">Chapter 10 practice</p>
+<h1>Practice questions: Test environments for AI-based systems</h1>
+<p>Nine original exam-style questions, three per level. They are written by me, are not real exam questions, and are not from any exam dump. Choose an answer first, then click to reveal it. Keep a tally: easy and medium should be nearly all right.</p>
+
+<h2><span class="lvl easy">Easy</span></h2>
+<div class="card"><p><strong>Q1.</strong> Why are simulators used to test self-driving cars?</p>
+<ol type="A"><li>They are always cheaper than any test.</li><li>They replace all real-world testing.</li><li>They let you test dangerous scenarios safely.</li><li>They make the model more accurate.</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> A crash in a simulator hurts no one, so you can test what would be too risky on a real road.</p></details></div>
+
+<div class="card"><p><strong>Q2.</strong> Which is an example of a virtual test environment?</p>
+<ol type="A"><li>A robotics or driving simulator, such as MORSE or DRIVE Constellation</li><li>A spreadsheet</li><li>A bug tracker</li><li>A code editor</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Simulators like these model the world the AI system acts in.</p></details></div>
+
+<div class="card"><p><strong>Q3.</strong> Which benefit do virtual test environments give?</p>
+<ol type="A"><li>They need no setup.</li><li>Full observability and control, with repeatable scenarios</li><li>They guarantee the system is safe.</li><li>They remove the need for test data.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> You can see and control everything in a simulation and replay the same scenario again and again.</p></details></div>
+
+
+<h2><span class="lvl medium">Medium</span></h2>
+<div class="card"><p><strong>Q4.</strong> What must the test environment for a multi-agent system provide?</p>
+<ol type="A"><li>Only one user</li><li>No network</li><li>Only the system's own code</li><li>Other agents for the system to interact with</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> Multi-agent systems act together with other agents, so the environment must simulate them.</p></details></div>
+
+<div class="card"><p><strong>Q5.</strong> The special AI hardware for a product is not ready yet. How can a virtual environment help?</p>
+<ol type="A"><li>It can stand in for the missing hardware so testing can start.</li><li>It cannot help.</li><li>It makes the hardware arrive faster.</li><li>It removes the need for hardware.</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Simulated hardware lets testing begin before the real device exists.</p></details></div>
+
+<div class="card"><p><strong>Q6.</strong> How would you test a car's reaction to a deer on the road at night in fog?</p>
+<ol type="A"><li>Wait until it happens on a real road.</li><li>Skip it; it is too rare.</li><li>Simulate the rare, extreme scenario in a virtual environment.</li><li>Ask the driver to imagine it.</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Simulators make unusual and extreme situations testable on demand.</p></details></div>
+
+
+<h2><span class="lvl hard">Hard</span></h2>
+<div class="card"><p><strong>Q7.</strong> Which statement about simulator results is most accurate?</p>
+<ol type="A"><li>They prove the system works in the real world.</li><li>The simulator is never exactly like reality, so key results still need confirming in real conditions.</li><li>They are never useful.</li><li>They only work for games.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> Simulation is a model of reality. Gaps between them can hide or invent problems. (Background point, not quoted from the syllabus.)</p></details></div>
+
+<div class="card"><p><strong>Q8.</strong> What makes the test environment for a self-learning system special?</p>
+<ol type="A"><li>Nothing; it is like any other.</li><li>It must never be reset.</li><li>It must use production data only.</li><li>It must let you control and reset what the system learns from, so tests are repeatable.</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> A system that learns changes during testing, so the environment must let you return to a known state.</p></details></div>
+
+<div class="card"><p><strong>Q9.</strong> A system processes huge volumes of data. What does that mean for the test environment?</p>
+<ol type="A"><li>It must be able to store and process big data, not just a small sample.</li><li>Small samples are always enough.</li><li>Big data cannot be tested.</li><li>It only affects production.</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Big data is one reason AI test environments differ: the environment must handle realistic volumes.</p></details></div>
+
+<nav class="pager"><a href="chapter-10.html">&larr; Chapter 10</a><a href="practice-ch11.html">Chapter 11 practice &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>

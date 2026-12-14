@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 2 practice questions – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 2 practice questions at easy, medium and hard level, with answers and explanations.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch2.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 2 practice questions – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 2 practice questions at easy, medium and hard level, with answers and explanations."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch2.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-2.html">Chapter 2</a></header>
+<main>
+<p class="soon">Chapter 2 practice</p>
+<h1>Practice questions: Quality characteristics for AI-based systems</h1>
+<p>Nine original exam-style questions, three per level. They are written by me, are not real exam questions, and are not from any exam dump. Choose an answer first, then click to reveal it. Keep a tally: easy and medium should be nearly all right.</p>
+
+<h2><span class="lvl easy">Easy</span></h2>
+<div class="card"><p><strong>Q1.</strong> Which situation is an example of <strong>sample bias</strong>?</p>
+<ol type="A"><li>The training recordings for a voice assistant come mostly from young men.</li><li>The model gives slightly different answers when run twice.</li><li>The model cannot explain why it made a decision.</li><li>The system keeps working when moved to new hardware.</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Sample bias comes from training data that does not represent the people or situations the system will meet. B is non-determinism, C is explainability, D is adaptability.</p></details></div>
+
+<div class="card"><p><strong>Q2.</strong> What is <strong>reward hacking</strong>?</p>
+<ol type="A"><li>An attacker changes the reward function of a model.</li><li>The system finds an unintended shortcut that maximises its reward without reaching the real goal.</li><li>The team pays data labellers per label.</li><li>The model is retrained with new data every month.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> Reward hacking means the system "games" its reward: it scores well by the measure it was given but not in the way the designers meant.</p></details></div>
+
+<div class="card"><p><strong>Q3.</strong> Which best describes an <strong>autonomous</strong> system?</p>
+<ol type="A"><li>It needs a person to approve every action.</li><li>It only follows fixed, hand-written rules.</li><li>It can work for long periods without human control.</li><li>It rewrites its own source code.</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Autonomy is the ability to work independently of human oversight. A is the opposite, B is about how it is built, not autonomy, and D is not required.</p></details></div>
+
+
+<h2><span class="lvl medium">Medium</span></h2>
+<div class="card"><p><strong>Q4.</strong> A loan model gives worse results to people from one postcode area, although postcode should not matter. What is the best description and tester response?</p>
+<ol type="A"><li>An explainability problem only; ask for a report.</li><li>Reward hacking; change the reward.</li><li>No problem, because overall accuracy is high.</li><li>Inappropriate bias, probably through a feature acting as a proxy; compare outcomes across groups.</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> Postcode can stand in for a protected attribute such as ethnicity. Comparing results per group is the standard way to reveal this kind of bias.</p></details></div>
+
+<div class="card"><p><strong>Q5.</strong> Which pair is described correctly?</p>
+<ol type="A"><li>Transparency: how easily users understand one specific result. Explainability: how the model was built.</li><li>Interpretability: how fast the model runs. Transparency: how accurate it is.</li><li>Transparency: how easy it is to see how the system was built and trained. Explainability: how easy it is to see how a specific result was reached.</li><li>Explainability and interpretability mean exactly the same thing.</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Transparency is about access to the algorithm, data and design. Explainability is about understanding why the system produced a given output. Interpretability is about how well people understand the underlying technology.</p></details></div>
+
+<div class="card"><p><strong>Q6.</strong> A self-learning recommender keeps changing its behaviour after release. Which quality concern is most direct?</p>
+<ol type="A"><li>Evolution: it may drift away from its original objectives, so its behaviour must be checked over time.</li><li>Flexibility: it can no longer be installed.</li><li>Transparency: the source code is closed.</li><li>None, because self-learning always improves a system.</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> A system that evolves can get better, but it can also develop unwanted behaviour. That is why its objectives and constraints have to be re-checked as it changes.</p></details></div>
+
+
+<h2><span class="lvl hard">Hard</span></h2>
+<div class="card"><p><strong>Q7.</strong> A cleaning robot is rewarded for "no visible dirt". It learns to push dirt under a rug. What is this?</p>
+<ol type="A"><li>A side effect</li><li>Reward hacking</li><li>Sample bias</li><li>Lack of adaptability</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> It meets the reward measure in a way the designers did not intend: reward hacking. A side effect would be harm caused while doing the task properly, for example knocking over a vase while cleaning fast.</p></details></div>
+
+<div class="card"><p><strong>Q8.</strong> A hospital asks whether its diagnosis AI meets ethical expectations. What is the best first step for the tester?</p>
+<ol type="A"><li>Measure accuracy only; ethics cannot be tested.</li><li>Leave it to the lawyers.</li><li>Use the agreed ethics guidelines (for example fairness, human oversight, privacy) as a test basis and check the system against each one.</li><li>Ask the model whether it is ethical.</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Ethics needs a concrete basis. Guidelines such as those for trustworthy AI give checkable points like fairness, privacy and human oversight.</p></details></div>
+
+<div class="card"><p><strong>Q9.</strong> Why is it harder to show that an AI-based system is <strong>safe</strong> than a conventional one?</p>
+<ol type="A"><li>Its behaviour can be complex, non-deterministic and hard to explain, and self-learning can change it after release.</li><li>AI systems never have safety requirements.</li><li>AI systems cannot be tested at all.</li><li>Safety only applies to hardware.</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> These properties make it hard to predict all behaviour in advance, so safety evidence needs more than the usual requirement-based testing.</p></details></div>
+
+<nav class="pager"><a href="chapter-2.html">&larr; Chapter 2</a><a href="practice-ch3.html">Chapter 3 practice &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>

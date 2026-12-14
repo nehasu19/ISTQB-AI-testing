@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 7 practice questions – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 7 practice questions at easy, medium and hard level, with answers and explanations.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch7.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 7 practice questions – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 7 practice questions at easy, medium and hard level, with answers and explanations."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch7.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-7.html">Chapter 7</a></header>
+<main>
+<p class="soon">Chapter 7 practice</p>
+<h1>Practice questions: Testing AI-based systems overview</h1>
+<p>Nine original exam-style questions, three per level. They are written by me, are not real exam questions, and are not from any exam dump. Choose an answer first, then click to reveal it. Keep a tally: easy and medium should be nearly all right.</p>
+
+<h2><span class="lvl easy">Easy</span></h2>
+<div class="card"><p><strong>Q1.</strong> Which is a test level that is new for AI-based systems?</p>
+<ol type="A"><li>Unit testing</li><li>Input data testing</li><li>Acceptance testing</li><li>System testing</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> AI adds input data testing (including the data pipeline) and ML model testing to the usual levels.</p></details></div>
+
+<div class="card"><p><strong>Q2.</strong> What is <strong>automation bias</strong>?</p>
+<ol type="A"><li>A bias in the training data</li><li>Testers preferring automated tests</li><li>People trusting the system's advice too much or no longer checking it</li><li>A model favouring one class</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Automation bias is a human problem: people over-accept what the system says.</p></details></div>
+
+<div class="card"><p><strong>Q3.</strong> What is <strong>concept drift</strong>?</p>
+<ol type="A"><li>The link between inputs and the right outputs changes over time, so the model gets worse.</li><li>The model's code changes.</li><li>The test team changes.</li><li>The model gets faster over time.</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> The world changes, but the model still reflects the old data.</p></details></div>
+
+
+<h2><span class="lvl medium">Medium</span></h2>
+<div class="card"><p><strong>Q4.</strong> The team uses an AI model through a cloud service. Where does testing focus?</p>
+<ol type="A"><li>Unit testing the model's internals</li><li>Nothing; the vendor tested it.</li><li>Only acceptance testing</li><li>API testing during component integration testing</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> You cannot see inside an AI service, but you can test how your system calls it and handles its answers.</p></details></div>
+
+<div class="card"><p><strong>Q5.</strong> A requirement says "the tool must read X-rays as well as a doctor". What is the main problem for testers?</p>
+<ol type="A"><li>It is too technical.</li><li>It is vague: there is no measurable target, which leads to a test oracle problem.</li><li>It is too short.</li><li>Doctors cannot be part of testing.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> "As good as a human" needs measurable criteria, for example a metric and a value on a defined dataset.</p></details></div>
+
+<div class="card"><p><strong>Q6.</strong> Training data and test data go through the same pre-processing code. What is the risk?</p>
+<ol type="A"><li>None; it saves time.</li><li>The test data becomes too large.</li><li>A defect in that code affects both in the same way, so the tests may not reveal it.</li><li>The model cannot be deployed.</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Shared code can mask defects because the test data is "wrong" in exactly the same way as the training data.</p></details></div>
+
+
+<h2><span class="lvl hard">Hard</span></h2>
+<div class="card"><p><strong>Q7.</strong> Monitoring shows concept drift and the model was retrained. Which testing follows?</p>
+<ol type="A"><li>Confirmation and regression testing, and possibly A/B testing against the old model</li><li>No testing; retraining fixes everything.</li><li>Only a code review</li><li>Only performance testing</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Check the new model fixes the drop, check nothing else broke, and compare it with the old model if possible.</p></details></div>
+
+<div class="card"><p><strong>Q8.</strong> A fraud-detection project lists data poisoning and bias as top risks. Which test approach fits best?</p>
+<ol type="A"><li>Only unit tests of the user interface</li><li>Wait for production complaints.</li><li>Only measure accuracy once.</li><li>Base the approach on the risk analysis: exploratory data analysis of the training data, data pipeline tests and expert reviews</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> The test approach follows from the risks. EDA, pipeline testing and reviews address data-related risks directly.</p></details></div>
+
+<div class="card"><p><strong>Q9.</strong> Which documentation helps testers most to derive tests for an ML component?</p>
+<ol type="A"><li>The marketing brochure</li><li>Details of the datasets, intended use, and the expected performance metrics</li><li>The team's holiday plan</li><li>The licence of the framework only</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> Documentation about data, usage, design and performance gives testers a test basis where specs are often vague.</p></details></div>
+
+<nav class="pager"><a href="chapter-7.html">&larr; Chapter 7</a><a href="practice-ch8.html">Chapter 8 practice &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>

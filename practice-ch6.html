@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6 practice questions – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 6 practice questions at easy, medium and hard level, with answers and explanations.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch6.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 6 practice questions – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 6 practice questions at easy, medium and hard level, with answers and explanations."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch6.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-6.html">Chapter 6</a></header>
+<main>
+<p class="soon">Chapter 6 practice</p>
+<h1>Practice questions: Neural networks and testing</h1>
+<p>Nine original exam-style questions, three per level. They are written by me, are not real exam questions, and are not from any exam dump. Choose an answer first, then click to reveal it. Keep a tally: easy and medium should be nearly all right.</p>
+
+<h2><span class="lvl easy">Easy</span></h2>
+<div class="card"><p><strong>Q1.</strong> What is a <strong>perceptron</strong>?</p>
+<ol type="A"><li>A network with many hidden layers</li><li>A neural network with a single neuron</li><li>A coverage measure</li><li>A type of training data</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> The perceptron is the simplest neural network: one neuron.</p></details></div>
+
+<div class="card"><p><strong>Q2.</strong> Which layers does a deep neural network have?</p>
+<ol type="A"><li>Input, hidden and output layers</li><li>Only an output layer</li><li>Only hidden layers</li><li>Code, data and test layers</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> A DNN has an input layer, one or more hidden layers and an output layer.</p></details></div>
+
+<div class="card"><p><strong>Q3.</strong> Why does statement coverage tell you little about a neural network?</p>
+<ol type="A"><li>Neural networks have no code.</li><li>Statement coverage is illegal for AI.</li><li>Neural networks run faster than other code.</li><li>The same code runs for every input; what differs is the values flowing through it.</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> The behaviour sits in the weights and activations, not in different code paths.</p></details></div>
+
+
+<h2><span class="lvl medium">Medium</span></h2>
+<div class="card"><p><strong>Q4.</strong> What does <strong>neuron coverage</strong> measure?</p>
+<ol type="A"><li>How many lines of code were run</li><li>How many training examples were labelled</li><li>The share of neurons that were activated (value above zero) by the tests</li><li>How long training took</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Neuron coverage counts activated neurons divided by all neurons.</p></details></div>
+
+<div class="card"><p><strong>Q5.</strong> During training, what is adjusted to reduce the error?</p>
+<ol type="A"><li>The connection weights (and biases), using the error fed back through the network</li><li>The number of input features</li><li>The test dataset</li><li>The source code of the framework</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Training feeds the output error back through the network and changes the weights step by step.</p></details></div>
+
+<div class="card"><p><strong>Q6.</strong> Which neural network coverage measure is most like MC/DC?</p>
+<ol type="A"><li>Neuron coverage</li><li>Threshold coverage</li><li>Value-change coverage</li><li>Sign-sign coverage</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> Sign-sign coverage checks that a change of sign in one neuron on its own changes the sign of a neuron in the next layer, much like MC/DC for conditions.</p></details></div>
+
+
+<h2><span class="lvl hard">Hard</span></h2>
+<div class="card"><p><strong>Q7.</strong> Your tests reach 100% neuron coverage. What can you conclude?</p>
+<ol type="A"><li>The model is correct.</li><li>Very little: high neuron coverage is easy to reach and does not show the model is right.</li><li>No further testing is needed.</li><li>The model is free of bias.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> Neuron coverage can be reached with few tests. These measures are still a research topic and are weak evidence on their own.</p></details></div>
+
+<div class="card"><p><strong>Q8.</strong> What does <strong>sign-change coverage</strong> require?</p>
+<ol type="A"><li>Each neuron is activated at least once.</li><li>Each neuron exceeds a fixed threshold.</li><li>Each neuron shows both a positive and a negative activation value across the tests.</li><li>Each weight is changed during training.</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Sign-change coverage asks for both signs per neuron. Threshold coverage (B) and neuron coverage (A) are different measures.</p></details></div>
+
+<div class="card"><p><strong>Q9.</strong> What is a neuron's activation value calculated from?</p>
+<ol type="A"><li>The activations of the previous layer, the connection weights and the neuron's bias</li><li>Only the input data</li><li>The number of layers</li><li>The labels in the test data</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Each neuron combines the previous layer's values using the weights, adds its bias and applies an activation function.</p></details></div>
+
+<nav class="pager"><a href="chapter-6.html">&larr; Chapter 6</a><a href="practice-ch7.html">Chapter 7 practice &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 3 practice questions – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 3 practice questions at easy, medium and hard level, with answers and explanations.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch3.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 3 practice questions – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 3 practice questions at easy, medium and hard level, with answers and explanations."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch3.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-3.html">Chapter 3</a></header>
+<main>
+<p class="soon">Chapter 3 practice</p>
+<h1>Practice questions: Machine learning (ML) – overview</h1>
+<p>Nine original exam-style questions, three per level. They are written by me, are not real exam questions, and are not from any exam dump. Choose an answer first, then click to reveal it. Keep a tally: easy and medium should be nearly all right.</p>
+
+<h2><span class="lvl easy">Easy</span></h2>
+<div class="card"><p><strong>Q1.</strong> What does <strong>supervised learning</strong> need?</p>
+<ol type="A"><li>No data at all</li><li>Labelled training data</li><li>A reward signal from an environment</li><li>Only unlabelled data</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> In supervised learning every training example comes with the right answer (the label). C describes reinforcement learning, D unsupervised learning.</p></details></div>
+
+<div class="card"><p><strong>Q2.</strong> A shop wants to sort its customers into groups with similar habits. There are no labels. Which kind of ML fits?</p>
+<ol type="A"><li>Regression</li><li>Classification</li><li>Reinforcement learning</li><li>Clustering</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> Grouping similar items without labels is clustering, a form of unsupervised learning.</p></details></div>
+
+<div class="card"><p><strong>Q3.</strong> In the ML workflow, what happens after the model is tuned and before it is deployed?</p>
+<ol type="A"><li>The model is tested on an independent test dataset.</li><li>The objectives are agreed.</li><li>The framework is chosen.</li><li>The model is monitored in production.</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Testing with independent data comes right before deployment. B and C happen at the start, D after deployment.</p></details></div>
+
+
+<h2><span class="lvl medium">Medium</span></h2>
+<div class="card"><p><strong>Q4.</strong> A model predicts the price of a flat from its size and location. Which form of ML is this?</p>
+<ol type="A"><li>Clustering</li><li>Association</li><li>Regression (supervised)</li><li>Reinforcement learning</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> The output is a number, and past sales give the right answers, so this is supervised regression.</p></details></div>
+
+<div class="card"><p><strong>Q5.</strong> A model scores 99% on training data but 70% on new data. What is most likely, and what helps?</p>
+<ol type="A"><li>Underfitting; use a simpler model.</li><li>Overfitting; use more training data or a simpler model.</li><li>Concept drift; retrain every day.</li><li>Nothing is wrong; 70% is fine.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> A big gap between training and new data is the classic sign of overfitting. More data or a less complex model reduce it.</p></details></div>
+
+<div class="card"><p><strong>Q6.</strong> A robot learns to walk by trying moves and getting points when it stays upright. Which form of ML is this?</p>
+<ol type="A"><li>Supervised learning</li><li>Clustering</li><li>Association</li><li>Reinforcement learning</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> Learning by trial and error with rewards from an environment is reinforcement learning.</p></details></div>
+
+
+<h2><span class="lvl hard">Hard</span></h2>
+<div class="card"><p><strong>Q7.</strong> A supermarket wants to find which products are often bought together, from past receipts with no labels. Which form of ML should it choose?</p>
+<ol type="A"><li>Association (unsupervised)</li><li>Classification (supervised)</li><li>Regression (supervised)</li><li>Reinforcement learning</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> "What goes together" without labels is association. Classification and regression need labelled answers.</p></details></div>
+
+<div class="card"><p><strong>Q8.</strong> A bank must explain each credit decision to a regulator. Which factor should weigh most when it picks an ML algorithm?</p>
+<ol type="A"><li>The newest algorithm available</li><li>The algorithm with the most parameters</li><li>Required quality characteristics such as explainability, so a more interpretable algorithm may be better</li><li>Whatever the framework uses by default</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Algorithm choice depends on several factors, including the required functionality and quality characteristics. A strong need to explain decisions favours more interpretable models.</p></details></div>
+
+<div class="card"><p><strong>Q9.</strong> A model does badly on both training and test data. Its input features have little to do with the output. What is going on, and what would you suggest?</p>
+<ol type="A"><li>Overfitting; remove training data.</li><li>Underfitting; find features that really relate to the output, or use a more suitable model.</li><li>Data poisoning; delete the model.</li><li>The test data is wrong; change it until the score is good.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> Bad on both is underfitting. Features with no real link to the output are one of its typical causes.</p></details></div>
+
+<nav class="pager"><a href="chapter-3.html">&larr; Chapter 3</a><a href="practice-ch4.html">Chapter 4 practice &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>

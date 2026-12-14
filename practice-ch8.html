@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 8 practice questions – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 8 practice questions at easy, medium and hard level, with answers and explanations.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch8.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 8 practice questions – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 8 practice questions at easy, medium and hard level, with answers and explanations."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/practice-ch8.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-8.html">Chapter 8</a></header>
+<main>
+<p class="soon">Chapter 8 practice</p>
+<h1>Practice questions: Testing AI-specific quality characteristics</h1>
+<p>Nine original exam-style questions, three per level. They are written by me, are not real exam questions, and are not from any exam dump. Choose an answer first, then click to reveal it. Keep a tally: easy and medium should be nearly all right.</p>
+
+<h2><span class="lvl easy">Easy</span></h2>
+<div class="card"><p><strong>Q1.</strong> When testing an autonomous system, what is a key question?</p>
+<ol type="A"><li>Does it hand control back to a human when it should, and not when it shouldn't?</li><li>Does it have a nice logo?</li><li>Is the source code short?</li><li>Was it trained on GPUs?</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Autonomy testing checks the conditions for handing over and for staying in control.</p></details></div>
+
+<div class="card"><p><strong>Q2.</strong> What is LIME mainly used for?</p>
+<ol type="A"><li>Measuring speed</li><li>Labelling data</li><li>Explaining which inputs most influenced a result</li><li>Encrypting the model</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> LIME changes inputs slightly and watches the output, to show which features mattered: an explainability method.</p></details></div>
+
+<div class="card"><p><strong>Q3.</strong> How should you test a probabilistic (non-deterministic) system?</p>
+<ol type="A"><li>Run each test once and expect an exact result.</li><li>Use tolerances and repeat tests to look at the spread of results.</li><li>Skip testing.</li><li>Only review the code.</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> Exact expected results do not work when outputs vary. Tolerances and repeated runs do.</p></details></div>
+
+
+<h2><span class="lvl medium">Medium</span></h2>
+<div class="card"><p><strong>Q4.</strong> How can you test for <strong>sample bias</strong>?</p>
+<ol type="A"><li>Measure response time.</li><li>Check the user interface.</li><li>Ask the model.</li><li>Review where the training data came from and how it was pre-processed.</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> Sample bias comes from unrepresentative data, so look at the data source and pre-processing.</p></details></div>
+
+<div class="card"><p><strong>Q5.</strong> Which challenge is special to testing <strong>self-learning</strong> systems?</p>
+<ol type="A"><li>The tests themselves may change the system's behaviour.</li><li>They cannot be started.</li><li>They never change.</li><li>They have no requirements.</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> Because the system learns from what it sees, test inputs can become training inputs.</p></details></div>
+
+<div class="card"><p><strong>Q6.</strong> How is <strong>interpretability</strong> usually assessed?</p>
+<ol type="A"><li>By code coverage</li><li>By load testing</li><li>By asking users or stakeholders, for example with surveys, whether they understand it</li><li>By measuring accuracy</li></ol>
+<details><summary>Answer</summary><p><strong>C.</strong> Interpretability is about human understanding, so people have to be asked.</p></details></div>
+
+
+<h2><span class="lvl hard">Hard</span></h2>
+<div class="card"><p><strong>Q7.</strong> A car's self-driving mode should hand over to the driver when visibility drops too far. Which technique helps design these tests?</p>
+<ol type="A"><li>Statement coverage</li><li>Boundary value analysis on the environment conditions, such as visibility</li><li>Random clicking</li><li>Only reviewing the user manual</li></ol>
+<details><summary>Answer</summary><p><strong>B.</strong> The handover depends on a limit in the environment, so test just inside, at and just outside that limit.</p></details></div>
+
+<div class="card"><p><strong>Q8.</strong> Which is the best acceptance criterion for fairness in a speech assistant?</p>
+<ol type="A"><li>"The assistant must be fair."</li><li>"Users should like it."</li><li>"It must be 100% accurate."</li><li>"The word error rate for each accent group is within 2 points of the overall rate on the agreed test set."</li></ol>
+<details><summary>Answer</summary><p><strong>D.</strong> Good acceptance criteria are measurable and tied to the risk. D names a metric, groups, a limit and a dataset.</p></details></div>
+
+<div class="card"><p><strong>Q9.</strong> A complex recommender has no clear expected results. What helps with the test oracle problem?</p>
+<ol type="A"><li>Metamorphic, back-to-back or A/B testing, plus tolerances and expert review</li><li>Writing exact expected outputs for every user</li><li>Stopping testing</li><li>Using only unit tests</li></ol>
+<details><summary>Answer</summary><p><strong>A.</strong> These techniques give a way to judge outputs without knowing the exact right answer in advance.</p></details></div>
+
+<nav class="pager"><a href="chapter-8.html">&larr; Chapter 8</a><a href="practice-ch9.html">Chapter 9 practice &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>
