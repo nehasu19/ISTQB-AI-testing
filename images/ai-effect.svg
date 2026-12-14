@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-label="The AI effect: what counts as AI keeps moving. A timeline. 1950s: the idea of AI is born, machines that imitate intelligent human behaviour. 1970s and 80s: expert systems store human expertise as rules. Then they were called AI; now they are seen as just rules. 1997: Deep Blue beats chess champion Garry Kasparov. Then it was called AI; now many see it as just brute-force search, because it did not learn from data. Today: machine learning that learns from data is called AI. Tomorrow: will it still be? Because perception changes, the definition of AI changes too. Today's definition, from an ISO/IEC standard, in short: a system's ability to acquire, process and apply knowledge and skills.">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d1e33"/></marker></defs>
+  <rect width="960" height="470" rx="12" fill="#f7f9fa"/>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle">
+    <text x="480" y="40" font-size="22" font-weight="800" fill="#1d1e33">The AI effect: what counts as “AI” keeps moving</text>
+    <text x="480" y="64" font-size="14" fill="#555">Once something becomes normal, people stop calling it AI.</text>
+
+    <!-- timeline -->
+    <line x1="40" y1="200" x2="915" y2="200" stroke="#1d1e33" stroke-width="3" marker-end="url(#ar)"/>
+
+    <!-- 1950s -->
+    <circle cx="130" cy="200" r="11" fill="#5624d0"/>
+    <text x="130" y="232" font-size="16" font-weight="800" fill="#1d1e33">1950s</text>
+    <rect x="35" y="88" width="190" height="84" rx="10" fill="#fff" stroke="#d1d7dc"/>
+    <text x="130" y="114" font-size="14" font-weight="700" fill="#5624d0">The idea is born</text>
+    <text x="130" y="136" font-size="13" fill="#1d1e33">machines that imitate</text>
+    <text x="130" y="154" font-size="13" fill="#1d1e33">intelligent behaviour</text>
+
+    <!-- 1970s-80s expert systems -->
+    <circle cx="350" cy="200" r="11" fill="#5624d0"/>
+    <text x="350" y="232" font-size="16" font-weight="800" fill="#1d1e33">1970s–80s</text>
+    <rect x="255" y="88" width="190" height="84" rx="10" fill="#fff" stroke="#d1d7dc"/>
+    <text x="350" y="114" font-size="14" font-weight="700" fill="#5624d0">Expert systems</text>
+    <text x="350" y="136" font-size="13" fill="#1d1e33">human expertise</text>
+    <text x="350" y="154" font-size="13" fill="#1d1e33">stored as rules</text>
+    <rect x="265" y="250" width="170" height="30" rx="15" fill="#e8e800"/>
+    <text x="350" y="270" font-size="13" font-weight="700" fill="#1d1e33">Then: “That’s AI!”</text>
+    <rect x="265" y="290" width="170" height="30" rx="15" fill="#e5e7eb"/>
+    <text x="350" y="310" font-size="13" font-weight="700" fill="#555">Now: “just rules”</text>
+
+    <!-- 1997 Deep Blue -->
+    <circle cx="570" cy="200" r="11" fill="#5624d0"/>
+    <text x="570" y="232" font-size="16" font-weight="800" fill="#1d1e33">1997</text>
+    <rect x="475" y="88" width="190" height="84" rx="10" fill="#fff" stroke="#d1d7dc"/>
+    <text x="570" y="114" font-size="14" font-weight="700" fill="#5624d0">Deep Blue</text>
+    <text x="570" y="136" font-size="13" fill="#1d1e33">beats chess champion</text>
+    <text x="570" y="154" font-size="13" fill="#1d1e33">Garry Kasparov</text>
+    <rect x="485" y="250" width="170" height="30" rx="15" fill="#e8e800"/>
+    <text x="570" y="270" font-size="13" font-weight="700" fill="#1d1e33">Then: “That’s AI!”</text>
+    <rect x="465" y="290" width="210" height="30" rx="15" fill="#e5e7eb"/>
+    <text x="570" y="310" font-size="13" font-weight="700" fill="#555">Now: “just brute force”</text>
+    <text x="570" y="338" font-size="12" fill="#555">it did not learn from data</text>
+
+    <!-- Today -->
+    <circle cx="790" cy="200" r="11" fill="#e8481c"/>
+    <text x="790" y="232" font-size="16" font-weight="800" fill="#1d1e33">Today</text>
+    <rect x="695" y="88" width="190" height="84" rx="10" fill="#fff" stroke="#d1d7dc"/>
+    <text x="790" y="114" font-size="14" font-weight="700" fill="#5624d0">Machine learning</text>
+    <text x="790" y="136" font-size="13" fill="#1d1e33">learns from data,</text>
+    <text x="790" y="154" font-size="13" fill="#1d1e33">e.g. chatbots</text>
+    <rect x="705" y="250" width="170" height="30" rx="15" fill="#e8e800"/>
+    <text x="790" y="270" font-size="13" font-weight="700" fill="#1d1e33">Now: “That’s AI!”</text>
+    <rect x="705" y="290" width="170" height="30" rx="15" fill="#fff" stroke="#e8481c" stroke-dasharray="5 4"/>
+    <text x="790" y="310" font-size="13" font-weight="700" fill="#e8481c">Tomorrow: ?</text>
+
+    <!-- definition band -->
+    <rect x="35" y="366" width="890" height="80" rx="10" fill="#1d1e33"/>
+    <text x="480" y="396" font-size="14" font-weight="800" fill="#e8e800">PERCEPTION CHANGES → THE DEFINITION CHANGES</text>
+    <text x="480" y="424" font-size="15" fill="#fff">Today’s definition (ISO/IEC standard, in short): a system’s ability to <tspan font-weight="800">acquire, process and apply knowledge and skills</tspan></text>
+  </g>
+</svg>
