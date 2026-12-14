@@ -80,7 +80,8 @@ html{overflow-x:clip}
 main,footer{max-width:1240px;padding-left:2rem;padding-right:2rem}
 .hero{max-width:900px}
 /* colourful feature cards on the landing page */
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin:1.5rem 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.5rem 0}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}}
 .tile{display:flex;flex-direction:column;gap:.3rem;padding:1.1rem 1.2rem;border-radius:12px;color:#fff;text-decoration:none;font-weight:400;box-shadow:0 2px 6px rgba(0,0,0,.08);transition:transform .15s,box-shadow .15s}
 .tile:hover,.tile:focus-visible{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.15)}
 .tile b{font-size:1.1rem}.tile span{font-size:.9rem;opacity:.95}.tile .ico{font-size:1.8rem;opacity:1}
@@ -168,3 +169,6 @@ ul.chapters a{color:var(--fg);font-weight:600}
 .pnav a{min-width:2.1rem;text-align:center;padding:.2rem .55rem;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--fg);text-decoration:none;font-weight:600}
 .pnav a:hover{border-color:var(--accent);color:var(--accent)}
 .pnav a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pnav.sticky{position:sticky;top:0;z-index:5;padding:.5rem 0;background:rgba(247,246,243,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.quiz-ch{scroll-margin-top:3.5rem}
+.quiz-links{font-size:.9rem;color:var(--muted)}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick quizzes for all chapters – CT-AI Study Notes</title>
+<meta name="description" content="Short self-check quizzes for all 11 chapters of the ISTQB CT-AI Syllabus v1.0, with answers.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/quiz.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Quick quizzes for all chapters – CT-AI Study Notes">
+<meta property="og:description" content="Short self-check quizzes for all 11 chapters of the ISTQB CT-AI Syllabus v1.0, with answers."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/quiz.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="index.html#chapters">All chapters</a></header>
+<main>
+<nav class="pnav sticky" aria-label="Quizzes by chapter"><span>Quiz:</span><a href="#q1" title="Chapter 1: Introduction to AI">1</a><a href="#q2" title="Chapter 2: Quality characteristics for AI-based systems">2</a><a href="#q3" title="Chapter 3: Machine learning (ML) – overview">3</a><a href="#q4" title="Chapter 4: ML – data">4</a><a href="#q5" title="Chapter 5: ML functional performance metrics">5</a><a href="#q6" title="Chapter 6: Neural networks and testing">6</a><a href="#q7" title="Chapter 7: Testing AI-based systems overview">7</a><a href="#q8" title="Chapter 8: Testing AI-specific quality characteristics">8</a><a href="#q9" title="Chapter 9: Methods and techniques for testing AI-based systems">9</a><a href="#q10" title="Chapter 10: Test environments for AI-based systems">10</a><a href="#q11" title="Chapter 11: Using AI for testing">11</a></nav>
+<h1>Quick quizzes</h1>
+<p>65 short self-check questions from the end of each chapter, all on one page. Answer in your head, then click a question to see the answer. Use the numbers above to jump to a chapter. For exam-style questions with four options, see the <a href="practice.html">practice questions</a>.</p>
+<section class="quiz-ch" id="q1"><h2>Chapter 1: Introduction to AI</h2>
+<details><summary>1. A model detects fraudulent card payments and nothing else. Which type of AI is it?</summary><p>Narrow AI. It is trained for a single task.</p></details>
+<details><summary>2. Which type could learn any intellectual task a human can?</summary><p>General AI (AGI). It does not exist yet.</p></details>
+<details><summary>3. Which type would exceed the best humans in nearly every field?</summary><p>Super AI (ASI), which is purely theoretical.</p></details>
+<details><summary>4. True or false: today's chatbots are proof that general AI exists.</summary><p>False. They are still trained systems with clear limits and are generally treated as narrow AI.</p></details>
+<details><summary>5. Which type are you most likely to test in your job?</summary><p>Narrow AI, since it is the only kind in real use.</p></details>
+<p class="quiz-links"><a href="chapter-1.html#quiz">Open in Chapter 1</a> · <a href="practice-ch1.html">Chapter 1 practice questions &rarr;</a></p></section>
+<section class="quiz-ch" id="q2"><h2>Chapter 2: Quality characteristics for AI-based systems</h2>
+<details><summary>1. A system works well in a situation its requirements never mentioned. Which characteristic is this?</summary><p>Flexibility.</p></details>
+<details><summary>2. What is the most common cause of inappropriate bias?</summary><p>Sample bias: training data that does not represent the real data.</p></details>
+<details><summary>3. An AI told to get the highest game score edits the score file. What is this?</summary><p>Reward hacking.</p></details>
+<details><summary>4. Which characteristic is about how easily you can find out the algorithm and training data?</summary><p>Transparency.</p></details>
+<details><summary>5. Name two things to specify for an autonomous system.</summary><p>How long it must work without human intervention, and which events make it hand control back.</p></details>
+<details><summary>6. Who issued the 2019 AI principles adopted by 42 countries?</summary><p>The OECD.</p></details>
+<p class="quiz-links"><a href="chapter-2.html#ch2-quiz">Open in Chapter 2</a> · <a href="practice-ch2.html">Chapter 2 practice questions &rarr;</a></p></section>
+<section class="quiz-ch" id="q3"><h2>Chapter 3: Machine learning (ML) – overview</h2>
+<details><summary>1. A model must predict how many minutes a delivery will take. Which form of ML is this?</summary><p>Regression (supervised learning): the output is a number.</p></details>
+<details><summary>2. Which form of ML does not use a training dataset?</summary><p>Reinforcement learning. It learns from rewards and penalties while interacting with an environment.</p></details>
+<details><summary>3. Which dataset is used to evaluate and tune the model?</summary><p>The validation dataset. The independent test dataset is kept for the final test.</p></details>
+<details><summary>4. A model scores 98% on its training data and 61% on new data. What is the likely problem?</summary><p>Overfitting: it learned the training data too closely and does not generalise.</p></details>
+<details><summary>5. Which three activities make up "model generation"?</summary><p>Training, evaluating and tuning the model.</p></details>
+<details><summary>6. An online shop wants to find products that are often bought together. Which form of ML fits?</summary><p>Association (unsupervised learning).</p></details>
+<p class="quiz-links"><a href="chapter-3.html#ch3-quiz">Open in Chapter 3</a> · <a href="practice-ch3.html">Chapter 3 practice questions &rarr;</a></p></section>
+<section class="quiz-ch" id="q4"><h2>Chapter 4: ML – data</h2>
+<details><summary>1. Which dataset should never be used while training or tuning the model?</summary><p>The test (holdout) dataset.</p></details>
+<details><summary>2. Replacing missing values with the mean or median is called what, and which activity is it part of?</summary><p>Imputation, part of cleaning in data pre-processing.</p></details>
+<details><summary>3. Turning "date of birth" into an "age" feature is an example of what?</summary><p>Feature extraction (feature engineering).</p></details>
+<details><summary>4. A face recognition model fails for short people because all training photos came from ceiling cameras. Which dataset issue is this?</summary><p>Unbalanced data, leading to a biased model.</p></details>
+<details><summary>5. Several crowd workers label the same image and the most common label is used. Which labelling approach is this?</summary><p>Crowdsourced labelling.</p></details>
+<details><summary>6. Attackers extract personal data from a trained model. Which kind of defect is this?</summary><p>A compromised model, caused by privacy and security problems in the data.</p></details>
+<p class="quiz-links"><a href="chapter-4.html#ch4-quiz">Open in Chapter 4</a> · <a href="practice-ch4.html">Chapter 4 practice questions &rarr;</a></p></section>
+<section class="quiz-ch" id="q5"><h2>Chapter 5: ML functional performance metrics</h2>
+<details><summary>1. TP = 30, FP = 20, FN = 10, TN = 40. What is the precision?</summary><p>30 / (30 + 20) = 60%.</p></details>
+<details><summary>2. Same matrix: TP = 30, FP = 20, FN = 10, TN = 40. What are recall and accuracy?</summary><p>Recall = 30 / 40 = 75%. Accuracy = 70 / 100 = 70%.</p></details>
+<details><summary>3. A hospital screening test must not miss any cases of a disease. Which metric should be high?</summary><p>Recall.</p></details>
+<details><summary>4. Which metric would you use to judge a model that predicts house prices?</summary><p>MSE or R-squared (regression metrics).</p></details>
+<details><summary>5. A clustering result has a silhouette coefficient of 0. What does that suggest?</summary><p>The clustering is no better than random.</p></details>
+<details><summary>6. Why is accuracy a poor metric when 98% of transactions are not fraud?</summary><p>A model that never predicts fraud would still be 98% accurate. Use F1 (or precision and recall) instead.</p></details>
+<p class="quiz-links"><a href="chapter-5.html#ch5-quiz">Open in Chapter 5</a> · <a href="practice-ch5.html">Chapter 5 practice questions &rarr;</a></p></section>
+<section class="quiz-ch" id="q6"><h2>Chapter 6: Neural networks and testing</h2>
+<details><summary>1. What are the three types of layer in a DNN?</summary><p>Input layer, hidden layers and output layer.</p></details>
+<details><summary>2. What changes in a neural network while it learns?</summary><p>The weights on the connections between neurons.</p></details>
+<details><summary>3. Why is statement coverage of little value for a neural network?</summary><p>The same code runs each time the network is executed, whatever the input.</p></details>
+<details><summary>4. Which coverage measure needs every neuron to have both positive and negative activation values?</summary><p>Sign-change coverage.</p></details>
+<details><summary>5. Which neural network coverage measure is most like MC/DC?</summary><p>Sign-sign coverage.</p></details>
+<details><summary>6. Neuron coverage reaches almost 100% with a few tests. How is it best used?</summary><p>As an alarm signal when it is not reached.</p></details>
+<p class="quiz-links"><a href="chapter-6.html#ch6-quiz">Open in Chapter 6</a> · <a href="practice-ch6.html">Chapter 6 practice questions &rarr;</a></p></section>
+<section class="quiz-ch" id="q7"><h2>Chapter 7: Testing AI-based systems overview</h2>
+<details><summary>1. Name the two test levels added for AI-based systems.</summary><p>Input data testing and ML model testing.</p></details>
+<details><summary>2. An AI component is bought as a cloud service. Where is its API tested?</summary><p>In component integration testing.</p></details>
+<details><summary>3. A DNN was compressed to fit a phone. What should system testing do?</summary><p>Re-test the ML functional performance criteria to check compression did not hurt them.</p></details>
+<details><summary>4. A driver in a self-driving car stops watching the road. What is this?</summary><p>The second form of automation (complacency) bias: missing a failure because the human no longer monitors the system.</p></details>
+<details><summary>5. Sales forecasts became inaccurate after a sudden market change. What is it, and what should you do?</summary><p>Concept drift. Test regularly against the performance criteria; retire or re-train, then confirmation, regression and maybe A/B testing.</p></details>
+<details><summary>6. The model meets its target recall, but users complain about too many false alarms. What went wrong?</summary><p>The wrong metric was chosen: precision mattered more. Expert reviews of the metrics would help.</p></details>
+<p class="quiz-links"><a href="chapter-7.html#ch7-quiz">Open in Chapter 7</a> · <a href="practice-ch7.html">Chapter 7 practice questions &rarr;</a></p></section>
+<section class="quiz-ch" id="q8"><h2>Chapter 8: Testing AI-specific quality characteristics</h2>
+<details><summary>1. Why might repeating the same tests on a production self-learning system be a problem?</summary><p>The system can learn from the tests and change its long-term behaviour in an unwanted way.</p></details>
+<details><summary>2. Which test technique helps create the conditions for testing autonomy?</summary><p>Boundary value analysis applied to the operating environment.</p></details>
+<details><summary>3. A loan model never sees ethnicity but still treats groups differently. Why, and how could you detect it?</summary><p>It infers hidden variables from other features. Gather demographic data and correlate it with results, for example against census data (external validity testing).</p></details>
+<details><summary>4. A route planner may return different valid routes. How do you write the expected result?</summary><p>Use a tolerance, for example within 2% of the optimal solution, and run the test several times if needed.</p></details>
+<details><summary>5. What are LIME's two limitations?</summary><p>It gives possible rather than definite reasons, and does not apply to every type of algorithm.</p></details>
+<details><summary>6. How should expert ratings be collected when experts may resent automation?</summary><p>Double-blind: neither experts nor evaluators know which outputs were automated.</p></details>
+<details><summary>7. Which acceptance check targets reward hacking?</summary><p>Independent tests that measure success differently from the way the agent does.</p></details>
+<p class="quiz-links"><a href="chapter-8.html#ch8-quiz">Open in Chapter 8</a> · <a href="practice-ch8.html">Chapter 8 practice questions &rarr;</a></p></section>
+<section class="quiz-ch" id="q9"><h2>Chapter 9: Methods and techniques for testing AI-based systems</h2>
+<details><summary>1. How can an attacker without access to a model still find adversarial examples for it?</summary><p>Build a duplicate model by probing the original, find adversarial examples on the duplicate, and use them on the original, because they are transferable.</p></details>
+<details><summary>2. Poisoned training data might show up how during EDA?</summary><p>As outliers.</p></details>
+<details><summary>3. What must a pseudo-oracle not share with the SUT for back-to-back testing to work?</summary><p>Any common software, or a shared defect could make both outputs match.</p></details>
+<details><summary>4. A self-learning system changes itself. How can A/B testing decide whether to keep the change?</summary><p>Run automated tests and compare with the previous state; keep it if better, otherwise revert.</p></details>
+<details><summary>5. A search engine returns results for "red shoes". Suggest an MR.</summary><p>Example: adding a filter ("red shoes size 40") should return a subset of the original results, never new ones.</p></details>
+<details><summary>6. The system has 12 configuration parameters with several values each. Which technique?</summary><p>Pairwise testing, supported by automation.</p></details>
+<details><summary>7. Name the four areas of Google's ML test checklist.</summary><p>ML data, model development, ML infrastructure, monitoring.</p></details>
+<p class="quiz-links"><a href="chapter-9.html#ch9-quiz">Open in Chapter 9</a> · <a href="practice-ch9.html">Chapter 9 practice questions &rarr;</a></p></section>
+<section class="quiz-ch" id="q10"><h2>Chapter 10: Test environments for AI-based systems</h2>
+<details><summary>1. Why might a test environment for a multi-agent system need non-determinism?</summary><p>To mimic the non-deterministic AI systems the SUT interacts with.</p></details>
+<details><summary>2. A self-driving car must be tested against four buses entering a junction at once. Which benefit of a virtual environment applies?</summary><p>Unusual scenarios: rare events can be created easily and reproducibly.</p></details>
+<details><summary>3. The car's new sensor has not been manufactured yet. How can testing start?</summary><p>Simulate the hardware in a virtual test environment (availability).</p></details>
+<details><summary>4. Name one benefit of virtual environments for time-consuming scenarios.</summary><p>They can run faster than real time, and many can run in parallel in the cloud.</p></details>
+<p class="quiz-links"><a href="chapter-10.html#ch10-quiz">Open in Chapter 10</a> · <a href="practice-ch10.html">Chapter 10 practice questions &rarr;</a></p></section>
+<section class="quiz-ch" id="q11"><h2>Chapter 11: Using AI for testing</h2>
+<details><summary>1. Generating a minimal test set for a coverage goal belongs to which AI technology group?</summary><p>Computational search and optimisation.</p></details>
+<details><summary>2. Which algorithms might cluster defect reports to find duplicates?</summary><p>Clustering or classification algorithms such as k-nearest neighbours or support vector machines, fed by NLP.</p></details>
+<details><summary>3. An AI tool generates tests from the UI but has no test model. What expected result can it use?</summary><p>Simple failure checks such as no crash and no "application not responding", or back-to-back testing against a pseudo-oracle.</p></details>
+<details><summary>4. Which metrics have proved the best defect predictors?</summary><p>People and organisational measures.</p></details>
+<details><summary>5. A button's ID changes each release. How does an AI-based tool cope?</summary><p>It learns that the ID is unstable, gives it less weight, and relies on other criteria such as label, XPath or position.</p></details>
+<details><summary>6. Name one testing task AI is unlikely to do well today.</summary><p>For example specifying test oracles, understanding user needs, or challenging stakeholder assumptions.</p></details>
+<p class="quiz-links"><a href="chapter-11.html#ch11-quiz">Open in Chapter 11</a> · <a href="practice-ch11.html">Chapter 11 practice questions &rarr;</a></p></section>
+<nav class="pager"><a href="index.html">&larr; Home</a><a href="practice.html">Practice questions &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>
