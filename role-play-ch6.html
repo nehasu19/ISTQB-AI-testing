@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6 role play – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 6 role-play scenarios: you are the AI tester. Practice situations with model answers.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/role-play-ch6.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 6 role play – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 6 role-play scenarios: you are the AI tester. Practice situations with model answers."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/role-play-ch6.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-6.html">Chapter 6</a></header>
+<main>
+<nav class="pnav" aria-label="Role play by chapter"><span>Role play:</span><a href="role-play-ch1.html" title="Chapter 1: Introduction to AI">1</a><a href="role-play-ch2.html" title="Chapter 2: Quality characteristics for AI-based systems">2</a><a href="role-play-ch3.html" title="Chapter 3: Machine learning (ML) – overview">3</a><a href="role-play-ch4.html" title="Chapter 4: ML – data">4</a><a href="role-play-ch5.html" title="Chapter 5: ML functional performance metrics">5</a><a href="role-play-ch6.html" title="Chapter 6: Neural networks and testing" aria-current="page">6</a><a href="role-play-ch7.html" title="Chapter 7: Testing AI-based systems overview">7</a><a href="role-play-ch8.html" title="Chapter 8: Testing AI-specific quality characteristics">8</a><a href="role-play-ch9.html" title="Chapter 9: Methods and techniques for testing AI-based systems">9</a><a href="role-play-ch10.html" title="Chapter 10: Test environments for AI-based systems">10</a><a href="role-play-ch11.html" title="Chapter 11: Using AI for testing">11</a></nav>
+<p class="soon">Chapter 6 role play: Neural networks and testing</p>
+<h1>Role play: you are the AI tester</h1>
+<p class="soon">Background (not in syllabus): these are practice scenarios of my own. For each one, think of your answer first, then open the model answer.</p>
+
+<h2>Scenario 1: "We have 100% code coverage"</h2>
+<div class="card"><p><strong>Situation.</strong> The team reports 100% statement coverage for the neural network service.</p>
+<p><strong>Your task.</strong> Explain why this says little and what you would add.</p>
+<details><summary>Model answer</summary><ul>
+<li>The same code runs for every input, so code coverage is almost always high.</li>
+<li>Behaviour lives in weights and activations, not in code branches.</li>
+<li>Neural network coverage (neuron, threshold, sign-change) gives a different view, but is still weak evidence.</li>
+<li>Rely mainly on data-based testing and performance metrics.</li></ul></details></div>
+
+<h2>Scenario 2: Explain a neuron to a manager</h2>
+<div class="card"><p><strong>Situation.</strong> A manager asks what a neural network actually does.</p>
+<p><strong>Your task.</strong> Explain it in one minute without maths.</p>
+<details><summary>Model answer</summary><ul>
+<li>Each neuron takes numbers in, weighs them, adds a bias and passes a value on.</li>
+<li>Neurons sit in layers: input, hidden, output.</li>
+<li>Training adjusts the weights so the output gets closer to the right answers.</li></ul></details></div>
+
+<h2>Scenario 3: A coverage target in the contract</h2>
+<div class="card"><p><strong>Situation.</strong> A contract asks for "90% neuron coverage" as an acceptance criterion.</p>
+<p><strong>Your task.</strong> Comment on this criterion.</p>
+<details><summary>Model answer</summary><ul>
+<li>Neuron coverage is easy to reach and does not show the model is correct.</li>
+<li>Suggest acceptance criteria based on performance metrics on agreed test data instead.</li>
+<li>Coverage can still be reported as extra information.</li></ul></details></div>
+<nav class="pager"><a href="chapter-6.html">&larr; Chapter 6</a><a href="role-play-ch7.html">Chapter 7 role play &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>

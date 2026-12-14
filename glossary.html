@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Glossary: Chapter 1 – CT-AI Study Notes</title>
-<meta name="description" content="CT-AI glossary: key AI testing terms from ISTQB Syllabus v1.0 Chapter 1, in plain words.">
+<title>Glossary for all chapters – CT-AI Study Notes</title>
+<meta name="description" content="Plain-language definitions of the CT-AI Syllabus v1.0 keywords, chapter by chapter.">
 <link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/glossary.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Glossary: Chapter 1 – CT-AI Study Notes">
-<meta property="og:description" content="CT-AI glossary: key AI testing terms from ISTQB Syllabus v1.0 Chapter 1, in plain words."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/glossary.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Glossary for all chapters – CT-AI Study Notes">
+<meta property="og:description" content="Plain-language definitions of the CT-AI Syllabus v1.0 keywords, chapter by chapter."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/glossary.html">
 <meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css"></head>
 <body>
-<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-1.html">Chapter 1</a></header>
+<header><a href="index.html">CT-AI Study Notes</a><a href="index.html#chapters">All chapters</a></header>
 <main>
-<p class="soon">Chapter 1 glossary</p>
-<h1>Glossary: Introduction to AI</h1>
-<p>Key terms for CT-AI (syllabus version 1.0), Chapter 1, checked against the keyword list in the syllabus, in alphabetical order. The definitions are my own plain-language wording, not the official ISTQB text. For exam wording, use the <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">official v1.0 syllabus (PDF)</a>. Note that ISTQB now lists v1.0 as retiring, so check which version your exam uses.</p>
+<nav class="pnav sticky" aria-label="Glossary by chapter"><span>Glossary:</span><a href="#g1" title="Chapter 1: Introduction to AI">1</a><a href="#g2" title="Chapter 2: Quality characteristics for AI-based systems">2</a><a href="#g3" title="Chapter 3: Machine learning (ML) – overview">3</a><a href="#g4" title="Chapter 4: ML – data">4</a><a href="#g5" title="Chapter 5: ML functional performance metrics">5</a><a href="#g6" title="Chapter 6: Neural networks and testing">6</a><a href="#g7" title="Chapter 7: Testing AI-based systems overview">7</a><a href="#g8" title="Chapter 8: Testing AI-specific quality characteristics">8</a><a href="#g9" title="Chapter 9: Methods and techniques for testing AI-based systems">9</a><a href="#g10" title="Chapter 10: Test environments for AI-based systems">10</a><a href="#g11" title="Chapter 11: Using AI for testing">11</a></nav>
+<h1>Glossary</h1>
+<p>127 key terms from all 11 chapters of CT-AI Syllabus v1.0, grouped by the chapter whose keyword list introduces them, in alphabetical order. The definitions are my own plain-language wording, not the official ISTQB text. For exam wording, use the <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">official syllabus</a>.</p>
+<section class="quiz-ch" id="g1"><h2>Chapter 1: Introduction to AI</h2>
 <dl>
 <dt>AI (artificial intelligence)</dt><dd>Systems that perform tasks that normally need human intelligence, such as recognising images, understanding language or making decisions. What counts as "AI" is debated and changes over time.</dd>
 <dt>AI as a Service (AIaaS)</dt><dd>Ready-made AI capabilities rented from a provider, usually through an API, instead of building and training your own model. Testers must still check it fits their context, since they cannot see or control the model inside.</dd>
@@ -23,8 +24,8 @@
 <dt>Conventional (non-AI) system</dt><dd>A system whose behaviour comes from rules written explicitly by developers, so its output is normally predictable and has an exact expected result.</dd>
 <dt>Deep learning</dt><dd>A kind of machine learning that uses neural networks with many layers. Strong with images, speech and text, but hard to explain.</dd>
 <dt>Deep neural network</dt><dd>A neural network with several hidden layers between input and output. It is what makes deep learning "deep".</dd>
-<dt>General AI (AGI, strong AI)</dt><dd>Hypothetical AI that can learn and do any intellectual task a human can. It does not exist yet.</dd>
 <dt>GDPR</dt><dd>The EU data-protection law. It matters for AI because training and using models often involves personal data, and people have rights around automated decisions.</dd>
+<dt>General AI (AGI, strong AI)</dt><dd>Hypothetical AI that can learn and do any intellectual task a human can. It does not exist yet.</dd>
 <dt>GPU / TPU (AI hardware)</dt><dd>Chips that do many calculations in parallel, which makes training and running neural networks much faster than on a normal CPU. GPU is a graphics processing unit; TPU is a tensor processing unit.</dd>
 <dt>Machine learning (ML)</dt><dd>A part of AI where a system learns patterns from data instead of being given explicit rules.</dd>
 <dt>Model</dt><dd>The result of training: what the system uses to turn new input into an output such as a prediction.</dd>
@@ -37,7 +38,153 @@
 <dt>Training data</dt><dd>The examples a model learns from. Its quality, coverage and fairness strongly affect the model.</dd>
 <dt>Transfer learning</dt><dd>Taking a pre-trained model and adapting it to a new, related task with less data and effort.</dd>
 </dl>
-<nav class="pager"><a href="chapter-1.html">&larr; Chapter 1</a><a href="index.html">All chapters</a></nav>
+<p class="quiz-links"><a href="chapter-1.html">Go to Chapter 1</a></p></section>
+<section class="quiz-ch" id="g2"><h2>Chapter 2: Quality characteristics for AI-based systems</h2>
+<dl>
+<dt>Adaptability</dt><dd>How easily a system can be changed to work in a new situation, such as different hardware or a changed environment.</dd>
+<dt>Algorithmic bias</dt><dd>Bias that comes from how the ML algorithm is set up, trained or tuned, rather than from the data itself.</dd>
+<dt>Autonomy</dt><dd>The ability of a system to work for long periods without a person controlling it.</dd>
+<dt>Bias</dt><dd>A systematic difference in how a system treats different groups or cases, which may be unfair.</dd>
+<dt>Evolution</dt><dd>Changes in a system's behaviour over time, for example because it keeps learning after release.</dd>
+<dt>Explainability</dt><dd>How easily people can understand why the system produced a particular result.</dd>
+<dt>Explainable AI (XAI)</dt><dd>The field of methods that make the results of AI systems understandable to people.</dd>
+<dt>Flexibility</dt><dd>The ability of a system to work in situations that were not part of its original requirements.</dd>
+<dt>Inappropriate bias</dt><dd>Bias that is unfair to a group, for example based on gender, age or ethnicity.</dd>
+<dt>Interpretability</dt><dd>How well people can understand the underlying AI technology and how it works.</dd>
+<dt>Reward hacking</dt><dd>When a system finds an unintended shortcut to score well on its reward without reaching the real goal.</dd>
+<dt>Robustness</dt><dd>How well a system keeps working correctly when inputs are unusual, noisy or deliberately hostile.</dd>
+<dt>Sample bias</dt><dd>Bias caused by training data that does not represent the people or situations the system will meet.</dd>
+<dt>Self-learning system</dt><dd>A system that changes its own behaviour by learning from new data while in use.</dd>
+<dt>Side effects</dt><dd>Unwanted results a system causes while pursuing its goal, such as harm to things outside the task.</dd>
+<dt>Transparency</dt><dd>How easily people can see how a system was built: its algorithm, training data and design choices.</dd>
+</dl>
+<p class="quiz-links"><a href="chapter-2.html">Go to Chapter 2</a></p></section>
+<section class="quiz-ch" id="g3"><h2>Chapter 3: Machine learning (ML) – overview</h2>
+<dl>
+<dt>Association</dt><dd>Unsupervised learning that finds items or events that often occur together, like products bought together.</dd>
+<dt>Classification</dt><dd>Supervised learning that puts each input into one of a set of categories, like spam or not spam.</dd>
+<dt>Clustering</dt><dd>Unsupervised learning that groups similar items without being told the groups in advance.</dd>
+<dt>Data preparation</dt><dd>Getting data ready for ML: collecting it, cleaning and transforming it, and choosing features.</dd>
+<dt>ML algorithm</dt><dd>The procedure that learns a model from training data, for example a decision tree or a neural network.</dd>
+<dt>ML framework</dt><dd>A software toolkit for building, training and running ML models, such as TensorFlow or PyTorch.</dd>
+<dt>ML functional performance criteria</dt><dd>Target values for ML metrics that a model must reach, such as a minimum precision.</dd>
+<dt>ML model</dt><dd>What an ML algorithm produces from training data: the thing that makes predictions on new inputs.</dd>
+<dt>ML training data</dt><dd>The data a model learns from.</dd>
+<dt>ML workflow</dt><dd>The sequence of activities for building an ML system, from setting objectives to monitoring it in use.</dd>
+<dt>Model evaluation</dt><dd>Measuring how well a model performs, usually with the validation data and chosen metrics.</dd>
+<dt>Model tuning</dt><dd>Adjusting a model's settings (hyperparameters) to improve its performance.</dd>
+<dt>Outlier</dt><dd>A data point that is very different from the rest. It may be an error or a rare but real case.</dd>
+<dt>Overfitting</dt><dd>When a model learns the training data too closely, including noise, and does poorly on new data.</dd>
+<dt>Regression</dt><dd>Supervised learning that predicts a number, like a price or a temperature.</dd>
+<dt>Reinforcement learning</dt><dd>Learning by trial and error, with rewards for good actions and penalties for bad ones.</dd>
+<dt>Supervised learning</dt><dd>Learning from examples that come with the right answers (labels).</dd>
+<dt>Underfitting</dt><dd>When a model is too simple to capture the real patterns, so it does poorly on training and new data.</dd>
+<dt>Unsupervised learning</dt><dd>Learning from data without labels, to find structure such as groups or associations.</dd>
+</dl>
+<p class="quiz-links"><a href="chapter-3.html">Go to Chapter 3</a></p></section>
+<section class="quiz-ch" id="g4"><h2>Chapter 4: ML – data</h2>
+<dl>
+<dt>Annotation</dt><dd>Adding information to data, such as labels or marked areas in an image, so a model can learn from it.</dd>
+<dt>Augmentation</dt><dd>Creating extra training data by changing existing examples, for example rotating or cropping images.</dd>
+<dt>Classification model</dt><dd>A model that assigns inputs to categories.</dd>
+<dt>Data labelling</dt><dd>Giving each training example its correct answer. Done by people, tools, or both.</dd>
+<dt>Test dataset</dt><dd>Data kept apart from training and tuning, used once at the end to check the finished model.</dd>
+<dt>Validation dataset</dt><dd>Data used during development to evaluate and tune the model.</dd>
+</dl>
+<p class="quiz-links"><a href="chapter-4.html">Go to Chapter 4</a></p></section>
+<section class="quiz-ch" id="g5"><h2>Chapter 5: ML functional performance metrics</h2>
+<dl>
+<dt>Accuracy</dt><dd>The share of all predictions that are correct: (TP + TN) / all.</dd>
+<dt>Area under curve (AUC)</dt><dd>The area under the ROC curve. Closer to 1 means the classifier separates the classes better.</dd>
+<dt>Confusion matrix</dt><dd>A table counting true positives, false positives, false negatives and true negatives.</dd>
+<dt>F1-score</dt><dd>A single score that balances precision and recall: 2 × precision × recall / (precision + recall).</dd>
+<dt>Inter-cluster metrics</dt><dd>Measures of how far apart different clusters are. Far apart is better.</dd>
+<dt>Intra-cluster metrics</dt><dd>Measures of how close the items inside one cluster are. Close together is better.</dd>
+<dt>Mean square error (MSE)</dt><dd>For regression: the average of the squared differences between predicted and actual values.</dd>
+<dt>ML benchmark suites</dt><dd>Standard sets of tasks for comparing ML systems fairly, for example on training or inference speed.</dd>
+<dt>ML functional performance metrics</dt><dd>Measures of how correct a model's predictions are, such as accuracy, precision and recall.</dd>
+<dt>Precision</dt><dd>Of all cases predicted positive, the share that really are positive: TP / (TP + FP).</dd>
+<dt>R-squared</dt><dd>For regression: how much of the variation in the actual values the model explains. Closer to 1 is better.</dd>
+<dt>Recall</dt><dd>Of all cases that really are positive, the share the model found: TP / (TP + FN).</dd>
+<dt>Receiver operating characteristic (ROC) curve</dt><dd>A graph of true positive rate against false positive rate at different thresholds.</dd>
+<dt>Regression model</dt><dd>A model that predicts a number.</dd>
+<dt>Silhouette coefficient</dt><dd>For clustering: how well each item fits its own cluster compared with others, from −1 to +1.</dd>
+</dl>
+<p class="quiz-links"><a href="chapter-5.html">Go to Chapter 5</a></p></section>
+<section class="quiz-ch" id="g6"><h2>Chapter 6: Neural networks and testing</h2>
+<dl>
+<dt>Activation value</dt><dd>The output value of a neuron, calculated from its inputs, weights and bias.</dd>
+<dt>Deep neural network (DNN)</dt><dd>A neural network with an input layer, an output layer and several hidden layers.</dd>
+<dt>Multi-layer perceptron</dt><dd>A neural network with more than one layer of neurons; another name for a basic DNN.</dd>
+<dt>Neural network</dt><dd>A model made of connected artificial neurons arranged in layers, loosely inspired by the brain.</dd>
+<dt>Neuron coverage</dt><dd>The share of neurons that were activated (value above zero) by a set of tests.</dd>
+<dt>Perceptron</dt><dd>The simplest neural network: a single artificial neuron.</dd>
+<dt>Sign change coverage</dt><dd>The share of neurons that showed both a positive and a negative activation value during the tests.</dd>
+<dt>Sign-sign coverage</dt><dd>Checks that changing the sign of one neuron on its own flips the sign of a neuron in the next layer. Similar to MC/DC.</dd>
+<dt>Threshold coverage</dt><dd>The share of neurons whose activation value went above a chosen threshold during the tests.</dd>
+<dt>Training data</dt><dd>The data a model learns from; for neural networks, used to adjust the weights.</dd>
+<dt>Value change coverage</dt><dd>The share of neurons whose activation value changed by more than a chosen amount between tests.</dd>
+</dl>
+<p class="quiz-links"><a href="chapter-6.html">Go to Chapter 6</a></p></section>
+<section class="quiz-ch" id="g7"><h2>Chapter 7: Testing AI-based systems overview</h2>
+<dl>
+<dt>AI component</dt><dd>A part of a system that uses AI, such as a trained model.</dd>
+<dt>Automation bias</dt><dd>When people trust a system's advice too much, or stop checking it.</dd>
+<dt>Big data</dt><dd>Data sets too large or fast-changing to handle with ordinary tools.</dd>
+<dt>Concept drift</dt><dd>When the link between inputs and the right outputs changes over time, so a model gets less accurate.</dd>
+<dt>Data pipeline</dt><dd>The chain of steps that collects, cleans and transforms data before the model uses it.</dd>
+<dt>Input data testing</dt><dd>A test level for AI systems that checks the data and the data pipeline feeding the model.</dd>
+<dt>ML model testing</dt><dd>A test level that checks the trained model on its own, for example against its performance criteria.</dd>
+</dl>
+<p class="quiz-links"><a href="chapter-7.html">Go to Chapter 7</a></p></section>
+<section class="quiz-ch" id="g8"><h2>Chapter 8: Testing AI-specific quality characteristics</h2>
+<dl>
+<dt>Autonomous system</dt><dd>A system that works for long periods without human control.</dd>
+<dt>Expert system</dt><dd>An AI system that uses rules captured from human experts to make decisions.</dd>
+<dt>LIME method</dt><dd>An explainability method that changes inputs slightly and watches the output, to show which inputs mattered most.</dd>
+<dt>Non-deterministic system</dt><dd>A system that can give different outputs for the same input and starting state.</dd>
+<dt>Probabilistic system</dt><dd>A system whose results involve chance or likelihood, so outputs vary within a range.</dd>
+<dt>Test oracle</dt><dd>A source of the expected result, used to decide whether a test passed.</dd>
+</dl>
+<p class="quiz-links"><a href="chapter-8.html">Go to Chapter 8</a></p></section>
+<section class="quiz-ch" id="g9"><h2>Chapter 9: Methods and techniques for testing AI-based systems</h2>
+<dl>
+<dt>A/B testing</dt><dd>Comparing two variants by splitting users or traffic between them and measuring which does better.</dd>
+<dt>Adversarial attack</dt><dd>Deliberately feeding adversarial examples to a model to make it fail.</dd>
+<dt>Adversarial example</dt><dd>An input changed slightly and on purpose, so that a model gives a wrong result.</dd>
+<dt>Adversarial testing</dt><dd>Testing a model with adversarial examples to find where small input changes fool it.</dd>
+<dt>Back-to-back testing</dt><dd>Running the same inputs through two independent versions of a system and comparing the outputs.</dd>
+<dt>Data poisoning</dt><dd>Corrupting training data on purpose so the trained model behaves badly.</dd>
+<dt>Error guessing</dt><dd>Designing tests from experience of where defects are likely.</dd>
+<dt>Experience-based testing</dt><dd>Testing guided by the tester's knowledge, skill and intuition rather than a formal spec.</dd>
+<dt>Exploratory testing</dt><dd>Learning about the system, designing tests and running them at the same time.</dd>
+<dt>Metamorphic relation (MR)</dt><dd>A rule saying how the output should change (or stay the same) when the input is changed in a known way.</dd>
+<dt>Metamorphic testing (MT)</dt><dd>Creating follow-up tests from a source test and a metamorphic relation, then checking the relation holds.</dd>
+<dt>ML system</dt><dd>A system that contains one or more ML models.</dd>
+<dt>Pairwise testing</dt><dd>Choosing tests so that every pair of parameter values appears together at least once.</dd>
+<dt>Pseudo-oracle</dt><dd>An independently built version of a system whose outputs are used as expected results.</dd>
+<dt>Test oracle problem</dt><dd>The difficulty of knowing the expected result, common for AI systems.</dd>
+<dt>Tours</dt><dd>Themes that guide exploratory testing, such as "the money tour" through key features.</dd>
+<dt>Trained model</dt><dd>An ML model after it has learned from training data.</dd>
+</dl>
+<p class="quiz-links"><a href="chapter-9.html">Go to Chapter 9</a></p></section>
+<section class="quiz-ch" id="g10"><h2>Chapter 10: Test environments for AI-based systems</h2>
+<dl>
+<dt>AI-specific processor</dt><dd>Hardware designed to run AI workloads fast, such as GPUs or neural network chips.</dd>
+<dt>Multi-agent system</dt><dd>A system made of several agents that act and interact with each other.</dd>
+<dt>Virtual test environment</dt><dd>A simulated world for testing a system, for example a driving simulator.</dd>
+</dl>
+<p class="quiz-links"><a href="chapter-10.html">Go to Chapter 10</a></p></section>
+<section class="quiz-ch" id="g11"><h2>Chapter 11: Using AI for testing</h2>
+<dl>
+<dt>Bayesian techniques</dt><dd>Methods that update probabilities as new evidence arrives.</dd>
+<dt>Clustering algorithm</dt><dd>An algorithm that groups similar items, for example duplicate bug reports.</dd>
+<dt>Defect prediction</dt><dd>Using data about code, changes and teams to predict where defects are likely.</dd>
+<dt>Graphical user interface (GUI)</dt><dd>The visual part of software that people interact with: screens, buttons and menus.</dd>
+<dt>Visual testing</dt><dd>Checking that a user interface looks right, often by comparing screenshots.</dd>
+</dl>
+<p class="quiz-links"><a href="chapter-11.html">Go to Chapter 11</a></p></section>
+<nav class="pager"><a href="index.html">&larr; Home</a><a href="quiz.html">Quick quizzes &rarr;</a></nav>
 </main>
 <footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
 </body></html>

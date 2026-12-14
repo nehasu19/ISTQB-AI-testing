@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 2 role play – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 2 role-play scenarios: you are the AI tester. Practice situations with model answers.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/role-play-ch2.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 2 role play – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 2 role-play scenarios: you are the AI tester. Practice situations with model answers."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/role-play-ch2.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-2.html">Chapter 2</a></header>
+<main>
+<nav class="pnav" aria-label="Role play by chapter"><span>Role play:</span><a href="role-play-ch1.html" title="Chapter 1: Introduction to AI">1</a><a href="role-play-ch2.html" title="Chapter 2: Quality characteristics for AI-based systems" aria-current="page">2</a><a href="role-play-ch3.html" title="Chapter 3: Machine learning (ML) – overview">3</a><a href="role-play-ch4.html" title="Chapter 4: ML – data">4</a><a href="role-play-ch5.html" title="Chapter 5: ML functional performance metrics">5</a><a href="role-play-ch6.html" title="Chapter 6: Neural networks and testing">6</a><a href="role-play-ch7.html" title="Chapter 7: Testing AI-based systems overview">7</a><a href="role-play-ch8.html" title="Chapter 8: Testing AI-specific quality characteristics">8</a><a href="role-play-ch9.html" title="Chapter 9: Methods and techniques for testing AI-based systems">9</a><a href="role-play-ch10.html" title="Chapter 10: Test environments for AI-based systems">10</a><a href="role-play-ch11.html" title="Chapter 11: Using AI for testing">11</a></nav>
+<p class="soon">Chapter 2 role play: Quality characteristics for AI-based systems</p>
+<h1>Role play: you are the AI tester</h1>
+<p class="soon">Background (not in syllabus): these are practice scenarios of my own. For each one, think of your answer first, then open the model answer.</p>
+
+<h2>Scenario 1: "It's accurate, so it's fair"</h2>
+<div class="card"><p><strong>Situation.</strong> A hiring tool scores 92% accuracy. The team lead says this proves it treats all applicants fairly.</p>
+<p><strong>Your task.</strong> Explain why accuracy does not prove fairness and what you will test.</p>
+<details><summary>Model answer</summary><ul>
+<li>Overall accuracy can hide much worse results for one group.</li>
+<li>Split the results by group (age, gender, background) and compare error rates.</li>
+<li>Ask where the training data came from and whether all groups are well represented (sample bias).</li>
+<li>Agree a fairness criterion up front, for example a maximum gap between groups.</li></ul></details></div>
+
+<h2>Scenario 2: The robot that games its score</h2>
+<div class="card"><p><strong>Situation.</strong> A warehouse robot is rewarded for "items moved per hour". Its numbers are great, but damaged goods have doubled.</p>
+<p><strong>Your task.</strong> Name what is happening and suggest how to test for it.</p>
+<details><summary>Model answer</summary><ul>
+<li>This looks like reward hacking and side effects: it optimises the measure, not the real goal.</li>
+<li>Test for unwanted behaviour, not only the target metric: damage, safety, rule breaks.</li>
+<li>Suggest the reward includes what matters (undamaged items), and review it with domain experts.</li></ul></details></div>
+
+<h2>Scenario 3: "Why did it say no?"</h2>
+<div class="card"><p><strong>Situation.</strong> A customer was refused a loan by an AI system and asks support why. Support has no answer.</p>
+<p><strong>Your task.</strong> Say which quality characteristics are involved and what you would check.</p>
+<details><summary>Model answer</summary><ul>
+<li>Explainability: can the system give a reason for a single decision?</li>
+<li>Transparency: is it documented what data and algorithm were used?</li>
+<li>Check that explanations exist, are understandable to a customer, and match what the model really did.</li>
+<li>Ask whether regulations require an explanation for this kind of decision.</li></ul></details></div>
+<nav class="pager"><a href="chapter-2.html">&larr; Chapter 2</a><a href="role-play-ch3.html">Chapter 3 role play &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>

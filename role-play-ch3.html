@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 3 role play – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 3 role-play scenarios: you are the AI tester. Practice situations with model answers.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/role-play-ch3.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 3 role play – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 3 role-play scenarios: you are the AI tester. Practice situations with model answers."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/role-play-ch3.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-3.html">Chapter 3</a></header>
+<main>
+<nav class="pnav" aria-label="Role play by chapter"><span>Role play:</span><a href="role-play-ch1.html" title="Chapter 1: Introduction to AI">1</a><a href="role-play-ch2.html" title="Chapter 2: Quality characteristics for AI-based systems">2</a><a href="role-play-ch3.html" title="Chapter 3: Machine learning (ML) – overview" aria-current="page">3</a><a href="role-play-ch4.html" title="Chapter 4: ML – data">4</a><a href="role-play-ch5.html" title="Chapter 5: ML functional performance metrics">5</a><a href="role-play-ch6.html" title="Chapter 6: Neural networks and testing">6</a><a href="role-play-ch7.html" title="Chapter 7: Testing AI-based systems overview">7</a><a href="role-play-ch8.html" title="Chapter 8: Testing AI-specific quality characteristics">8</a><a href="role-play-ch9.html" title="Chapter 9: Methods and techniques for testing AI-based systems">9</a><a href="role-play-ch10.html" title="Chapter 10: Test environments for AI-based systems">10</a><a href="role-play-ch11.html" title="Chapter 11: Using AI for testing">11</a></nav>
+<p class="soon">Chapter 3 role play: Machine learning (ML) – overview</p>
+<h1>Role play: you are the AI tester</h1>
+<p class="soon">Background (not in syllabus): these are practice scenarios of my own. For each one, think of your answer first, then open the model answer.</p>
+
+<h2>Scenario 1: Pick the right kind of ML</h2>
+<div class="card"><p><strong>Situation.</strong> Three ideas come up in a meeting: predict next month's sales, group customers by behaviour, and teach a game bot to win.</p>
+<p><strong>Your task.</strong> Say which form of ML fits each idea and why.</p>
+<details><summary>Model answer</summary><ul>
+<li>Sales forecast: supervised regression, because past sales give numeric answers.</li>
+<li>Customer groups: unsupervised clustering, because there are no labels.</li>
+<li>Game bot: reinforcement learning, because it learns from rewards by playing.</li></ul></details></div>
+
+<h2>Scenario 2: "Training score is 99%, ship it"</h2>
+<div class="card"><p><strong>Situation.</strong> The data scientist reports 99% accuracy and wants to release today.</p>
+<p><strong>Your task.</strong> Ask the right questions before agreeing.</p>
+<details><summary>Model answer</summary><ul>
+<li>Was that measured on training data or on an independent test set?</li>
+<li>What is the score on data the model has never seen? A big gap means overfitting.</li>
+<li>Was the test data kept apart from tuning?</li>
+<li>Do the agreed performance criteria cover the cases that matter most?</li></ul></details></div>
+
+<h2>Scenario 3: Where does testing fit in the workflow?</h2>
+<div class="card"><p><strong>Situation.</strong> A project manager thinks testing starts only after the model is deployed.</p>
+<p><strong>Your task.</strong> Explain where testing fits in the ML workflow.</p>
+<details><summary>Model answer</summary><ul>
+<li>Testing touches every phase: check the objectives and criteria, the data, the evaluation and the final model.</li>
+<li>The model is tested with independent data before deployment.</li>
+<li>After deployment, monitoring and re-testing continue, because data and the world change.</li></ul></details></div>
+<nav class="pager"><a href="chapter-3.html">&larr; Chapter 3</a><a href="role-play-ch4.html">Chapter 4 role play &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>

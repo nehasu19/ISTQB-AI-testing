@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 5 role play – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 5 role-play scenarios: you are the AI tester. Practice situations with model answers.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/role-play-ch5.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 5 role play – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 5 role-play scenarios: you are the AI tester. Practice situations with model answers."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/role-play-ch5.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-5.html">Chapter 5</a></header>
+<main>
+<nav class="pnav" aria-label="Role play by chapter"><span>Role play:</span><a href="role-play-ch1.html" title="Chapter 1: Introduction to AI">1</a><a href="role-play-ch2.html" title="Chapter 2: Quality characteristics for AI-based systems">2</a><a href="role-play-ch3.html" title="Chapter 3: Machine learning (ML) – overview">3</a><a href="role-play-ch4.html" title="Chapter 4: ML – data">4</a><a href="role-play-ch5.html" title="Chapter 5: ML functional performance metrics" aria-current="page">5</a><a href="role-play-ch6.html" title="Chapter 6: Neural networks and testing">6</a><a href="role-play-ch7.html" title="Chapter 7: Testing AI-based systems overview">7</a><a href="role-play-ch8.html" title="Chapter 8: Testing AI-specific quality characteristics">8</a><a href="role-play-ch9.html" title="Chapter 9: Methods and techniques for testing AI-based systems">9</a><a href="role-play-ch10.html" title="Chapter 10: Test environments for AI-based systems">10</a><a href="role-play-ch11.html" title="Chapter 11: Using AI for testing">11</a></nav>
+<p class="soon">Chapter 5 role play: ML functional performance metrics</p>
+<h1>Role play: you are the AI tester</h1>
+<p class="soon">Background (not in syllabus): these are practice scenarios of my own. For each one, think of your answer first, then open the model answer.</p>
+
+<h2>Scenario 1: "95% accuracy is great!"</h2>
+<div class="card"><p><strong>Situation.</strong> A fraud model reaches 95% accuracy. Only 3% of transactions are fraud.</p>
+<p><strong>Your task.</strong> Explain why this number may mislead and what to report instead.</p>
+<details><summary>Model answer</summary><ul>
+<li>With imbalanced classes, a model that predicts "no fraud" for nearly everything still scores high.</li>
+<li>Report precision and recall for the fraud class, and F1.</li>
+<li>Show the confusion matrix so everyone sees the misses and false alarms.</li></ul></details></div>
+
+<h2>Scenario 2: Choose the metric</h2>
+<div class="card"><p><strong>Situation.</strong> Two teams argue: the medical team wants no missed cases, the operations team hates false alarms.</p>
+<p><strong>Your task.</strong> Help them pick and balance metrics.</p>
+<details><summary>Model answer</summary><ul>
+<li>Missed cases are false negatives: recall protects against them.</li>
+<li>False alarms are false positives: precision protects against them.</li>
+<li>Agree which mistake costs more and set minimum values for both, or use F1 with a recall floor.</li></ul></details></div>
+
+<h2>Scenario 3: Benchmark claims</h2>
+<div class="card"><p><strong>Situation.</strong> A vendor says its model is "the fastest" based on its own tests.</p>
+<p><strong>Your task.</strong> Say how you would check the claim.</p>
+<details><summary>Model answer</summary><ul>
+<li>Ask for results on a recognised benchmark suite, so the comparison is fair.</li>
+<li>Check the hardware and settings used match yours.</li>
+<li>Run your own measurement on your hardware and data if speed matters.</li></ul></details></div>
+<nav class="pager"><a href="chapter-5.html">&larr; Chapter 5</a><a href="role-play-ch6.html">Chapter 6 role play &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>

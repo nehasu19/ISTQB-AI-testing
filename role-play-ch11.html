@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 11 role play – CT-AI Study Notes</title>
+<meta name="description" content="CT-AI Chapter 11 role-play scenarios: you are the AI tester. Practice situations with model answers.">
+<link rel="canonical" href="https://nehasu19.github.io/ISTQB-AI-testing/role-play-ch11.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Chapter 11 role play – CT-AI Study Notes">
+<meta property="og:description" content="CT-AI Chapter 11 role-play scenarios: you are the AI tester. Practice situations with model answers."><meta property="og:url" content="https://nehasu19.github.io/ISTQB-AI-testing/role-play-ch11.html">
+<meta property="og:image" content="https://nehasu19.github.io/ISTQB-AI-testing/images/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="index.html">CT-AI Study Notes</a><a href="chapter-11.html">Chapter 11</a></header>
+<main>
+<nav class="pnav" aria-label="Role play by chapter"><span>Role play:</span><a href="role-play-ch1.html" title="Chapter 1: Introduction to AI">1</a><a href="role-play-ch2.html" title="Chapter 2: Quality characteristics for AI-based systems">2</a><a href="role-play-ch3.html" title="Chapter 3: Machine learning (ML) – overview">3</a><a href="role-play-ch4.html" title="Chapter 4: ML – data">4</a><a href="role-play-ch5.html" title="Chapter 5: ML functional performance metrics">5</a><a href="role-play-ch6.html" title="Chapter 6: Neural networks and testing">6</a><a href="role-play-ch7.html" title="Chapter 7: Testing AI-based systems overview">7</a><a href="role-play-ch8.html" title="Chapter 8: Testing AI-specific quality characteristics">8</a><a href="role-play-ch9.html" title="Chapter 9: Methods and techniques for testing AI-based systems">9</a><a href="role-play-ch10.html" title="Chapter 10: Test environments for AI-based systems">10</a><a href="role-play-ch11.html" title="Chapter 11: Using AI for testing" aria-current="page">11</a></nav>
+<p class="soon">Chapter 11 role play: Using AI for testing</p>
+<h1>Role play: you are the AI tester</h1>
+<p class="soon">Background (not in syllabus): these are practice scenarios of my own. For each one, think of your answer first, then open the model answer.</p>
+
+<h2>Scenario 1: Thousands of bug reports</h2>
+<div class="card"><p><strong>Situation.</strong> After a big release, 4,000 bug reports arrive. The test lead asks if AI can help.</p>
+<p><strong>Your task.</strong> Explain where AI helps and where people are still needed.</p>
+<details><summary>Model answer</summary><ul>
+<li>NLP and clustering can group duplicates and suggest categories and priority.</li>
+<li>AI can suggest who should fix each report.</li>
+<li>People still check the grouping, judge business impact and talk to stakeholders.</li></ul></details></div>
+
+<h2>Scenario 2: Shrink the regression suite</h2>
+<div class="card"><p><strong>Situation.</strong> A CI run takes four hours. Management wants it under one hour.</p>
+<p><strong>Your task.</strong> Suggest how AI could help and what to watch out for.</p>
+<details><summary>Model answer</summary><ul>
+<li>AI-based regression optimisation can select and order the tests most likely to fail for a change.</li>
+<li>Measure what is skipped and still run the full suite regularly, for example nightly.</li>
+<li>Check that missed defects do not increase.</li></ul></details></div>
+
+<h2>Scenario 3: "AI will replace testers"</h2>
+<div class="card"><p><strong>Situation.</strong> A manager plans to replace manual testers with an AI test generator.</p>
+<p><strong>Your task.</strong> Give a balanced answer.</p>
+<details><summary>Model answer</summary><ul>
+<li>AI can generate many tests and raise coverage quickly.</li>
+<li>It struggles to know the expected result (the oracle problem) without a model or a person.</li>
+<li>People are still needed to understand users, question assumptions and judge what matters.</li></ul></details></div>
+<nav class="pager"><a href="chapter-11.html">&larr; Chapter 11</a><a href="index.html#chapters">All chapters &rarr;</a></nav>
+</main>
+<footer>Unofficial study aid, based on <a href="https://astqb.org/assets/documents/ISTQB_CT-AI_Syllabus_v1.0.pdf">ISTQB CT-AI Syllabus v1.0</a>. Not affiliated with ISTQB. · <a href="privacy.html">Privacy</a></footer>
+</body></html>
