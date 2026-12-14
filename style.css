@@ -51,13 +51,16 @@ ul.chapters li.soon,details{background:#fff}
 .curriculum ul{margin:.5rem 0;padding-left:1.5rem}
 .curriculum li{padding:.2rem 0}
 .soon-tag{background:#eceef2;color:var(--muted)}
-html{scroll-behavior:smooth}
 .curriculum ul ul{margin:.2rem 0;padding-left:1.2rem;font-size:.95rem}
 .curriculum ul ul a{font-weight:400}
 .curriculum li.extra{font-weight:700;margin-top:.4rem}
 /* chapter page: topic list only; a topic shows when its link is clicked (#id in the URL) */
 .topic{display:none}
 .topic:target,.topic:has(:target){display:block}
+/* while a topic is open, show just the chapter title and that topic */
+main:has(.topic:target,.topic :target)>:is(.soon,.intro,.card,.toc){display:none}
+/* opening a topic keeps the page at the top instead of scrolling down */
+.topic{scroll-margin-top:100vh}
 .toc ol{list-style:none;padding-left:0}.toc li{padding:.15rem 0}
 /* arrows so clickable items look clickable */
 summary{list-style:none}
