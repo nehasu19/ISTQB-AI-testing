@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aiconsulting.com.de/sitemap.xml
+Sitemap: https://nehasu19.github.io/ISTQB-AI-testing/sitemap.xml
